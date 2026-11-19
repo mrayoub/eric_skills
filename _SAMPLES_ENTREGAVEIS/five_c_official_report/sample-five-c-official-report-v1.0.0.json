@@ -64,7 +64,7 @@
       "data": {
         "level": 2,
         "section_key": "c1_description",
-        "text": "C1 Contextualizar: descrição da etapa"
+        "text": "C1 Contextualizar: Descrição da etapa"
       },
       "id": "h_c1_description",
       "type": "heading"
@@ -84,7 +84,7 @@
       "data": {
         "level": 2,
         "section_key": "c1_execution",
-        "text": "C1 Contextualizar: execução realizada"
+        "text": "C1 Contextualizar: Execução realizada"
       },
       "id": "h_c1_execution",
       "type": "heading"
@@ -104,7 +104,7 @@
       "data": {
         "level": 2,
         "section_key": "c1_outcome",
-        "text": "C1 Contextualizar: desfecho"
+        "text": "C1 Contextualizar: Desfecho"
       },
       "id": "h_c1_outcome",
       "type": "heading"
@@ -124,7 +124,7 @@
       "data": {
         "level": 2,
         "section_key": "c2_description",
-        "text": "C2 Compreender: descrição da etapa"
+        "text": "C2 Compreender: Descrição da etapa"
       },
       "id": "h_c2_description",
       "type": "heading"
@@ -144,7 +144,7 @@
       "data": {
         "level": 2,
         "section_key": "c2_execution",
-        "text": "C2 Compreender: execução realizada"
+        "text": "C2 Compreender: Execução realizada"
       },
       "id": "h_c2_execution",
       "type": "heading"
@@ -161,10 +161,31 @@
       "type": "paragraph"
     },
     {
+      "citation_ids": [
+        "F02"
+      ],
+      "data": {
+        "cards": [
+          {
+            "text": "Quatro dos seis presentes procuraram atendimento sem previsão.",
+            "title": "Previsão ausente"
+          },
+          {
+            "text": "Dois presentes citaram utilidade no protocolo de abertura.",
+            "title": "Protocolo útil"
+          }
+        ],
+        "columns": 2,
+        "section_key": "c2_execution"
+      },
+      "id": "visual_c2_execution",
+      "type": "card_grid"
+    },
+    {
       "data": {
         "level": 2,
         "section_key": "c2_outcome",
-        "text": "C2 Compreender: desfecho"
+        "text": "C2 Compreender: Desfecho"
       },
       "id": "h_c2_outcome",
       "type": "heading"
@@ -184,7 +205,7 @@
       "data": {
         "level": 2,
         "section_key": "c3_description",
-        "text": "C3 Confirmar: descrição da etapa"
+        "text": "C3 Confirmar: Descrição da etapa"
       },
       "id": "h_c3_description",
       "type": "heading"
@@ -204,7 +225,7 @@
       "data": {
         "level": 2,
         "section_key": "c3_execution",
-        "text": "C3 Confirmar: execução realizada"
+        "text": "C3 Confirmar: Execução realizada"
       },
       "id": "h_c3_execution",
       "type": "heading"
@@ -224,7 +245,7 @@
       "data": {
         "level": 2,
         "section_key": "c3_outcome",
-        "text": "C3 Confirmar: desfecho"
+        "text": "C3 Confirmar: Desfecho"
       },
       "id": "h_c3_outcome",
       "type": "heading"
@@ -244,7 +265,7 @@
       "data": {
         "level": 2,
         "section_key": "c4_description",
-        "text": "C4 Cocriar: descrição da etapa"
+        "text": "C4 Cocriar: Descrição da etapa"
       },
       "id": "h_c4_description",
       "type": "heading"
@@ -264,7 +285,7 @@
       "data": {
         "level": 2,
         "section_key": "c4_execution",
-        "text": "C4 Cocriar: execução realizada"
+        "text": "C4 Cocriar: Execução realizada"
       },
       "id": "h_c4_execution",
       "type": "heading"
@@ -281,10 +302,31 @@
       "type": "paragraph"
     },
     {
+      "citation_ids": [
+        "F02"
+      ],
+      "data": {
+        "cards": [
+          {
+            "text": "Estado, previsão e responsável disponíveis para consulta.",
+            "title": "Consulta de andamento"
+          },
+          {
+            "text": "Informar quando estado, previsão ou responsável mudarem.",
+            "title": "Avisos de mudança"
+          }
+        ],
+        "columns": 2,
+        "section_key": "c4_execution"
+      },
+      "id": "visual_c4_execution",
+      "type": "card_grid"
+    },
+    {
       "data": {
         "level": 2,
         "section_key": "c4_outcome",
-        "text": "C4 Cocriar: desfecho"
+        "text": "C4 Cocriar: Desfecho"
       },
       "id": "h_c4_outcome",
       "type": "heading"
@@ -304,7 +346,7 @@
       "data": {
         "level": 2,
         "section_key": "c5_description",
-        "text": "C5 Conduzir: descrição da etapa"
+        "text": "C5 Conduzir: Descrição da etapa"
       },
       "id": "h_c5_description",
       "type": "heading"
@@ -324,7 +366,7 @@
       "data": {
         "level": 2,
         "section_key": "c5_execution",
-        "text": "C5 Conduzir: execução realizada"
+        "text": "C5 Conduzir: Execução realizada"
       },
       "id": "h_c5_execution",
       "type": "heading"
@@ -341,10 +383,34 @@
       "type": "paragraph"
     },
     {
+      "citation_ids": [
+        "F02"
+      ],
+      "data": {
+        "headers": [
+          "Proposta",
+          "Créditos"
+        ],
+        "rows": [
+          [
+            "Consulta de andamento",
+            "40"
+          ],
+          [
+            "Avisos de mudança",
+            "20"
+          ]
+        ],
+        "section_key": "c5_execution"
+      },
+      "id": "visual_c5_execution",
+      "type": "table"
+    },
+    {
       "data": {
         "level": 2,
         "section_key": "c5_outcome",
-        "text": "C5 Conduzir: desfecho"
+        "text": "C5 Conduzir: Desfecho"
       },
       "id": "h_c5_outcome",
       "type": "heading"

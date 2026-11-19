@@ -51,6 +51,17 @@
       "z": 1,
       "section_key": "identificacao_versao",
       "display_mode": "content_only"
+    },
+    {
+      "id": "workshop-context",
+      "name": "contexto_workshop",
+      "section_key": "contexto_workshop",
+      "x": 16,
+      "y": 16,
+      "width": 245,
+      "height": 12,
+      "z": 1,
+      "display_mode": "content_only"
     }
   ]
 }

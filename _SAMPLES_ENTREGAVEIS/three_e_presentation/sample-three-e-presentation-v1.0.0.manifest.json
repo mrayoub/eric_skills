@@ -1,15 +1,15 @@
 {
   "artifact_id": "sample-three-e-presentation",
   "branding_version": "1.2.0",
-  "content_sha256": "1a434d49f1946289024bbe968218467f81784fd0c1df90e506cb3b76ca140bdf",
+  "content_sha256": "abf7fec5efa9320358d7280ae51531998f0f8e036db31ec1269bdf80ddf91056",
   "content_version": "1.0.0",
   "deliverable_type": "three_e_presentation",
   "files": {
-    "sample-three-e-presentation-v1.0.0.html": "ed1917876786c451e07615acd18cdd39c14c7b3ef8fe80f09be76b386e580d9c",
-    "sample-three-e-presentation-v1.0.0.json": "1a434d49f1946289024bbe968218467f81784fd0c1df90e506cb3b76ca140bdf",
+    "sample-three-e-presentation-v1.0.0.html": "fdbc3a6ef635f188b71c7c7eb71e706cba445c6ea224718b3fa78c2da9903316",
+    "sample-three-e-presentation-v1.0.0.json": "abf7fec5efa9320358d7280ae51531998f0f8e036db31ec1269bdf80ddf91056",
     "sample-three-e-presentation-v1.0.0.md": "9408d987d69b1855fe661a8ef833f218a95b88c61eb3e8007a7553efdfd09537",
-    "sample-three-e-presentation-v1.0.0.pdf": "503dc1be660c9c9854aab84b56b6ad18a9c076a5f92e07877e18567c410a4ad4",
-    "sample-three-e-presentation-v1.0.0.pptx": "53a6e8eb414a69031e81d01a5590a285bd72dae47a4784a82cfebea031c3e0c1",
+    "sample-three-e-presentation-v1.0.0.pdf": "2da69522e770ee36e92120217cc66ed76ab670bd99b3249fd91fd51756ae880e",
+    "sample-three-e-presentation-v1.0.0.pptx": "da80108e349421585d4d247dc404e18a60b65349cee1dd2d4f7b616e95f5f4d0",
     "sample-three-e-presentation-v1.0.0.txt": "7da626e232309280b0be072853ce758f0b816e78d8baab96a0bc5760320e163b"
   },
   "layout": "presentation",
@@ -17,7 +17,7 @@
   "pdf_engine": "reportlab",
   "profile_sha256": "dc84b7aa005f127480c5d192ea4d67d913e150dc36bdc001a36975fbb840f024",
   "profile_version": "1.3.0",
-  "renderer_version": "2.2.0",
+  "renderer_version": "2.3.0",
   "tokens_sha256": "cbf68e4c022a9a3b89f5483fc217b7046bb8ec91d73f7197076d3d1ce0852bfa",
   "unavailable": {}
 }

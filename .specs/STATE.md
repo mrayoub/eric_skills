@@ -8,3 +8,9 @@
 | AD-002 | active | Relatórios oficiais e apresentações oficiais 4D/3E/5C usam seis novos IDs; os seis IDs antigos permanecem para os depreciados. | Plano entregaveis_oficiais aprovado pelo usuário em 17/11/2026; preserva JSONs anteriores. |
 | AD-003 | active | Playbooks fornecem nomes, significados e ordem padrão; adaptações e versões pocket têm escopo por sessão, sem confundir exclusão por desenho com lacuna. | Orientação expressa do usuário na revisão do plano entregaveis_oficiais; completude é relativa ao escopo aplicado. |
 | AD-004 | active | Os seis oficiais usam a voz analítica da apresentação 5C da autora, preservando evidências, limites e densidades próprias de documento ou pitch. | Orientação expressa do usuário; referência compartilhada tom-oficial.md. |
+
+### Referências visuais 5C
+
+| ID | Decisão | Razão | Status |
+| --- | --- | --- | --- |
+| AD-005 | Nos quatro entregáveis 5C, a identificação da etapa ou do contexto editorial deve permanecer visível separadamente do título analítico; os oficiais preservam a receita nova e seguem o estilo visual dos bons exemplos depreciados. | Correção expressa do usuário em 17/11/2026: "em nenhuma das apresentacoes [...] estao definindo sobre qual fase do workshop aquele slide se refere" e "apesar de usar o conteudo de outra forma o estilo visual [...] deveriam seguir os bom exemplos desses few shots". A identificação de fase já preservada no relatório depreciado é referência a manter. A implementação depende da revisão do plano referencias_fases_estilo_5c. | active |

@@ -86,6 +86,31 @@
       ]
     },
     {
+      "id": "visual_execution_e2",
+      "type": "card_grid",
+      "data": {
+        "section_key": "execution_e2",
+        "columns": 3,
+        "cards": [
+          {
+            "title": "Atendimento",
+            "text": "Abrirá o registro do pedido."
+          },
+          {
+            "title": "Operação",
+            "text": "Atualizará a passagem entre áreas."
+          },
+          {
+            "title": "Apoio técnico",
+            "text": "Verificará acesso e esforço de manutenção."
+          }
+        ]
+      },
+      "citation_ids": [
+        "F02"
+      ]
+    },
+    {
       "id": "h_execution_e3",
       "type": "heading",
       "data": {
@@ -100,6 +125,30 @@
       "data": {
         "section_key": "execution_e3",
         "text": "TC-01: acreditamos que as duas áreas conseguirão manter o pedido atualizado. O teste acompanhará uma rodada simulada; medirá atualizações feitas e tempo de registro. O limiar será fechado antes da coleta, com responsáveis pelo fluxo. O Test Card é prospectivo e ainda precisa do critério aprovado antes da coleta. Não há resultado de uso ou eficácia. O plano separa observar atualização de medir eventual melhoria da previsibilidade."
+      },
+      "citation_ids": [
+        "F02"
+      ]
+    },
+    {
+      "id": "visual_execution_e3",
+      "type": "table",
+      "data": {
+        "section_key": "execution_e3",
+        "headers": [
+          "Observação planejada",
+          "Situação"
+        ],
+        "rows": [
+          [
+            "Atualizações e tempo de registro",
+            "Simulação ainda não executada"
+          ],
+          [
+            "Critério do teste",
+            "A fechar antes da coleta"
+          ]
+        ]
       },
       "citation_ids": [
         "F02"

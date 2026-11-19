@@ -70,7 +70,7 @@
       "type": "heading",
       "data": {
         "section_key": "e1_description",
-        "text": "E1 Esclarecer: descrição da etapa",
+        "text": "E1 Esclarecer: Descrição da etapa",
         "level": 2
       }
     },
@@ -90,7 +90,7 @@
       "type": "heading",
       "data": {
         "section_key": "e1_execution",
-        "text": "E1 Esclarecer: execução realizada",
+        "text": "E1 Esclarecer: Execução realizada",
         "level": 2
       }
     },
@@ -110,7 +110,7 @@
       "type": "heading",
       "data": {
         "section_key": "e1_outcome",
-        "text": "E1 Esclarecer: desfecho",
+        "text": "E1 Esclarecer: Desfecho",
         "level": 2
       }
     },
@@ -130,7 +130,7 @@
       "type": "heading",
       "data": {
         "section_key": "e2_description",
-        "text": "E2 Estruturar: descrição da etapa",
+        "text": "E2 Estruturar: Descrição da etapa",
         "level": 2
       }
     },
@@ -150,7 +150,7 @@
       "type": "heading",
       "data": {
         "section_key": "e2_execution",
-        "text": "E2 Estruturar: execução realizada",
+        "text": "E2 Estruturar: Execução realizada",
         "level": 2
       }
     },
@@ -166,11 +166,36 @@
       ]
     },
     {
+      "id": "visual_e2_execution",
+      "type": "card_grid",
+      "data": {
+        "section_key": "e2_execution",
+        "columns": 3,
+        "cards": [
+          {
+            "title": "Atendimento",
+            "text": "Abrirá o registro do pedido."
+          },
+          {
+            "title": "Operação",
+            "text": "Atualizará a passagem entre áreas."
+          },
+          {
+            "title": "Apoio técnico",
+            "text": "Verificará acesso e esforço de manutenção."
+          }
+        ]
+      },
+      "citation_ids": [
+        "F02"
+      ]
+    },
+    {
       "id": "h_e2_outcome",
       "type": "heading",
       "data": {
         "section_key": "e2_outcome",
-        "text": "E2 Estruturar: desfecho",
+        "text": "E2 Estruturar: Desfecho",
         "level": 2
       }
     },

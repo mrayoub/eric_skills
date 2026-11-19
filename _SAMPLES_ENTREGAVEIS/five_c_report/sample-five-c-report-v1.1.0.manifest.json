@@ -1,13 +1,13 @@
 {
   "artifact_id": "sample-five-c-report",
   "branding_version": "1.2.0",
-  "content_sha256": "089b8eda91e335a9ae8baa13128ed36ff1d56dbe466f4990b27a99061f4e4b2c",
+  "content_sha256": "1aaae9373b402c52336ccd7ab879064c679203520641efcdfc33edb8bc8aed02",
   "content_version": "1.1.0",
   "deliverable_type": "five_c_report",
   "files": {
-    "sample-five-c-report-v1.1.0.docx": "927f28a75d627619799553f2fc29c98b81971103b4a9f670dbfd06191804fb16",
+    "sample-five-c-report-v1.1.0.docx": "21cc920cbd1b0ff0bbec4335b1238ab85f74fb5f9ba2138deb60fc5d4d1b73e0",
     "sample-five-c-report-v1.1.0.html": "fd98c84ef83198b09e665117fc91b0a1f7b183bf2ab1aa07c4dc7e7631efb4ae",
-    "sample-five-c-report-v1.1.0.json": "089b8eda91e335a9ae8baa13128ed36ff1d56dbe466f4990b27a99061f4e4b2c",
+    "sample-five-c-report-v1.1.0.json": "1aaae9373b402c52336ccd7ab879064c679203520641efcdfc33edb8bc8aed02",
     "sample-five-c-report-v1.1.0.md": "2adeed7704d50ef951ad72852675e0fd00c2f32f454ca9fc35214d026ab369b5",
     "sample-five-c-report-v1.1.0.pdf": "2453b27e1839f67b5cec7ef9d2a659bcb71bfc9cc3b4fc8b1230380d0e5168b4",
     "sample-five-c-report-v1.1.0.txt": "bfbeaf6627b30f859f604444e2284846a2470d9de4eba68143a462309864f060"
@@ -17,7 +17,7 @@
   "pdf_engine": "reportlab",
   "profile_sha256": "dc84b7aa005f127480c5d192ea4d67d913e150dc36bdc001a36975fbb840f024",
   "profile_version": "1.3.0",
-  "renderer_version": "2.2.0",
+  "renderer_version": "2.3.0",
   "tokens_sha256": "cbf68e4c022a9a3b89f5483fc217b7046bb8ec91d73f7197076d3d1ce0852bfa",
   "unavailable": {}
 }

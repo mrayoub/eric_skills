@@ -22,6 +22,10 @@
     {
       "data": {
         "section_key": "findings_heading",
+        "stage_refs": [
+          "d1",
+          "d2"
+        ],
         "text": "Entrada incompleta e status invisível atravessaram todo o 4D"
       },
       "id": "heading-findings",
@@ -68,6 +72,10 @@
     {
       "data": {
         "section_key": "solution_hypothesis_heading",
+        "stage_refs": [
+          "d3",
+          "d4"
+        ],
         "text": "Uma entrada orientada com status visível é a hipótese que segue ao 3E"
       },
       "id": "heading-solution_hypothesis",
@@ -87,6 +95,9 @@
     {
       "data": {
         "section_key": "convergence_heading",
+        "stage_refs": [
+          "d4"
+        ],
         "text": "O grupo priorizou o formulário guiado e convergiu para a entrada"
       },
       "id": "heading-convergence",
@@ -163,6 +174,50 @@
     "artifact_id": "sample-four-d-presentation",
     "completeness": "complete",
     "content_version": "1.0.0",
+    "method_application": {
+      "sessions": [
+        {
+          "adaptation_reason": "",
+          "id": "sessao",
+          "out_of_scope_stages": [],
+          "stages": [
+            {
+              "id": "d1",
+              "label": "D1 Descongelar",
+              "meaning": "Alinhar o contexto e explicitar percepções, tensões e expectativas.",
+              "official_stage_ids": [
+                "d1"
+              ]
+            },
+            {
+              "id": "d2",
+              "label": "D2 Diagnosticar",
+              "meaning": "Aprofundar a jornada e as causas, obstáculos e condições do desafio.",
+              "official_stage_ids": [
+                "d2"
+              ]
+            },
+            {
+              "id": "d3",
+              "label": "D3 Desenhar",
+              "meaning": "Gerar alternativas e consolidar propostas ligadas ao diagnóstico.",
+              "official_stage_ids": [
+                "d3"
+              ]
+            },
+            {
+              "id": "d4",
+              "label": "D4 Decidir",
+              "meaning": "Priorizar alternativas com regra explícita e registrar razões e encaminhamentos.",
+              "official_stage_ids": [
+                "d4"
+              ]
+            }
+          ],
+          "variant": "standard"
+        }
+      ]
+    },
     "orientation": "wide",
     "sample": true
   },

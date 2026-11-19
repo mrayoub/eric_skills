@@ -70,7 +70,7 @@
       "type": "heading",
       "data": {
         "section_key": "d1_description",
-        "text": "D1 Descongelar: descrição da etapa",
+        "text": "D1 Descongelar: Descrição da etapa",
         "level": 2
       }
     },
@@ -90,7 +90,7 @@
       "type": "heading",
       "data": {
         "section_key": "d1_execution",
-        "text": "D1 Descongelar: execução realizada",
+        "text": "D1 Descongelar: Execução realizada",
         "level": 2
       }
     },
@@ -110,7 +110,7 @@
       "type": "heading",
       "data": {
         "section_key": "d1_outcome",
-        "text": "D1 Descongelar: desfecho",
+        "text": "D1 Descongelar: Desfecho",
         "level": 2
       }
     },
@@ -130,7 +130,7 @@
       "type": "heading",
       "data": {
         "section_key": "d2_description",
-        "text": "D2 Diagnosticar: descrição da etapa",
+        "text": "D2 Diagnosticar: Descrição da etapa",
         "level": 2
       }
     },
@@ -150,7 +150,7 @@
       "type": "heading",
       "data": {
         "section_key": "d2_execution",
-        "text": "D2 Diagnosticar: execução realizada",
+        "text": "D2 Diagnosticar: Execução realizada",
         "level": 2
       }
     },
@@ -166,11 +166,32 @@
       ]
     },
     {
+      "id": "visual_d2_execution",
+      "type": "card_grid",
+      "data": {
+        "section_key": "d2_execution",
+        "columns": 2,
+        "cards": [
+          {
+            "title": "Registros dispersos",
+            "text": "Protocolo, previsão e responsável em registros diferentes."
+          },
+          {
+            "title": "Passagem entre áreas",
+            "text": "Atendimento e operação relacionaram a passagem ao retrabalho."
+          }
+        ]
+      },
+      "citation_ids": [
+        "F02"
+      ]
+    },
+    {
       "id": "h_d2_outcome",
       "type": "heading",
       "data": {
         "section_key": "d2_outcome",
-        "text": "D2 Diagnosticar: desfecho",
+        "text": "D2 Diagnosticar: Desfecho",
         "level": 2
       }
     },
@@ -190,7 +211,7 @@
       "type": "heading",
       "data": {
         "section_key": "d3_description",
-        "text": "D3 Desenhar: descrição da etapa",
+        "text": "D3 Desenhar: Descrição da etapa",
         "level": 2
       }
     },
@@ -210,7 +231,7 @@
       "type": "heading",
       "data": {
         "section_key": "d3_execution",
-        "text": "D3 Desenhar: execução realizada",
+        "text": "D3 Desenhar: Execução realizada",
         "level": 2
       }
     },
@@ -226,11 +247,36 @@
       ]
     },
     {
+      "id": "visual_d3_execution",
+      "type": "card_grid",
+      "data": {
+        "section_key": "d3_execution",
+        "columns": 3,
+        "cards": [
+          {
+            "title": "Visão compartilhada",
+            "text": "Reunir os registros de acompanhamento."
+          },
+          {
+            "title": "Aviso de mudança",
+            "text": "Comunicar mudanças no pedido."
+          },
+          {
+            "title": "Revisão do repasse",
+            "text": "Reexaminar a passagem entre áreas."
+          }
+        ]
+      },
+      "citation_ids": [
+        "F02"
+      ]
+    },
+    {
       "id": "h_d3_outcome",
       "type": "heading",
       "data": {
         "section_key": "d3_outcome",
-        "text": "D3 Desenhar: desfecho",
+        "text": "D3 Desenhar: Desfecho",
         "level": 2
       }
     },
@@ -250,7 +296,7 @@
       "type": "heading",
       "data": {
         "section_key": "d4_description",
-        "text": "Confrontar condições: descrição da etapa",
+        "text": "Confrontar condições: Descrição da etapa",
         "level": 2
       }
     },
@@ -270,7 +316,7 @@
       "type": "heading",
       "data": {
         "section_key": "d4_execution",
-        "text": "Confrontar condições: execução realizada",
+        "text": "Confrontar condições: Execução realizada",
         "level": 2
       }
     },
@@ -290,7 +336,7 @@
       "type": "heading",
       "data": {
         "section_key": "d4_outcome",
-        "text": "Confrontar condições: desfecho",
+        "text": "Confrontar condições: Desfecho",
         "level": 2
       }
     },

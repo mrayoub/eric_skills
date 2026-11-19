@@ -86,6 +86,27 @@
       ]
     },
     {
+      "id": "visual_execution_c2",
+      "type": "card_grid",
+      "data": {
+        "section_key": "execution_c2",
+        "columns": 2,
+        "cards": [
+          {
+            "title": "Previsão ausente",
+            "text": "Quatro dos seis presentes procuraram atendimento sem previsão."
+          },
+          {
+            "title": "Protocolo útil",
+            "text": "Dois presentes citaram utilidade no protocolo de abertura."
+          }
+        ]
+      },
+      "citation_ids": [
+        "F02"
+      ]
+    },
+    {
       "id": "h_execution_c3",
       "type": "heading",
       "data": {
@@ -120,6 +141,27 @@
       "data": {
         "section_key": "execution_c4",
         "text": "Dois grupos produziram canvases. Um propôs uma consulta com estado, previsão e responsável; outro, avisos quando esses dados mudam. As duas propostas responderam às necessidades confirmadas. As propostas são hipóteses cocriadas. Menos contatos de acompanhamento é benefício esperado, ainda sem medição; atualização dos dados e acesso às informações são dependências a avaliar."
+      },
+      "citation_ids": [
+        "F02"
+      ]
+    },
+    {
+      "id": "visual_execution_c4",
+      "type": "card_grid",
+      "data": {
+        "section_key": "execution_c4",
+        "columns": 2,
+        "cards": [
+          {
+            "title": "Consulta de andamento",
+            "text": "Estado, previsão e responsável disponíveis para consulta."
+          },
+          {
+            "title": "Avisos de mudança",
+            "text": "Informar quando estado, previsão ou responsável mudarem."
+          }
+        ]
       },
       "citation_ids": [
         "F02"

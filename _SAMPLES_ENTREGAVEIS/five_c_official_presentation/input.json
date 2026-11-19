@@ -86,6 +86,27 @@
       ]
     },
     {
+      "id": "visual_execution_c2",
+      "type": "card_grid",
+      "data": {
+        "section_key": "execution_c2",
+        "columns": 2,
+        "cards": [
+          {
+            "title": "Previsão ausente",
+            "text": "Quatro dos seis presentes procuraram atendimento sem previsão."
+          },
+          {
+            "title": "Protocolo útil",
+            "text": "Dois presentes citaram utilidade no protocolo de abertura."
+          }
+        ]
+      },
+      "citation_ids": [
+        "F02"
+      ]
+    },
+    {
       "id": "h_execution_c3",
       "type": "heading",
       "data": {
@@ -126,6 +147,27 @@
       ]
     },
     {
+      "id": "visual_execution_c4",
+      "type": "card_grid",
+      "data": {
+        "section_key": "execution_c4",
+        "columns": 2,
+        "cards": [
+          {
+            "title": "Consulta de andamento",
+            "text": "Estado, previsão e responsável disponíveis para consulta."
+          },
+          {
+            "title": "Avisos de mudança",
+            "text": "Informar quando estado, previsão ou responsável mudarem."
+          }
+        ]
+      },
+      "citation_ids": [
+        "F02"
+      ]
+    },
+    {
       "id": "h_execution_c5",
       "type": "heading",
       "data": {
@@ -140,6 +182,30 @@
       "data": {
         "section_key": "execution_c5",
         "text": "Cada um dos seis presentes recebeu dez créditos. A consulta recebeu quarenta dos sessenta créditos; os avisos, vinte. A ata registrou a objeção sobre a possibilidade de mostrar uma previsão desatualizada. A consulta ficou como preferência para investigação. A distribuição não aprova implementação nem demonstra eficácia; a qualidade da atualização segue como condição para testar a proposta."
+      },
+      "citation_ids": [
+        "F02"
+      ]
+    },
+    {
+      "id": "visual_execution_c5",
+      "type": "table",
+      "data": {
+        "section_key": "execution_c5",
+        "headers": [
+          "Proposta",
+          "Créditos"
+        ],
+        "rows": [
+          [
+            "Consulta de andamento",
+            "40"
+          ],
+          [
+            "Avisos de mudança",
+            "20"
+          ]
+        ]
       },
       "citation_ids": [
         "F02"

@@ -1,0 +1,29 @@
+[
+  {
+    "name": "dores",
+    "width": 1296,
+    "height": 729,
+    "file": "/Users/mayoub/Desktop/workspaces/eric_skills/.specs/features/referencias_fases_estilo_5c/captures/fewshot-dores.running.png"
+  },
+  {
+    "name": "triangulacao",
+    "width": 1296,
+    "height": 729,
+    "file": "/Users/mayoub/Desktop/workspaces/eric_skills/.specs/features/referencias_fases_estilo_5c/captures/fewshot-triangulacao.running.png"
+  },
+  {
+    "name": "propostas",
+    "width": 1296,
+    "height": 729,
+    "file": "/Users/mayoub/Desktop/workspaces/eric_skills/.specs/features/referencias_fases_estilo_5c/captures/fewshot-propostas.running.png"
+  },
+  {
+    "name": "relatorio",
+    "width": 1137,
+    "height": 804,
+    "file": "/Users/mayoub/Desktop/workspaces/eric_skills/.specs/features/referencias_fases_estilo_5c/captures/fewshot-relatorio.running.png",
+    "source": "/Users/mayoub/Desktop/workspaces/eric_skills/_GALERIA/saida/five_c_report/sample-five-c-report-v1.1.0.pdf",
+    "page": 1,
+    "scale": 1.35
+  }
+]

@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-RENDERER_VERSION = "2.2.0"
+RENDERER_VERSION = "2.3.0"
 DELIVERABLE_LABELS = {
     "briefing": "Entrevista Inicial de sete campos",
     "briefing_one_page": "Briefing",
@@ -217,6 +217,10 @@ def validate(content: dict[str, Any], profiles: dict[str, Any]) -> dict[str, Any
         if application_errors:
             raise ValueError("metadata.method_application: " + "; ".join(error.message for error in application_errors[:8]))
 
+    context_errors = pdf_module().workshop().validate(content)
+    if context_errors:
+        raise ValueError('Contexto do workshop inválido: ' + '; '.join(context_errors))
+
     # Perfil de conteúdo opcional: exige seções além do contrato do tipo nas versões completas.
     content_profile = meta.get("content_profile")
     if content_profile is not None:
@@ -344,7 +348,7 @@ def block_text(block: dict[str, Any]) -> str:
         if key in data and data[key] not in (None, "", []):
             parts.append(value_text(data[key]))
     for key, value in data.items():
-        if key in {"title", "label", "text", "description", "content", "value", "section_key", "layout", "level", "ordered", "headers", "columns", "rows", "tone"}:
+        if key in {"title", "label", "text", "description", "content", "value", "section_key", "stage_refs", "layout", "level", "ordered", "headers", "columns", "rows", "tone"}:
             continue
         if value not in (None, "", []):
             parts.append(f"{field_label(key)}: {value_text(value)}")
@@ -692,6 +696,16 @@ def html_score_panel(block: dict[str, Any], tokens: dict[str, Any], measure: dic
 def html_flow_row(row: list[dict[str, Any]], tokens: dict[str, Any], width_pt: float, measure: dict[str, Any] | None) -> str:
     """Espelha _flow_row do PDF: card compacto, caixa escura sem título ou painel de notas."""
     pdf = pdf_module()
+    if row[0].get('parts'):
+        cell = row[0]
+        pieces = []
+        for part in cell['parts']:
+            heading = f'<h3 class="st-card_title">{_text(block_text(part["heading"]))}</h3>' if part['heading'] else ''
+            body = ''.join(html_report_block(block, 0, width_pt - 22, measure, tokens) + _gap(4) for block in part['blocks'])
+            pieces.append(f'<section class="stage-part">{heading}{body}</section>')
+        return (f'<section class="stage-group" data-stage="{html.escape(cell["stage_id"])}">'
+                f'<h2 class="band st-report_section">{_text(block_text(cell["heading"]))}</h2>'
+                f'<div style="padding: 7pt 11pt;">{"".join(pieces)}</div></section>')
     half_pt = (width_pt - 8) / 2
     if len(row) == 1 and row[0]["mode"] == "tabular_list":
         cell = row[0]
@@ -889,7 +903,7 @@ def render_presentation_html(content: dict[str, Any], tokens: dict[str, Any]) ->
         def sources_fit(lines: list[str]) -> bool:
             return len(lines) <= 8
     slides = pdf_module().plan_slides(content, block_text, table_rows, table_views,
-                                      body_w * PT_PER_MM, body_h * PT_PER_MM, sources_fit)
+                                      body_w * PT_PER_MM, body_h * PT_PER_MM, sources_fit, tokens=tokens)
     uri, image_w, image_h = _logo(tokens)
     scale = min(min(logo_w, 38) / image_w, min(logo_h, 11) / image_h)
     logo = (f'<img class="slide-logo" src="{uri}" alt="CCEE" style="left: {_number(logo_x + logo_w - image_w * scale)}mm; '
@@ -905,6 +919,11 @@ def render_presentation_html(content: dict[str, Any], tokens: dict[str, Any]) ->
     rendered = []
     for number, (kind, payload) in enumerate(slides, 1):
         parts = [logo]
+        if pdf_module().workshop().applies(content):
+            context = getattr(payload[0], 'context', '') if kind == 'section' else pdf_module().workshop().label(content, 'cover' if kind == 'cover' else 'sources')
+            slot = slots.get('contexto_workshop', {'x': title_x, 'y': 16, 'width': 245, 'height': 12})
+            parts.append(frame(*(float(slot[k]) for k in ('x', 'y', 'width', 'height')),
+                               f'<p class="workshop-context st-context">{_text(context)}</p>'))
         if kind == "cover":
             parts.append('<div class="cover-bar"></div>')
             parts.append(frame(title_x, title_y, title_w, title_h + 34,
@@ -1508,7 +1527,12 @@ def render_docx(content: dict[str, Any], tokens: dict[str, Any], profile: dict[s
                     cell_margins(cell, 140, 180, 140, 180)
                     cell_border(cell, "start", accent, 24)
                 grid.rows[0].height_rule = WD_ROW_HEIGHT_RULE.AT_LEAST
-                paragraph_text(target.add_paragraph(), "", "body").paragraph_format.space_after = Pt(6)
+                gap = paragraph_text(target.add_paragraph(), "", "body")
+                if content['deliverable_type'].endswith('_official_report'):
+                    gap.paragraph_format.line_spacing = Pt(1)
+                    gap.paragraph_format.space_after = Pt(4)
+                else:
+                    gap.paragraph_format.space_after = Pt(6)
         elif kind == "table":
             # No relatório IQB, a matriz de 40 critérios começa após a página de síntese.
             # O PDF faz a mesma quebra ao manter o cabeçalho da matriz com as primeiras linhas.
@@ -1549,7 +1573,12 @@ def render_docx(content: dict[str, Any], tokens: dict[str, Any], profile: dict[s
                             paragraph.paragraph_format.line_spacing = Pt(specs["table_body"]["leading"])
                             for run in paragraph.runs:
                                 format_run(run, "table_header" if heads and row_index == 0 else "table_body")
-                paragraph_text(target.add_paragraph(), "", "body").paragraph_format.space_after = Pt(7)
+                gap = paragraph_text(target.add_paragraph(), "", "body")
+                if content['deliverable_type'].endswith('_official_report'):
+                    gap.paragraph_format.line_spacing = Pt(1)
+                    gap.paragraph_format.space_after = Pt(4)
+                else:
+                    gap.paragraph_format.space_after = Pt(7)
             if score_summary(block):
                 paragraph_text(target.add_paragraph(), score_summary(block), "body")
         elif kind == "list":
@@ -1644,11 +1673,39 @@ def render_docx(content: dict[str, Any], tokens: dict[str, Any], profile: dict[s
                 except ImportError:
                     pass  # DOCX continua disponível quando o motor de PDF não está instalado.
             flow_page = 0
-            for flow_row in flow_rows:
+            for row_index, flow_row in enumerate(flow_rows):
                 target_page = max((official_section_pages.get(cell["key"], flow_page) for cell in flow_row), default=flow_page)
                 while flow_page < target_page:
-                    doc.add_page_break()
+                    boundary = doc.add_paragraph()
+                    boundary.paragraph_format.page_break_before = True
+                    boundary.paragraph_format.line_spacing = Pt(1)
+                    boundary.paragraph_format.space_before = Pt(0)
+                    boundary.paragraph_format.space_after = Pt(0)
                     flow_page += 1
+                next_row = flow_rows[row_index + 1] if row_index + 1 < len(flow_rows) else []
+                next_page = max((official_section_pages.get(cell['key'], flow_page) for cell in next_row), default=flow_page)
+                boundary_next = next_page > flow_page
+                if flow_row[0].get('parts'):
+                    group = flow_row[0]
+                    table = doc.add_table(rows=1, cols=1)
+                    table.autofit = False
+                    table.columns[0].width = available_width
+                    head = table.cell(0, 0)
+                    paragraph_text(head.paragraphs[0], block_text(group['heading']), 'section')
+                    band(head.paragraphs[0], inset_pt=9, vertical_pt=5)
+                    table.rows[0]._tr.get_or_add_trPr().append(OxmlElement('w:tblHeader'))
+                    for part in group['parts']:
+                        cell = table.add_row().cells[0]
+                        cell_margins(cell, 100, 140, 100, 140)
+                        if part['heading']:
+                            paragraph_text(cell.paragraphs[0], block_text(part['heading']), 'card_title')
+                        for child in part['blocks']:
+                            add_block(cell, child)
+                    if not boundary_next:
+                        gap = doc.add_paragraph()
+                        gap.paragraph_format.line_spacing = Pt(1)
+                        gap.paragraph_format.space_after = Pt(7)
+                    continue
                 if len(flow_row) == 1 and flow_row[0]["mode"] == "tabular_list":
                     for child in flow_row[0]["blocks"]:
                         add_block(doc, child)
@@ -1678,10 +1735,11 @@ def render_docx(content: dict[str, Any], tokens: dict[str, Any], profile: dict[s
                                 paragraph_text(cell.add_paragraph(), block_text(child), "body_inverse")
                             else:
                                 add_block(cell, child)
-                flow_gap = doc.add_paragraph()
-                official_flow = content["deliverable_type"].endswith("_official_report")
-                flow_gap.paragraph_format.line_spacing = Pt(1 if official_flow else 11)
-                flow_gap.paragraph_format.space_after = Pt(7 if official_flow else 9)
+                if not boundary_next:
+                    flow_gap = doc.add_paragraph()
+                    official_flow = content["deliverable_type"].endswith("_official_report")
+                    flow_gap.paragraph_format.line_spacing = Pt(1 if official_flow else 11)
+                    flow_gap.paragraph_format.space_after = Pt(7 if official_flow else 9)
         sections = pdf_module().group_sections(remaining_blocks, block_text)
         section_keys = {block_text(block): block.get("data", {}).get("section_key")
                         for block in remaining_blocks if block["type"] == "heading"}
@@ -1780,10 +1838,7 @@ def load_pptx_layout(deliverable_type: str) -> dict[str, Any] | None:
     mm_to_in = 1 / 25.4
     canvas = data.get("canvas", {})
     slots = {}
-    for slot in data.get("slots", []):
-        name = slot.get("name")
-        if not name:
-            continue
+    for name, slot in (load_presentation_layout(deliverable_type) or {}).items():
         slots[name] = {k: slot[k] * mm_to_in for k in ("x", "y", "width", "height") if k in slot}
     return {
         "width_in": canvas.get("width", 0) * mm_to_in,
@@ -1810,7 +1865,8 @@ def render_pptx(content: dict[str, Any], tokens: dict[str, Any], path: Path) -> 
     pdf = pdf_module()
     layout = load_pptx_layout(content["deliverable_type"])
     fallback = {"logo": (.63, .63, 12.09, .63), "titulo_slide": (.63, 1.26, 12.09, .94),
-                "corpo_slide": (.63, 2.2, 12.09, 4.25), "rodape_slide": (.63, 6.46, 12.09, .39)}
+                "corpo_slide": (.63, 2.2, 12.09, 4.25), "rodape_slide": (.63, 6.46, 12.09, .39),
+                "contexto_workshop": (16/25.4, 16/25.4, 245/25.4, 12/25.4)}
 
     def rect(name: str) -> tuple[float, float, float, float]:
         """Slot em pontos, origem no canto superior esquerdo."""
@@ -2053,7 +2109,7 @@ def render_pptx(content: dict[str, Any], tokens: dict[str, Any], path: Path) -> 
     def sources_fit(lines: list[str]) -> bool:
         return sum(height(pdf._markup(line), "source", body_r[2]) + 12 for line in lines) <= body_r[3]
 
-    slides = pdf.plan_slides(content, block_text, table_rows, table_views, body_r[2], body_r[3], sources_fit)
+    slides = pdf.plan_slides(content, block_text, table_rows, table_views, body_r[2], body_r[3], sources_fit, tokens=tokens)
     # O PDF recusa conteúdo que não cabe; no PPTX, texto longo demais continua em outro slide, sem partir palavras.
     scratch = Presentation().slides.add_slide(Presentation().slide_layouts[6])
 
@@ -2085,13 +2141,13 @@ def render_pptx(content: dict[str, Any], tokens: dict[str, Any], path: Path) -> 
                     piece = {**block, "data": {**block.get("data", {}), "text": " ".join(words[:low])}}
                     if block_height(piece) > room and current:
                         expanded.append(("section", (title, current)))
-                        title, current, used = (title if title.endswith("(continuação)") else title + " (continuação)"), [], 0.0
+                        title, current, used = (title if title.endswith("(continuação)") else pdf.workshop().continued(title)), [], 0.0
                         continue
                     words = words[low:]
                     current.append(piece)
                     if words:
                         expanded.append(("section", (title, current)))
-                        title = title if title.endswith("(continuação)") else title + " (continuação)"
+                        title = title if title.endswith("(continuação)") else pdf.workshop().continued(title)
                         current, used = [], 0.0
                     else:
                         used += block_height(piece) + 12
@@ -2113,6 +2169,10 @@ def render_pptx(content: dict[str, Any], tokens: dict[str, Any], path: Path) -> 
         picture.left = emu(logo_r[0] + logo_r[2]) - picture.width
         picture.top = emu(logo_r[1] + (logo_r[3] / 2)) - picture.height // 2 if logo_r[3] else emu(logo_r[1])
         body_x, body_y, body_w, body_h = body_r
+        if pdf.workshop().applies(content):
+            context = getattr(payload[0], 'context', '') if kind == 'section' else pdf.workshop().label(content, 'cover' if kind == 'cover' else 'sources')
+            shape = textbox(slide, *rect('contexto_workshop'), [('context', [(context, False)], 0)])
+            shape.name = 'contexto_workshop'
         if kind == "cover":
             textbox(slide, title_r[0], title_r[1], title_r[2], title_r[3] + 34 * mm, [
                 ("eyebrow", [(header_label(content).upper(), False)], 0),

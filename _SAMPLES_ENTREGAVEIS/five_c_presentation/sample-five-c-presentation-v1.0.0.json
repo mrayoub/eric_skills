@@ -41,6 +41,9 @@
     {
       "data": {
         "section_key": "pains_heading",
+        "stage_refs": [
+          "c2"
+        ],
         "text": "Participantes descrevem falta de status como a principal fricção"
       },
       "id": "heading-pains",
@@ -84,6 +87,10 @@
     {
       "data": {
         "section_key": "pain_map_heading",
+        "stage_refs": [
+          "c2",
+          "c3"
+        ],
         "text": "Três dores fictícias concentram os relatos sobre solicitações de dados"
       },
       "id": "heading-pain_map",
@@ -127,6 +134,9 @@
     {
       "data": {
         "section_key": "mentions_heading",
+        "stage_refs": [
+          "c3"
+        ],
         "text": "Acompanhamento lidera as menções, à frente da clareza do pedido"
       },
       "id": "heading-mentions",
@@ -174,6 +184,11 @@
     {
       "data": {
         "section_key": "diagnosis_check_heading",
+        "stage_refs": [
+          "c1",
+          "c2",
+          "c3"
+        ],
         "text": "A escuta corrobora o diagnóstico e destaca devoluções como tema emergente"
       },
       "id": "heading-diagnosis_check",
@@ -225,6 +240,9 @@
     {
       "data": {
         "section_key": "proposals_heading",
+        "stage_refs": [
+          "c4"
+        ],
         "text": "Os grupos propuseram status visível, formulário guiado e orientação prévia"
       },
       "id": "heading-proposals",
@@ -268,6 +286,9 @@
     {
       "data": {
         "section_key": "prioritization_heading",
+        "stage_refs": [
+          "c5"
+        ],
         "text": "Status visível recebeu quase metade dos créditos do C5"
       },
       "id": "heading-prioritization",
@@ -355,6 +376,58 @@
     "artifact_id": "sample-five-c-presentation",
     "completeness": "complete",
     "content_version": "1.0.0",
+    "method_application": {
+      "sessions": [
+        {
+          "adaptation_reason": "",
+          "id": "sessao",
+          "out_of_scope_stages": [],
+          "stages": [
+            {
+              "id": "c1",
+              "label": "C1 Contextualizar",
+              "meaning": "Apresentar o desafio, suas fontes, objetivo e combinados.",
+              "official_stage_ids": [
+                "c1"
+              ]
+            },
+            {
+              "id": "c2",
+              "label": "C2 Compreender",
+              "meaning": "Escutar experiências, dificuldades e oportunidades com episódios concretos.",
+              "official_stage_ids": [
+                "c2"
+              ]
+            },
+            {
+              "id": "c3",
+              "label": "C3 Confirmar",
+              "meaning": "Converter dores priorizadas em experiência desejada e critérios observáveis.",
+              "official_stage_ids": [
+                "c3"
+              ]
+            },
+            {
+              "id": "c4",
+              "label": "C4 Cocriar",
+              "meaning": "Gerar e desenvolver propostas em conjunto, ligadas às dores identificadas.",
+              "official_stage_ids": [
+                "c4"
+              ]
+            },
+            {
+              "id": "c5",
+              "label": "C5 Conduzir",
+              "meaning": "Apresentar propostas, priorizar com regra acordada e definir encaminhamentos.",
+              "official_stage_ids": [
+                "c5"
+              ]
+            }
+          ],
+          "variant": "standard"
+        }
+      ]
+    },
     "orientation": "wide",
     "sample": true
   },

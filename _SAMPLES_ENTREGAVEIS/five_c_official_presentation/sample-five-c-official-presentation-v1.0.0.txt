@@ -28,6 +28,13 @@ Quatro dos seis presentes relataram procurar atendimento quando não viam uma pr
 
 Fontes: F02
 
+| Card | Conteúdo |
+| --- | --- |
+| Previsão ausente | Previsão ausente: Quatro dos seis presentes procuraram atendimento sem previsão. |
+| Protocolo útil | Protocolo útil: Dois presentes citaram utilidade no protocolo de abertura. |
+
+Fontes: F02
+
 A experiência desejada exige saber quem responde pelo próximo movimento
 
 A confirmação reuniu três necessidades: ver o estado, entender a previsão e identificar o responsável. Os participantes descreveram situações em que a previsão muda e pediram que o motivo da mudança fosse visível. Os critérios desejados foram registrados como sinais observáveis de acompanhamento. Não houve aprovação de meta de prazo nem medição de satisfação.
@@ -40,9 +47,23 @@ Dois grupos produziram canvases. Um propôs uma consulta com estado, previsão e
 
 Fontes: F02
 
+| Card | Conteúdo |
+| --- | --- |
+| Consulta de andamento | Consulta de andamento: Estado, previsão e responsável disponíveis para consulta. |
+| Avisos de mudança | Avisos de mudança: Informar quando estado, previsão ou responsável mudarem. |
+
+Fontes: F02
+
 A consulta de andamento recebeu mais créditos entre os presentes
 
 Cada um dos seis presentes recebeu dez créditos. A consulta recebeu quarenta dos sessenta créditos; os avisos, vinte. A ata registrou a objeção sobre a possibilidade de mostrar uma previsão desatualizada. A consulta ficou como preferência para investigação. A distribuição não aprova implementação nem demonstra eficácia; a qualidade da atualização segue como condição para testar a proposta.
+
+Fontes: F02
+
+| Proposta | Créditos |
+| --- | --- |
+| Consulta de andamento | 40 |
+| Avisos de mudança | 20 |
 
 Fontes: F02
 

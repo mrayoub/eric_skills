@@ -1,0 +1,79 @@
+[
+  {
+    "file": "captures/fewshot-dores.png",
+    "source": "_SAMPLES_ENTREGAVEIS/five_c_presentation/sample-five-c-presentation-v1.0.0.pdf",
+    "source_sha256": "b12e9ad7b83bc91437b8e160ebaf4330250da0593b6028d0b9a4fd8e9e7a1b79",
+    "page": 4,
+    "pixel_size": [
+      1296,
+      729
+    ],
+    "role": "binding_visual"
+  },
+  {
+    "file": "captures/fewshot-triangulacao.png",
+    "source": "_SAMPLES_ENTREGAVEIS/five_c_presentation/sample-five-c-presentation-v1.0.0.pdf",
+    "source_sha256": "b12e9ad7b83bc91437b8e160ebaf4330250da0593b6028d0b9a4fd8e9e7a1b79",
+    "page": 9,
+    "pixel_size": [
+      1296,
+      729
+    ],
+    "role": "binding_visual"
+  },
+  {
+    "file": "captures/fewshot-propostas.png",
+    "source": "_SAMPLES_ENTREGAVEIS/five_c_presentation/sample-five-c-presentation-v1.0.0.pdf",
+    "source_sha256": "b12e9ad7b83bc91437b8e160ebaf4330250da0593b6028d0b9a4fd8e9e7a1b79",
+    "page": 10,
+    "pixel_size": [
+      1296,
+      729
+    ],
+    "role": "binding_visual"
+  },
+  {
+    "file": "captures/fewshot-relatorio.png",
+    "source": "_SAMPLES_ENTREGAVEIS/five_c_report/sample-five-c-report-v1.1.0.pdf",
+    "source_sha256": "2453b27e1839f67b5cec7ef9d2a659bcb71bfc9cc3b4fc8b1230380d0e5168b4",
+    "page": 1,
+    "pixel_size": [
+      1137,
+      804
+    ],
+    "role": "binding_visual"
+  },
+  {
+    "file": "evidence/baseline-oficial-c2.png",
+    "source": "/Users/mayoub/Downloads/Samples-5C-skill-1.4.4/02-apresentacao-oficial/02-apresentacao-oficial-5c-skill-1-4-4-v1.0.0.pdf",
+    "source_sha256": "cec71ab08e552466ac33995f7914829e039ea9b043d35c688ff3378ead42716d",
+    "page": 5,
+    "pixel_size": [
+      1296,
+      729
+    ],
+    "role": "baseline"
+  },
+  {
+    "file": "evidence/baseline-depreciada-dores.png",
+    "source": "/Users/mayoub/Downloads/Samples-5C-skill-1.4.4/04-apresentacao-depreciada/04-apresentacao-depreciada-5c-skill-1-4-4-v1.0.0.pdf",
+    "source_sha256": "56b754a1f0fd1bcb50d74dd0fe34eff331559e20e8d3243bb476f3ea39558cf0",
+    "page": 4,
+    "pixel_size": [
+      1296,
+      729
+    ],
+    "role": "baseline"
+  },
+  {
+    "file": "evidence/baseline-relatorio-oficial.png",
+    "source": "/Users/mayoub/Downloads/Samples-5C-skill-1.4.4/01-relatorio-oficial/01-relatorio-oficial-5c-skill-1-4-4-v1.0.0.pdf",
+    "source_sha256": "2c478ab93f2ee1f4afd9a7d0e6f3c73e5422da1d79179e0e0e0572e7c5b3ed82",
+    "page": 2,
+    "pixel_size": [
+      1137,
+      804
+    ],
+    "role": "baseline"
+  }
+]

@@ -3,6 +3,9 @@
     {
       "data": {
         "section_key": "solution_heading",
+        "stage_refs": [
+          "e1"
+        ],
         "text": "A entrada guiada é a solução que sai do 3E fictício"
       },
       "id": "heading-solution",
@@ -22,6 +25,10 @@
     {
       "data": {
         "section_key": "traceability_heading",
+        "stage_refs": [
+          "e1",
+          "e2"
+        ],
         "text": "Cada componente do primeiro recorte responde a uma dor do 4D"
       },
       "id": "heading-traceability",
@@ -77,6 +84,10 @@
     {
       "data": {
         "section_key": "build_and_test_heading",
+        "stage_refs": [
+          "e2",
+          "e3"
+        ],
         "text": "Perguntas guiadas e teste de completude vêm primeiro"
       },
       "id": "heading-build_and_test",
@@ -167,6 +178,42 @@
     "artifact_id": "sample-three-e-presentation",
     "completeness": "complete",
     "content_version": "1.0.0",
+    "method_application": {
+      "sessions": [
+        {
+          "adaptation_reason": "",
+          "id": "sessao",
+          "out_of_scope_stages": [],
+          "stages": [
+            {
+              "id": "e1",
+              "label": "E1 Esclarecer",
+              "meaning": "Refinar a hipótese de solução, valor, escopo e critérios.",
+              "official_stage_ids": [
+                "e1"
+              ]
+            },
+            {
+              "id": "e2",
+              "label": "E2 Estruturar",
+              "meaning": "Definir componentes, construção, dependências, responsáveis e prazos.",
+              "official_stage_ids": [
+                "e2"
+              ]
+            },
+            {
+              "id": "e3",
+              "label": "E3 Experimentar",
+              "meaning": "Planejar testes com hipótese, teste, medida e critério, sem antecipar resultados.",
+              "official_stage_ids": [
+                "e3"
+              ]
+            }
+          ],
+          "variant": "standard"
+        }
+      ]
+    },
     "orientation": "wide",
     "sample": true
   },

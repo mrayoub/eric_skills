@@ -81,6 +81,31 @@
       "type": "paragraph"
     },
     {
+      "citation_ids": [
+        "F02"
+      ],
+      "data": {
+        "cards": [
+          {
+            "text": "Abrirá o registro do pedido.",
+            "title": "Atendimento"
+          },
+          {
+            "text": "Atualizará a passagem entre áreas.",
+            "title": "Operação"
+          },
+          {
+            "text": "Verificará acesso e esforço de manutenção.",
+            "title": "Apoio técnico"
+          }
+        ],
+        "columns": 3,
+        "section_key": "execution_e2"
+      },
+      "id": "visual_execution_e2",
+      "type": "card_grid"
+    },
+    {
       "data": {
         "level": 2,
         "section_key": "execution_e3",
@@ -99,6 +124,30 @@
       },
       "id": "p_execution_e3",
       "type": "paragraph"
+    },
+    {
+      "citation_ids": [
+        "F02"
+      ],
+      "data": {
+        "headers": [
+          "Observação planejada",
+          "Situação"
+        ],
+        "rows": [
+          [
+            "Atualizações e tempo de registro",
+            "Simulação ainda não executada"
+          ],
+          [
+            "Critério do teste",
+            "A fechar antes da coleta"
+          ]
+        ],
+        "section_key": "execution_e3"
+      },
+      "id": "visual_execution_e3",
+      "type": "table"
     },
     {
       "data": {

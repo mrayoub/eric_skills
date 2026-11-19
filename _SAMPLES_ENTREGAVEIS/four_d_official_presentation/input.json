@@ -86,6 +86,27 @@
       ]
     },
     {
+      "id": "visual_execution_d2",
+      "type": "card_grid",
+      "data": {
+        "section_key": "execution_d2",
+        "columns": 2,
+        "cards": [
+          {
+            "title": "Registros dispersos",
+            "text": "Protocolo, previsão e responsável em registros diferentes."
+          },
+          {
+            "title": "Passagem entre áreas",
+            "text": "Atendimento e operação relacionaram a passagem ao retrabalho."
+          }
+        ]
+      },
+      "citation_ids": [
+        "F02"
+      ]
+    },
+    {
       "id": "h_execution_d3",
       "type": "heading",
       "data": {
@@ -106,6 +127,31 @@
       ]
     },
     {
+      "id": "visual_execution_d3",
+      "type": "card_grid",
+      "data": {
+        "section_key": "execution_d3",
+        "columns": 3,
+        "cards": [
+          {
+            "title": "Visão compartilhada",
+            "text": "Reunir os registros de acompanhamento."
+          },
+          {
+            "title": "Aviso de mudança",
+            "text": "Comunicar mudanças no pedido."
+          },
+          {
+            "title": "Revisão do repasse",
+            "text": "Reexaminar a passagem entre áreas."
+          }
+        ]
+      },
+      "citation_ids": [
+        "F02"
+      ]
+    },
+    {
       "id": "h_execution_d4",
       "type": "heading",
       "data": {
@@ -120,6 +166,34 @@
       "data": {
         "section_key": "execution_d4",
         "text": "Cada participante recebeu três créditos. A visão compartilhada recebeu oito dos doze créditos; o aviso recebeu três e a revisão do repasse, um. A ata conservou a objeção sobre atualização dos dados. A preferência orienta o que aprofundar no 3E. Não houve aprovação de construção; responsabilidade pela atualização e esforço de manutenção continuam abertos."
+      },
+      "citation_ids": [
+        "F02"
+      ]
+    },
+    {
+      "id": "visual_execution_d4",
+      "type": "table",
+      "data": {
+        "section_key": "execution_d4",
+        "headers": [
+          "Alternativa",
+          "Créditos"
+        ],
+        "rows": [
+          [
+            "Visão compartilhada",
+            "8"
+          ],
+          [
+            "Aviso de mudança",
+            "3"
+          ],
+          [
+            "Revisão do repasse",
+            "1"
+          ]
+        ]
       },
       "citation_ids": [
         "F02"

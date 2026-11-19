@@ -47,7 +47,9 @@ mais recente das 14 skills (mais `catalog.json` e `SHA256SUMS`); cada versão ta
 é um ZIP com a pasta da skill na raiz.
 
 - **Claude.ai ou app do Claude:** Customize → Skills → *Upload a skill*. Se a interface não aceitar a
-  extensão `.skill`, renomeie uma cópia para `.zip`.
+  extensão `.skill`, renomeie uma cópia para `.zip`. Envie o pacote completo nesse fluxo: anexar o
+  arquivo a uma conversa para análise não comprova sua instalação. Ao atualizar, preserve também
+  `references/`, `scripts/` e `assets/`; salvar somente o `SKILL.md` deixa dependências ausentes.
 - **ChatGPT:** envie o mesmo arquivo pelo fluxo de instalação de skills.
 - **Claude Code (manual):** descompacte em `~/.claude/skills/`.
 - **Codex (manual):** descompacte em `~/.agents/skills/`.

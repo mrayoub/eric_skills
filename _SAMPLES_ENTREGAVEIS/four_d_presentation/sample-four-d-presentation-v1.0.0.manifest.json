@@ -1,15 +1,15 @@
 {
   "artifact_id": "sample-four-d-presentation",
   "branding_version": "1.2.0",
-  "content_sha256": "e33786702da8384127318d1c4ab4e2e3c198b0b9b8240765eae1ed9bb42e7652",
+  "content_sha256": "7c4e7091f0cb506fb593e34e88eae295c7ffa72e36d77c0f7d3aefa227ff1024",
   "content_version": "1.0.0",
   "deliverable_type": "four_d_presentation",
   "files": {
-    "sample-four-d-presentation-v1.0.0.html": "954d4c21420875edbe851d7cd4e44590b14c67b58a47f4e927401b0d62478102",
-    "sample-four-d-presentation-v1.0.0.json": "e33786702da8384127318d1c4ab4e2e3c198b0b9b8240765eae1ed9bb42e7652",
+    "sample-four-d-presentation-v1.0.0.html": "33f4865f6502954abc099f393d1f5383f07a8bb6d3325640b92fefae2afaa635",
+    "sample-four-d-presentation-v1.0.0.json": "7c4e7091f0cb506fb593e34e88eae295c7ffa72e36d77c0f7d3aefa227ff1024",
     "sample-four-d-presentation-v1.0.0.md": "0289fb2cd94fdd37f864fd98d9390ca4f8b1f29134e2ece5a3d1e6908ba31be4",
-    "sample-four-d-presentation-v1.0.0.pdf": "a44978dbeafea6ebc5689aadc0c524928157e15bc0addcbb89a7104742708663",
-    "sample-four-d-presentation-v1.0.0.pptx": "c71f8c5555ba243b0be9dc3845296709f7d5f573cffd0415f3607fc315ddcfb5",
+    "sample-four-d-presentation-v1.0.0.pdf": "47693aaa86d686b4197d255f38e919b28899708e7e9350f7e4e0c69987b8d898",
+    "sample-four-d-presentation-v1.0.0.pptx": "13d4a44947f8b7aa386fd40998af757a0db682884e68f5cc4d863612c006e29e",
     "sample-four-d-presentation-v1.0.0.txt": "f1447473f007be8726787746212eff24bf2d4229e40ebf960b9ee2c48fbb8a78"
   },
   "layout": "presentation",
@@ -17,7 +17,7 @@
   "pdf_engine": "reportlab",
   "profile_sha256": "dc84b7aa005f127480c5d192ea4d67d913e150dc36bdc001a36975fbb840f024",
   "profile_version": "1.3.0",
-  "renderer_version": "2.2.0",
+  "renderer_version": "2.3.0",
   "tokens_sha256": "cbf68e4c022a9a3b89f5483fc217b7046bb8ec91d73f7197076d3d1ce0852bfa",
   "unavailable": {}
 }
