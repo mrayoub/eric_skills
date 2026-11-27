@@ -496,12 +496,13 @@ sup {{ font-size: 7.5pt; line-height: 0; vertical-align: 3pt; }}
 .boxed-table th, .boxed-table td {{ border: .75pt solid {color['border']}; vertical-align: top; overflow-wrap: break-word; }}
 .boxed-table tbody tr:nth-child(even) {{ background: {color['surface_muted']}; }}
 .grid {{ display: grid; column-gap: 6pt; row-gap: 6pt; margin-bottom: 6pt; }}
-.grid-card {{ padding: 7pt 9pt; border-left: 3pt solid {color['document_accent']}; background: {color['document_accent_soft']}; }}
+.grid-card {{ position: relative; padding: 7pt 9pt; border-left: 3pt solid transparent; --card-accent: {color['document_accent']}; background: {color['document_accent_soft']}; }}
+.grid-card::before {{ content: ''; position: absolute; left: -3pt; top: -1.5pt; bottom: -1.5pt; width: 3pt; border-radius: 1.5pt; background: var(--card-accent); }}
 .grid-card .st-card_title {{ text-transform: uppercase; }}
-.grid-card.tone-neutral {{ background: {color['surface_muted']}; border-left-color: {color['border_strong']}; }}
-.grid-card.tone-red {{ background: {color['danger_soft']}; border-left-color: {color['danger']}; }}
-.grid-card.tone-green {{ background: #E8F4EE; border-left-color: #3F9270; }}
-.grid-card.tone-yellow {{ background: #FFF4D9; border-left-color: #BD8A28; }}
+.grid-card.tone-neutral {{ background: {color['surface_muted']}; --card-accent: {color['border_strong']}; }}
+.grid-card.tone-red {{ background: {color['danger_soft']}; --card-accent: {color['danger']}; }}
+.grid-card.tone-green {{ background: #E8F4EE; --card-accent: #3F9270; }}
+.grid-card.tone-yellow {{ background: #FFF4D9; --card-accent: #BD8A28; }}
 .metric-box {{ background: {color['document_accent_soft']}; padding: 3pt 8pt; }}
 .callout-box {{ background: {color['document_deep']}; border-left: 3pt solid {color['document_accent']}; padding: 8pt 9pt; }}
 .missing-box {{ background: {color['danger_soft']}; border-left: 3pt solid {color['danger']}; padding: 3pt 8pt; }}
@@ -1761,9 +1762,23 @@ def render_docx(content: dict[str, Any], tokens: dict[str, Any], profile: dict[s
                 lead = doc.add_paragraph()
                 lead.paragraph_format.page_break_before = not after_break
                 lead.paragraph_format.line_spacing = Pt(24)
+            if pdf_module().legacy_section_long(content, blocks, tokens, profile, block_text, table_rows, table_views):
+                table = doc.add_table(rows=1, cols=1)
+                table.autofit = False
+                table.columns[0].width = available_width
+                heading = paragraph_text(table.cell(0, 0).paragraphs[0], pdf_module().workshop_report_title(content, heading_text, block_text), 'report_section')
+                band(heading)
+                table.rows[0]._tr.get_or_add_trPr().append(OxmlElement('w:tblHeader'))
+                cell = table.add_row().cells[0]
+                cell_margins(cell, 100, 140, 100, 140)
+                for child in blocks:
+                    add_block(cell, child)
+                index += 1
+                continue
             pair = None
             if (not wide and index + 1 < len(sections) and content["deliverable_type"] not in pdf_module().SINGLE_COLUMN_TYPES
-                    and sections[index + 1][0] == "section" and not sections[index + 1][3]):
+                    and sections[index + 1][0] == "section" and not sections[index + 1][3]
+                    and not pdf_module().legacy_section_long(content, sections[index + 1][2], tokens, profile, block_text, table_rows, table_views)):
                 pair = sections[index + 1]
             if pair:
                 columns = doc.add_table(rows=1, cols=3)

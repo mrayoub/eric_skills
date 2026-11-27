@@ -82,6 +82,13 @@ def test_invalid_references(method, tmp_path):
     next(b for b in old['blocks'] if b['type'] == 'heading')['data']['stage_refs'] = ['unknown']
     with pytest.raises(ValueError, match='stage_refs'):
         validate(old)
+    for field in ('session', 'stage'):
+        for invalid in ('', '   '):
+            bad = sample(method + '_presentation')
+            session = bad['metadata']['method_application']['sessions'][0]
+            (session if field == 'session' else session['stages'][0])['id'] = invalid
+            with pytest.raises(ValueError, match='method_application'):
+                validate(bad)
 
 
 @pytest.mark.parametrize('method', METHODS)
@@ -145,6 +152,38 @@ def test_presentation_exports(kind, tmp_path):
             assert text.count('PALAVRA%04d' % i) == 1
     contexts = [s.text for slide in long_deck.slides for s in slide.shapes if s.name == 'contexto_workshop']
     assert any('continuação' in text for text in contexts)
+    # Uma quebra manual conserva o título analítico e a fase da seção em curso.
+    long_item['blocks'] = [first,
+        {'id': 'before', 'type': 'paragraph', 'data': {'text': 'Registro antes da quebra.'}},
+        {'id': 'manual', 'type': 'page_break', 'data': {}},
+        {'id': 'after', 'type': 'paragraph', 'data': {'text': 'Registro depois da quebra.'}}]
+    r.render_pdf_reportlab(long_item, tokens, profile, pdf)
+    r.render_pptx(long_item, tokens, pptx)
+    manual_html = r.render_presentation_html(long_item, tokens)
+    manual_slides = Presentation(pptx).slides
+    manual_pages = PdfReader(pdf).pages
+    assert len(manual_slides) == len(manual_pages)
+    stage_labels = []
+    for slide, page in zip(manual_slides, manual_pages):
+        text = page.extract_text() or ''
+        if 'Registro antes' in text or 'Registro depois' in text:
+            context = next(s.text for s in slide.shapes if s.name == 'contexto_workshop')
+            stage_labels.append(context)
+            assert context in text and context in manual_html
+            assert first['data']['text'] in '\n'.join(s.text for s in slide.shapes if s.has_text_frame)
+    assert len(stage_labels) == 2
+    assert stage_labels[1] == stage_labels[0] + ' (continuação)'
+    long_item['blocks'] = [first,
+        {'id': 'table', 'type': 'table', 'data': {'headers': ['Registro'], 'rows': [['Observação antes da ressalva']]}},
+        {'id': 'after', 'type': 'paragraph', 'data': {'text': 'Ressalva depois da tabela.'}}]
+    r.render_pdf_reportlab(long_item, tokens, profile, pdf)
+    r.render_pptx(long_item, tokens, pptx)
+    mixed_html = r.render_presentation_html(long_item, tokens)
+    for slide, page in zip(Presentation(pptx).slides, PdfReader(pdf).pages):
+        if 'Ressalva depois' in (page.extract_text() or ''):
+            context = next(s.text for s in slide.shapes if s.name == 'contexto_workshop')
+            assert context.endswith(' (continuação)')
+            assert context in (page.extract_text() or '') and context in mixed_html
 
 
 @pytest.mark.parametrize('method', METHODS)
@@ -166,6 +205,9 @@ def test_report_groups(method, tmp_path):
     for stage in item['metadata']['method_application']['sessions'][0]['stages']:
         assert stage['label'].casefold() in text.casefold()
         assert stage['label'] in editable and stage['label'] in html
+        stage_tables = [table for table in doc.tables if stage['label'] in table.rows[0].cells[0].text]
+        assert len(stage_tables) == 1
+        assert stage_tables[0].rows[0]._tr.xpath('./w:trPr/w:tblHeader')
     for label in ('Descrição da etapa', 'Execução realizada', 'Desfecho'):
         assert label.casefold() in text.casefold()
         assert label in editable and label in html
@@ -182,16 +224,93 @@ def test_report_groups(method, tmp_path):
     combined = ' '.join(matching)
     for i in range(850):
         assert combined.count('REGISTRO%04d' % i) == 1
+    r.render_docx(item, tokens, profile, docx)
+    long_doc = Document(docx)
+    native_text = ' '.join(n.text or '' for n in long_doc.element.body.xpath('.//w:t'))
+    for i in range(850):
+        assert native_text.count('REGISTRO%04d' % i) == 1
+    table = next(t for t in long_doc.tables if stage['label'] in t.rows[0].cells[0].text)
+    assert table.rows[0]._tr.xpath('./w:trPr/w:tblHeader')
+    # Aplicações adaptadas/pocket e sessões repetidas conservam grupos, ordem e conteúdo.
+    cases = [json.loads((ROOT/'_SAMPLES_ENTREGAVEIS/official_variants'/f'{method}_official_report.{variant}.json').read_text()) for variant in ('adapted', 'pocket')]
+    multi = sample(method + '_official_report')
+    other = copy.deepcopy(multi['metadata']['method_application']['sessions'][0])
+    other['id'], other['label'] = 'retorno', 'Retorno da equipe'
+    repeated = []
+    for original in multi['blocks']:
+        sid = ctx().canonical_stage(multi, original.get('data', {}).get('section_key', ''))
+        if sid:
+            block = copy.deepcopy(original)
+            block['id'] = 'retorno_' + block['id']
+            block['data']['section_key'] = 'retorno_' + block['data']['section_key']
+            if 'stage_refs' in block['data']:
+                block['data']['stage_refs'] = ['retorno_' + ref for ref in block['data']['stage_refs']]
+            repeated.append(block)
+    for applied in other['stages']:
+        applied['id'] = 'retorno_' + applied['id']
+    multi['metadata']['method_application']['sessions'].append(other)
+    end = next(i for i,b in enumerate(multi['blocks']) if b['type']=='heading' and b['data'].get('section_key')=='conclusion')
+    multi['blocks'][end:end] = repeated
+    cases.append(multi)
+    for variant in cases:
+        variant_profile = validate(variant)
+        rows, _ = r.pdf_module().plan_flow(variant, r.load_presentation_layout(variant['deliverable_type']))
+        groups = [row[0] for row in rows if row[0].get('parts')]
+        expected = [s['id'] for session in variant['metadata']['method_application']['sessions'] for s in session['stages']]
+        assert [g['stage_id'] for g in groups] == expected
+        for group in groups:
+            assert [part['key'] for part in group['parts']] == [group['stage_id']+'_'+suffix for suffix in ('description', 'execution', 'outcome')]
+            for part in group['parts']:
+                assert part['blocks']
+                assert all(b['data'].get('section_key') == part['key'] for b in part['blocks'])
+        r.render_pdf_reportlab(variant, tokens, variant_profile, pdf)
+        r.render_docx(variant, tokens, variant_profile, docx)
+        variant_text = ' '.join(p.extract_text() or '' for p in PdfReader(pdf).pages)
+        variant_doc = Document(docx)
+        for group in groups:
+            heading = r.block_text(group['heading'])
+            assert heading.casefold() in variant_text.casefold()
+            native = [t for t in variant_doc.tables if heading in t.rows[0].cells[0].text]
+            assert len(native) == 1 and native[0].rows[0]._tr.xpath('./w:trPr/w:tblHeader')
 
 
 @pytest.mark.parametrize('kind', [k for k in KINDS if k.endswith('report') and '_official_' not in k])
 def test_legacy_report(kind, tmp_path):
+    from pypdf import PdfReader
+    from docx import Document
     r = renderer()
     item = sample(kind)
     validate(item)
     html = r.render_report_html(item, json.loads((DS / 'tokens.json').read_text()), validate(item))
     assert 'depreciad' in html.lower()
     assert all(b['data']['text'] in html or b['data']['text'].upper() in html for b in item['blocks'] if b['type'] == 'heading' and len(b['data'].get('text', '')) < 70)
+    tokens = json.loads((DS / 'tokens.json').read_text())
+    profile = validate(item)
+    r.render_pdf_reportlab(item, tokens, profile, tmp_path/'legacy.pdf')
+    r.render_docx(item, tokens, profile, tmp_path/'legacy.docx')
+    text = ' '.join((p.extract_text() or '') for p in PdfReader(tmp_path/'legacy.pdf').pages)
+    editable = ' '.join(n.text or '' for n in Document(tmp_path/'legacy.docx').element.body.xpath('.//w:t'))
+    normalize = lambda value: ' '.join(value.split()).casefold()
+    for b in item['blocks']:
+        if b['type'] == 'heading':
+            assert normalize(b['data']['text']) in normalize(text)
+            assert normalize(b['data']['text']) in normalize(editable)
+    heading_index = next(i for i,b in enumerate(item['blocks']) if b['type']=='heading' and b.get('data',{}).get('stage_refs'))
+    heading = item['blocks'][heading_index]
+    item['blocks'].insert(heading_index+1, {'id':'stress_phase', 'type':'paragraph', 'data':{'text':' '.join('LEGADO%04d' % i for i in range(800))}, 'citation_ids':[item['citations'][0]['id']]})
+    r.render_pdf_reportlab(item, tokens, profile, tmp_path/'long.pdf')
+    r.render_docx(item, tokens, profile, tmp_path/'long.docx')
+    pages = [p.extract_text() or '' for p in PdfReader(tmp_path/'long.pdf').pages]
+    matching = [p for p in pages if re.search(r'LEGADO\d{4}',p)]
+    assert len(matching) > 1
+    assert all(normalize(heading['data']['text']) in normalize(p) for p in matching)
+    native = Document(tmp_path/'long.docx')
+    table = next(t for t in native.tables if heading['data']['text'] in t.rows[0].cells[0].text)
+    assert table.rows[0]._tr.xpath('./w:trPr/w:tblHeader')
+    native_text = ' '.join(n.text or '' for n in native.element.body.xpath('.//w:t'))
+    for i in range(800):
+        assert ' '.join(matching).count('LEGADO%04d' % i) == 1
+        assert native_text.count('LEGADO%04d' % i) == 1
 
 
 @pytest.mark.parametrize('method', METHODS)

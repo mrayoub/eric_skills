@@ -7,6 +7,8 @@ const assert = require('node:assert/strict');
 const {pathToFileURL} = require('node:url');
 const root = path.resolve(__dirname, '../../..');
 const chrome = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const pythonArg = process.argv.indexOf('--python');
+const python = pythonArg >= 0 ? process.argv[pythonArg + 1] : (process.env.PYTHON || 'python3');
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'eric-official-chrome-'));
 const browser = spawn(chrome, ['--headless', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--remote-debugging-port=0', '--user-data-dir='+profile, 'about:blank'], {stdio:'ignore'});
 let socket;
@@ -78,7 +80,7 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
         // Exibir a página atual, rasterizada na mesma escala da referência, sem redimensioná-la.
         const pngPath=path.join(profile,'report-page.png');
         const pdfPath=path.join(folder,file.replace(/\.html$/,'.pdf'));
-        const rendered=spawnSync(process.env.PYTHON||'python3',['-c',"import sys,pypdfium2; doc=pypdfium2.PdfDocument(sys.argv[1]); doc[0].render(scale=1.35).to_pil().save(sys.argv[2])",pdfPath,pngPath],{encoding:'utf8'});
+        const rendered=spawnSync(python,['-c',"import sys,pypdfium2; doc=pypdfium2.PdfDocument(sys.argv[1]); doc[0].render(scale=1.35).to_pil().save(sys.argv[2])",pdfPath,pngPath],{encoding:'utf8'});
         assert.equal(rendered.status,0,rendered.stderr);
         const viewer=path.join(profile,'report-page.html');
         fs.writeFileSync(viewer,'<!doctype html><style>html,body{margin:0;background:white}img{display:block}</style><img src="report-page.png">');

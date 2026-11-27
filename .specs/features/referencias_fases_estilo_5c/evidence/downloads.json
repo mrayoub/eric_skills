@@ -1,5 +1,5 @@
 {
-  "folder": "/Users/mayoub/Downloads/Samples-ERIC-fases-2026-11-19",
+  "folder": "/Users/mayoub/Downloads/Samples-ERIC-fases-2026-11-24",
   "types": [
     "four_d_official_report",
     "four_d_official_presentation",
@@ -93,7 +93,7 @@
     },
     {
       "path": "relatorio-3e/official_presentation/review-three-e-official-presentation-v1.0.0.html",
-      "sha256": "0e8ca8bd80279e19410a61159881add692ccb1bdcb72724c43384f34085e61f7"
+      "sha256": "900b42bfde05979d72ecb229913ec3e480743233cbd8a49cab736a83a677b3fe"
     },
     {
       "path": "relatorio-3e/official_presentation/review-three-e-official-presentation-v1.0.0.json",
@@ -101,7 +101,7 @@
     },
     {
       "path": "relatorio-3e/official_presentation/review-three-e-official-presentation-v1.0.0.manifest.json",
-      "sha256": "129f379193d6f3ffdf0ca5b9c444f4ecf232c8d7bb73aa8890e9538ca9315ea2"
+      "sha256": "c93ec625c5104690f423b140da7c4d6b2f69b6651621ae50834e71bf3f588c4d"
     },
     {
       "path": "relatorio-3e/official_presentation/review-three-e-official-presentation-v1.0.0.md",
@@ -113,7 +113,7 @@
     },
     {
       "path": "relatorio-3e/official_presentation/review-three-e-official-presentation-v1.0.0.pptx",
-      "sha256": "37588e6c0944157484de1af27b0e19791832bbf6a4d81351f2312f0f15411e15"
+      "sha256": "68ec2dd6fbc15f5c6999ab7c5c735846cce4961b2a9738b3e00e1a71fd26d74d"
     },
     {
       "path": "relatorio-3e/official_presentation/review-three-e-official-presentation-v1.0.0.txt",
@@ -125,11 +125,11 @@
     },
     {
       "path": "relatorio-3e/official_report/review-three-e-official-report-v1.0.0.docx",
-      "sha256": "7751dadb3642b4cda92cf4821a4e60b7b8ff1552ad785179fbcf3332fe9edd8d"
+      "sha256": "92bfc76be2b7cadbccd7647699ad034342c83cc0af654d119207382bd7bd9196"
     },
     {
       "path": "relatorio-3e/official_report/review-three-e-official-report-v1.0.0.html",
-      "sha256": "11b8b389362674e8ddf6a8fbc28e7be7685e346776496aac93d3025f6286f8c3"
+      "sha256": "8160235f6a6785ff9f628e95009a9edcfb0c78f268164ba0347b34df4dd4a44a"
     },
     {
       "path": "relatorio-3e/official_report/review-three-e-official-report-v1.0.0.json",
@@ -137,7 +137,7 @@
     },
     {
       "path": "relatorio-3e/official_report/review-three-e-official-report-v1.0.0.manifest.json",
-      "sha256": "47b48916a85b8e7775ec06ade61096cf7770cf7852332354b315bd1bf6033a2a"
+      "sha256": "b885ab60ca20ec089fffdb448eb61aba3dee8e24e8ac9236073fdb3f5a05bcd6"
     },
     {
       "path": "relatorio-3e/official_report/review-three-e-official-report-v1.0.0.md",
@@ -157,7 +157,7 @@
     },
     {
       "path": "relatorio-3e/presentation/review-three-e-presentation-v1.0.0.html",
-      "sha256": "0466556b6ef4654bce8ef24bfb0aa76ddb5812a5c119669fdd978e07e98df778"
+      "sha256": "cd2e2d28f017d82b4d552dd60cca6127855fa1da4def6ffd81ac5b2cbfb169b2"
     },
     {
       "path": "relatorio-3e/presentation/review-three-e-presentation-v1.0.0.json",
@@ -165,7 +165,7 @@
     },
     {
       "path": "relatorio-3e/presentation/review-three-e-presentation-v1.0.0.manifest.json",
-      "sha256": "8da3bad3a23325ff27724f1d0d1117dc2a80029dbf5769b41256d9a6e2f1f3c1"
+      "sha256": "6a0aed27c3fff33b0359386becce949185bd37cc2b10b0ce3942e074f3d26d06"
     },
     {
       "path": "relatorio-3e/presentation/review-three-e-presentation-v1.0.0.md",
@@ -177,7 +177,7 @@
     },
     {
       "path": "relatorio-3e/presentation/review-three-e-presentation-v1.0.0.pptx",
-      "sha256": "f5fb6e59179ae35a1ecfb4948c8b8c01b7e7e883bf87051883293f6d73c8e183"
+      "sha256": "40e12ca5c7480f19dccbedd75ec09882191abe397bfee0f5543f1dbeaec8eaeb"
     },
     {
       "path": "relatorio-3e/presentation/review-three-e-presentation-v1.0.0.txt",
@@ -189,11 +189,11 @@
     },
     {
       "path": "relatorio-3e/report/review-three-e-report-v1.0.0.docx",
-      "sha256": "40e89b143ae12d3412003d26883806d06ef5aeaf50ecdfc849006ccb143ad913"
+      "sha256": "9200e4aecf929549c2de64f9e40aa2381a53f123758584de406bb38ff6a9cb32"
     },
     {
       "path": "relatorio-3e/report/review-three-e-report-v1.0.0.html",
-      "sha256": "2dd50505b8e6b93573e5bd6af6b816129eae33233a138dba3b837784abd18fe0"
+      "sha256": "cf9537c5c09d583b1ecec517e6fc0044a7d9ffd1f44ab8eea42de40515575255"
     },
     {
       "path": "relatorio-3e/report/review-three-e-report-v1.0.0.json",
@@ -201,7 +201,7 @@
     },
     {
       "path": "relatorio-3e/report/review-three-e-report-v1.0.0.manifest.json",
-      "sha256": "315228bb420389768439e156f9e18f17ce47abab5e2670f6cc113e97b8fe09e8"
+      "sha256": "c749f364dc320cc991b7538acaecf31c9fbe9d4e6a90feb545f161b428c5ee80"
     },
     {
       "path": "relatorio-3e/report/review-three-e-report-v1.0.0.md",
@@ -221,7 +221,7 @@
     },
     {
       "path": "relatorio-4d/official_presentation/review-four-d-official-presentation-v1.0.0.html",
-      "sha256": "c9ed6fbd42c08583d2a52833fcb2b57b941f60512562494f66e129b0f74941c2"
+      "sha256": "166cae1ce938ded15d1136b7be144a2e9d5fee9995c74e06dd966d380f668575"
     },
     {
       "path": "relatorio-4d/official_presentation/review-four-d-official-presentation-v1.0.0.json",
@@ -229,7 +229,7 @@
     },
     {
       "path": "relatorio-4d/official_presentation/review-four-d-official-presentation-v1.0.0.manifest.json",
-      "sha256": "e2d4db42d8368f751b4e1b859a2dbbbe6232df0f75b739f16a6726245929b850"
+      "sha256": "16d710eb39e8c79599f58c42ec8ad23622e86cff762d71c539a0d804bdbf6f62"
     },
     {
       "path": "relatorio-4d/official_presentation/review-four-d-official-presentation-v1.0.0.md",
@@ -241,7 +241,7 @@
     },
     {
       "path": "relatorio-4d/official_presentation/review-four-d-official-presentation-v1.0.0.pptx",
-      "sha256": "882a778f4ddf0c819b7c7360bf91dde8f357f6b5e38373a90710ee63704a7b6a"
+      "sha256": "c3b53b29db7de8c20ba425d621086e5355dea4bbfe353de9de121c7a4c49205c"
     },
     {
       "path": "relatorio-4d/official_presentation/review-four-d-official-presentation-v1.0.0.txt",
@@ -253,11 +253,11 @@
     },
     {
       "path": "relatorio-4d/official_report/review-four-d-official-report-v1.0.0.docx",
-      "sha256": "efc3c90c8e171d37b145037834b6f5993c7c02dfe155563983abacd5d55a5d30"
+      "sha256": "417fa081080a429929fd7d65acbd860fb8521c68641b3b3ba174e5846dd416fa"
     },
     {
       "path": "relatorio-4d/official_report/review-four-d-official-report-v1.0.0.html",
-      "sha256": "5311246cff0df834cc01cc416a284031ab255b941506a9008cd56ff73362fac1"
+      "sha256": "8f3c3312ca70803ee574497d459f38e1f71123500b246dedbcc1ffda9afc0d3a"
     },
     {
       "path": "relatorio-4d/official_report/review-four-d-official-report-v1.0.0.json",
@@ -265,7 +265,7 @@
     },
     {
       "path": "relatorio-4d/official_report/review-four-d-official-report-v1.0.0.manifest.json",
-      "sha256": "843614909fa0d64aa318068365e14f60803a1e1bd763538b1c1619d570f44a5e"
+      "sha256": "345d7e715606f5872bc1e0076582e8a50323304c845ca142172ee5e61671a038"
     },
     {
       "path": "relatorio-4d/official_report/review-four-d-official-report-v1.0.0.md",
@@ -285,7 +285,7 @@
     },
     {
       "path": "relatorio-4d/presentation/review-four-d-presentation-v1.0.0.html",
-      "sha256": "f6b0b4abdd23079325f74374e4d31af80b2e119857a17fa605ad0b019fa611fa"
+      "sha256": "70f67aee5bc421b6297810f80495cd0dc3c4444b2110a6221eac4e4f751c4b7b"
     },
     {
       "path": "relatorio-4d/presentation/review-four-d-presentation-v1.0.0.json",
@@ -293,7 +293,7 @@
     },
     {
       "path": "relatorio-4d/presentation/review-four-d-presentation-v1.0.0.manifest.json",
-      "sha256": "3062453c7deb7e3e1d754493526ab967caf707e3bd092836c2cec6c4588b2fa4"
+      "sha256": "e3a08c6f4df59dfaeae679e431477801621c8529cd04472e328797f756229645"
     },
     {
       "path": "relatorio-4d/presentation/review-four-d-presentation-v1.0.0.md",
@@ -305,7 +305,7 @@
     },
     {
       "path": "relatorio-4d/presentation/review-four-d-presentation-v1.0.0.pptx",
-      "sha256": "457b6aeba5566c32d146c8f814856897c5cb5b49c03b425581f117628c120551"
+      "sha256": "926f6b5dce668c193489ab9fbc78df056fd50bc4fd2f8a5b3d65ac4d877cc324"
     },
     {
       "path": "relatorio-4d/presentation/review-four-d-presentation-v1.0.0.txt",
@@ -317,11 +317,11 @@
     },
     {
       "path": "relatorio-4d/report/review-four-d-report-v1.0.0.docx",
-      "sha256": "9d285103133ba762f5a450d89ae7c687c8a1e912a2f80154e54b08bbedf51204"
+      "sha256": "e2b31e83f3b95e1d3ff154ab6c60c3ba6693bb71591ffdb4fa586d375bf96979"
     },
     {
       "path": "relatorio-4d/report/review-four-d-report-v1.0.0.html",
-      "sha256": "1f43fc3adc13ebb6290e1e2ef4ff1b0ed7bc32e857b497d44ede9f09eb4db27f"
+      "sha256": "160f11db715803d8db10a414c8199395935811c2c694a4a63d2d30d578eaa261"
     },
     {
       "path": "relatorio-4d/report/review-four-d-report-v1.0.0.json",
@@ -329,7 +329,7 @@
     },
     {
       "path": "relatorio-4d/report/review-four-d-report-v1.0.0.manifest.json",
-      "sha256": "816625ada47276e7e188a3de7883cfa6106ad0c49d026c1d1ff8c94d68d12fc6"
+      "sha256": "123c19027620fa782a92169e65f74bf1f0acb5555acd54183411a6a546cf6a63"
     },
     {
       "path": "relatorio-4d/report/review-four-d-report-v1.0.0.md",
@@ -349,7 +349,7 @@
     },
     {
       "path": "relatorio-5c/official_presentation/review-five-c-official-presentation-v1.0.0.html",
-      "sha256": "5cce8e86b427f474dfb5f85378d3b62b693bf0b1f36c7a47c36a98ec26a65a75"
+      "sha256": "9e1fca7f4e089c9c6750765193a8127ac2a305ed7baaf09d984f382b1beaa9bb"
     },
     {
       "path": "relatorio-5c/official_presentation/review-five-c-official-presentation-v1.0.0.json",
@@ -357,7 +357,7 @@
     },
     {
       "path": "relatorio-5c/official_presentation/review-five-c-official-presentation-v1.0.0.manifest.json",
-      "sha256": "aa8deea34440f74c85696abbb6b9d3ef1274161abf718da949492c27074448c6"
+      "sha256": "b1365153e980275828c93a73ead71bc9c43ba83283a305f802606504905815b2"
     },
     {
       "path": "relatorio-5c/official_presentation/review-five-c-official-presentation-v1.0.0.md",
@@ -369,7 +369,7 @@
     },
     {
       "path": "relatorio-5c/official_presentation/review-five-c-official-presentation-v1.0.0.pptx",
-      "sha256": "869b95e186dfde7ca36badaae79edf0e539dad868375e2b015a5f8d5e9cc1857"
+      "sha256": "0e81c84bc2828c672f2c4ed0b686c4c8dce9fe40627f607020464715f8cc549e"
     },
     {
       "path": "relatorio-5c/official_presentation/review-five-c-official-presentation-v1.0.0.txt",
@@ -381,11 +381,11 @@
     },
     {
       "path": "relatorio-5c/official_report/review-five-c-official-report-v1.0.0.docx",
-      "sha256": "9d58c7f682e726f823f3a34104b0f7910d915dfc383f79df88520341a2e13e72"
+      "sha256": "d0ecbffac02c8e9a2efc4980d6654e803162a00d4e6f467a95caa42f38c82f34"
     },
     {
       "path": "relatorio-5c/official_report/review-five-c-official-report-v1.0.0.html",
-      "sha256": "4bb7ddba4e0b2263daafde87a5f0f844528cffb2b29265911e83f9a75b4ccb79"
+      "sha256": "5190eebb544bb696c1f6815461d7d0a31d3e36baf6f93f5ddb31b2a92f191826"
     },
     {
       "path": "relatorio-5c/official_report/review-five-c-official-report-v1.0.0.json",
@@ -393,7 +393,7 @@
     },
     {
       "path": "relatorio-5c/official_report/review-five-c-official-report-v1.0.0.manifest.json",
-      "sha256": "36569d68ea4d1f8b1e368a73d8d3c96ff41e74561228409b3df4517274726863"
+      "sha256": "265bb53830c86d50922e67f1b5ca38731b536d60a9546d0b22c69d799e2d01d6"
     },
     {
       "path": "relatorio-5c/official_report/review-five-c-official-report-v1.0.0.md",
@@ -413,7 +413,7 @@
     },
     {
       "path": "relatorio-5c/presentation/review-five-c-presentation-v1.0.0.html",
-      "sha256": "598c56b4286d4def909bb01cf67e1f1a2345bb5a7816a2483d93195cef4422b1"
+      "sha256": "e2284763166c823fcd08c0634b35e68678aae8120345497f515504cff5434e31"
     },
     {
       "path": "relatorio-5c/presentation/review-five-c-presentation-v1.0.0.json",
@@ -421,7 +421,7 @@
     },
     {
       "path": "relatorio-5c/presentation/review-five-c-presentation-v1.0.0.manifest.json",
-      "sha256": "1b2e1a84e3f5b4af2d449e83631f312c92ebeee1aa310d5e7a9d804435c80f86"
+      "sha256": "01b26bc435e45d171b14a6f51c6bc267eff0bea6719a4ff02d51bffa805261b9"
     },
     {
       "path": "relatorio-5c/presentation/review-five-c-presentation-v1.0.0.md",
@@ -433,7 +433,7 @@
     },
     {
       "path": "relatorio-5c/presentation/review-five-c-presentation-v1.0.0.pptx",
-      "sha256": "5b7875c7fd60a726e7e7938780ab91340b50a9ff4136a5994c40170329971c9f"
+      "sha256": "2ce99938ffd0b06ed3693165052bc01e7e0e6d9f6f18006bc349d685dabba919"
     },
     {
       "path": "relatorio-5c/presentation/review-five-c-presentation-v1.0.0.txt",
@@ -445,11 +445,11 @@
     },
     {
       "path": "relatorio-5c/report/review-five-c-report-v1.0.0.docx",
-      "sha256": "ac52b87b0fe2b32dd35eccae77c7b68c6073ced3cd3032edd88e37a01ad4c14c"
+      "sha256": "1862e053614c4809a9fdb6e07f1c7dca1bc5df4b8eaf8a41934c475c78ce643c"
     },
     {
       "path": "relatorio-5c/report/review-five-c-report-v1.0.0.html",
-      "sha256": "7b242168e6e9eaa56a422aff6e3bbc79d3531bcac31577e201c11b62a97d1b89"
+      "sha256": "9f14b4f78376d43231badcb5dbd5e07d6fac13b7c668ccd9ac3096383d1ad1a0"
     },
     {
       "path": "relatorio-5c/report/review-five-c-report-v1.0.0.json",
@@ -457,7 +457,7 @@
     },
     {
       "path": "relatorio-5c/report/review-five-c-report-v1.0.0.manifest.json",
-      "sha256": "c5ae40e560582a3a22305da339c2f9a61e6ce1749599541ed118b446cd24f7f5"
+      "sha256": "c0b60482b976a66a8796c3da16831615a289bab9a7840a95fe6c80b07cb40120"
     },
     {
       "path": "relatorio-5c/report/review-five-c-report-v1.0.0.md",
@@ -626,5 +626,10 @@
       "path": "validacao.json",
       "sha256": "06595b3bd01350f290eca33b252ea942a4864fd7e6da446912852c90746bd7b9"
     }
-  ]
+  ],
+  "recovery": {
+    "date": "2026-11-25",
+    "reason": "arquivos externos indisponíveis após reinício",
+    "original_files_restored_with_exact_sha256": 37
+  }
 }

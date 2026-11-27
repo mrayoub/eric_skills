@@ -67,13 +67,13 @@ def validate(content):
             return ['method_application: informe sessões e etapas válidas']
         seen, sessions = set(), set()
         for session in application['sessions']:
-            if not isinstance(session, dict) or not isinstance(session.get('id'), str) or not isinstance(session.get('stages'), list) or not session['stages']:
+            if not isinstance(session, dict) or not isinstance(session.get('id'), str) or not session['id'].strip() or not isinstance(session.get('stages'), list) or not session['stages']:
                 return ['method_application: sessão sem identificação ou etapas']
             if session['id'] in sessions:
                 errors.append('method_application: sessão repetida')
             sessions.add(session['id'])
             for stage in session['stages']:
-                if not isinstance(stage, dict) or not isinstance(stage.get('id'), str) or not isinstance(stage.get('label'), str) or not stage['label'].strip():
+                if not isinstance(stage, dict) or not isinstance(stage.get('id'), str) or not stage['id'].strip() or not isinstance(stage.get('label'), str) or not stage['label'].strip():
                     return ['method_application: etapa sem ID ou nome']
                 if stage['id'] in seen:
                     errors.append('method_application: ID de etapa repetido')

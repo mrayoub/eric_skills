@@ -16,12 +16,13 @@ sup { font-size: 7.5pt; line-height: 0; vertical-align: 3pt; }
 .boxed-table th, .boxed-table td { border: .75pt solid #D2D9E8; vertical-align: top; overflow-wrap: break-word; }
 .boxed-table tbody tr:nth-child(even) { background: #F3F5FA; }
 .grid { display: grid; column-gap: 6pt; row-gap: 6pt; margin-bottom: 6pt; }
-.grid-card { padding: 7pt 9pt; border-left: 3pt solid #4C73D1; background: #E8EEFB; }
+.grid-card { position: relative; padding: 7pt 9pt; border-left: 3pt solid transparent; --card-accent: #4C73D1; background: #E8EEFB; }
+.grid-card::before { content: ''; position: absolute; left: -3pt; top: -1.5pt; bottom: -1.5pt; width: 3pt; border-radius: 1.5pt; background: var(--card-accent); }
 .grid-card .st-card_title { text-transform: uppercase; }
-.grid-card.tone-neutral { background: #F3F5FA; border-left-color: #ACB7D0; }
-.grid-card.tone-red { background: #FBECEB; border-left-color: #CD665B; }
-.grid-card.tone-green { background: #E8F4EE; border-left-color: #3F9270; }
-.grid-card.tone-yellow { background: #FFF4D9; border-left-color: #BD8A28; }
+.grid-card.tone-neutral { background: #F3F5FA; --card-accent: #ACB7D0; }
+.grid-card.tone-red { background: #FBECEB; --card-accent: #CD665B; }
+.grid-card.tone-green { background: #E8F4EE; --card-accent: #3F9270; }
+.grid-card.tone-yellow { background: #FFF4D9; --card-accent: #BD8A28; }
 .metric-box { background: #E8EEFB; padding: 3pt 8pt; }
 .callout-box { background: #102661; border-left: 3pt solid #4C73D1; padding: 8pt 9pt; }
 .missing-box { background: #FBECEB; border-left: 3pt solid #CD665B; padding: 3pt 8pt; }
