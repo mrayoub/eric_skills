@@ -1,17 +1,19 @@
 # Referências de fase e estilo visual dos quatro entregáveis 5C screens
 
 **Verifier**: independent sub-agent (author != verifier)
-**Round**: 1
-**HEAD**: c31f898
+**Round**: 2
+**HEAD**: d570a93
 
 | Screen | Compared with | Verdict | Finding |
 | --- | --- | --- | --- |
-| `captures/fewshot-dores.running.png` | `captures/fewshot-dores.png` | diverges | 3 rows differ: pontas das faixas verticais dos cards |
+| `captures/fewshot-dores.running.png` | `captures/fewshot-dores.png` | matches | Três faixas corrigidas com pontas arredondadas; nenhuma regressão visível |
 | `captures/fewshot-triangulacao.running.png` | `captures/fewshot-triangulacao.png` | matches | Contexto separado permitido pelo plano; nenhuma diferença impeditiva |
-| `captures/fewshot-propostas.running.png` | `captures/fewshot-propostas.png` | diverges | 3 rows differ: pontas das faixas verticais dos cards |
+| `captures/fewshot-propostas.running.png` | `captures/fewshot-propostas.png` | matches | Três faixas corrigidas com pontas arredondadas; nenhuma regressão visível |
 | `captures/fewshot-relatorio.running.png` | `captures/fewshot-relatorio.png` | matches | Nenhuma diferença impeditiva |
 
 O inventário considera exclusivamente as oito imagens e o plano. Rótulos de contexto separados são a diferença autorizada na primeira linha de `Differences from the source`. Os exemplos mantêm os próprios textos e quantidades da referência. Pequenas diferenças de espaçamento, tonalidade e peso tipográfico são notas em linhas `same`; nenhuma imagem apresenta texto reduzido por redimensionamento, sobreposição ou corte do estado exibido. O relatório comparado é o depreciado, conforme seu cabeçalho; esta imagem não demonstra a receita do oficial.
+
+Na segunda rodada, os quatro pares foram reabertos. As seis linhas antes marcadas `differs` foram reavaliadas e passaram a `same`: todas as faixas apresentam pontas arredondadas. Não foram observadas regressões visíveis nas linhas já aprovadas. O inventário da primeira rodada permanece sem ampliação.
 
 ### `captures/fewshot-dores.running.png`
 
@@ -25,15 +27,15 @@ O inventário considera exclusivamente as oito imagens e o plano. Rótulos de co
 | Fonte `[FIC-01]` ao fim da síntese | same | |
 | Grade de três cards paralelos de larguras equivalentes, numa linha sob a síntese | same | Pequenas diferenças de espaçamento interno e entre cards |
 | Fundo azul claro do card esquerdo | same | Pequena variação de tonalidade |
-| Faixa vertical azul à esquerda do card Acompanhamento, com pontas arredondadas | differs | A faixa tem pontas retas/quadradas |
+| Faixa vertical azul à esquerda do card Acompanhamento, com pontas arredondadas | same | Pontas arredondadas restauradas na segunda rodada |
 | Rótulo azul `ACOMPANHAMENTO` no alto do card esquerdo | same | |
 | Frase `Depois do envio, ninguém sabe em que etapa o pedido está; a dúvida vira chamado.` no card esquerdo | same | Mantém texto e escala; pequenas diferenças de recuo alteram as quebras entre as três linhas |
 | Fundo azul claro do card central | same | Pequena variação de tonalidade |
-| Faixa vertical azul à esquerda do card Clareza do pedido, com pontas arredondadas | differs | A faixa tem pontas retas/quadradas |
+| Faixa vertical azul à esquerda do card Clareza do pedido, com pontas arredondadas | same | Pontas arredondadas restauradas na segunda rodada |
 | Rótulo azul `CLAREZA DO PEDIDO` no alto do card central | same | |
 | Frase `Campos ambíguos levam a pedidos incompletos e a ida e volta por e-mail.` no card central | same | |
 | Fundo azul claro do card direito | same | Pequena variação de tonalidade |
-| Faixa vertical azul à esquerda do card Devoluções, com pontas arredondadas | differs | A faixa tem pontas retas/quadradas |
+| Faixa vertical azul à esquerda do card Devoluções, com pontas arredondadas | same | Pontas arredondadas restauradas na segunda rodada |
 | Rótulo azul `DEVOLUÇÕES` no alto do card direito | same | |
 | Frase `O pedido volta sem motivo claro, e o solicitante reenvia sem saber o que corrigir.` no card direito | same | |
 | Fonte `[FIC-01]` sob a grade, alinhada à esquerda | same | Pequena diferença de afastamento |
@@ -79,15 +81,15 @@ O inventário considera exclusivamente as oito imagens e o plano. Rótulos de co
 | Fonte `[FIC-01]` ao fim da síntese | same | |
 | Grade de três cards paralelos de larguras equivalentes, numa linha sob a síntese | same | Pequenas diferenças de espaçamento interno e entre cards |
 | Fundo azul claro do card esquerdo | same | Pequena variação de tonalidade |
-| Faixa vertical azul à esquerda do card Grupo 1, com pontas arredondadas | differs | A faixa tem pontas retas/quadradas |
+| Faixa vertical azul à esquerda do card Grupo 1, com pontas arredondadas | same | Pontas arredondadas restauradas na segunda rodada |
 | Rótulo azul `GRUPO 1: STATUS VISÍVEL` no alto do card esquerdo | same | |
 | Frase `Benefício esperado: menos chamados de acompanhamento.` no card esquerdo em três linhas | same | |
 | Fundo azul claro do card central | same | Pequena variação de tonalidade |
-| Faixa vertical azul à esquerda do card Grupo 2, com pontas arredondadas | differs | A faixa tem pontas retas/quadradas |
+| Faixa vertical azul à esquerda do card Grupo 2, com pontas arredondadas | same | Pontas arredondadas restauradas na segunda rodada |
 | Rótulo azul `GRUPO 2: FORMULÁRIO GUIADO` no alto do card central | same | |
 | Frase `Benefício esperado: pedidos completos na primeira tentativa.` no card central em três linhas | same | |
 | Fundo azul claro do card direito | same | Pequena variação de tonalidade |
-| Faixa vertical azul à esquerda do card Grupo 3, com pontas arredondadas | differs | A faixa tem pontas retas/quadradas |
+| Faixa vertical azul à esquerda do card Grupo 3, com pontas arredondadas | same | Pontas arredondadas restauradas na segunda rodada |
 | Rótulo azul `GRUPO 3: ORIENTAÇÃO PRÉVIA` no alto do card direito | same | |
 | Frase `Benefício esperado: menos devoluções por erro de preenchimento.` no card direito em três linhas | same | |
 | Fonte `[FIC-01]` abaixo da grade à esquerda | same | Pequena diferença de afastamento |

@@ -1,0 +1,9 @@
+{
+  "version": "1.4.5",
+  "files": 118,
+  "sha256": "19dbf154b6130fd9c18d6042e54f54d2ebf3449ca731906cd983a22dc99e1c97",
+  "zip": "/Users/mayoub/Downloads/relatorio-5c-1.4.5-revisada-2026-11-27.zip",
+  "editable_package_smoke": "PASS: quatro editáveis isolados",
+  "claude_account_installation_tested": false,
+  "publication": "local; esta rodada ainda não enviada ao GitHub"
+}
