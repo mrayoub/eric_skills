@@ -4,73 +4,73 @@
   "skills": {
     "avaliacao-briefing-iqb": {
       "files": 112,
-      "sha256": "a9d31b9c64c66740e4b401fca99cd227ae97259f8bdd261a15fc07cb70f74cfc",
-      "version": "1.2.0"
+      "sha256": "1bb05b7da8c241343b2c88602044ad16d181704e73670be625134373f277e20c",
+      "version": "1.2.1"
     },
     "briefing-inovacao": {
       "files": 113,
-      "sha256": "5f970ce3a85ec8dade838a054c721047e2a18f286e8523956286486625667e5d",
-      "version": "1.2.0"
+      "sha256": "cc7de247eac6e87c63f2ca679957c82104b34f7cab07a9ea34c5fe3d106d598c",
+      "version": "1.2.1"
     },
     "esteira-eric": {
       "files": 14,
-      "sha256": "878f8ccd90d3da12d050b8d0d306f2597ccbbaa3d5488cbe3bf9927397907bb9",
-      "version": "1.3.0"
+      "sha256": "dda296bd01d2c7d6f01ef99ee401da16b7b0595e40151899fe94af1993e453e8",
+      "version": "1.3.1"
     },
     "experimentacao-inovacao": {
       "files": 122,
-      "sha256": "0aef1981b6d72df9f466d582d262cb0b12623c896c642a587b1686da4c568ff7",
-      "version": "1.5.0"
+      "sha256": "0c1b231b6e806e97b9b6306c01013281304abb06d67eb653bef321da4b1af726",
+      "version": "1.5.1"
     },
     "gerador-cdt": {
       "files": 113,
-      "sha256": "d5e52f1c48b7f26ed9ff4182f4ed065a0bbe345574fff60696341207c84f2be9",
-      "version": "1.5.0"
+      "sha256": "c8cbfbf1c0c704f2ddca9499c058c7bc37f20c0c260b477909adf039e272c1ec",
+      "version": "1.5.1"
     },
     "potencial-inovacao": {
       "files": 111,
-      "sha256": "6ca0d8937693f8ac4d5cd27ace7299c71fd26f9b4f5f45a1ec6d7727b2560330",
-      "version": "1.2.0"
+      "sha256": "663e96afc0b48effe1040eb991d394e17fab85326c5501faf272a73101633dfc",
+      "version": "1.2.1"
     },
     "relatorio-3e": {
       "files": 118,
-      "sha256": "81b3dd3055c6213ae7bc9064c219a4185a930a8a9257cbf40cf10ffc42b1d753",
-      "version": "1.3.0"
+      "sha256": "9e3a8c4638cd817cd6994b1b18750f7c018a04124a90baf106ec934221b2ffeb",
+      "version": "1.3.1"
     },
     "relatorio-4d": {
       "files": 119,
-      "sha256": "cf528803de70107df6798efd8297a5fd084d64f80506eff33151607bd9f11103",
-      "version": "1.3.0"
+      "sha256": "fa2144826730061c52f1f01940daeddb92bc3377f7141bad40784a3abfdd73ac",
+      "version": "1.3.1"
     },
     "relatorio-5c": {
       "files": 119,
-      "sha256": "d76d69e3a0c604200fe68b8d8d4852eded6f31678691ce9c1d2902a01077c42a",
-      "version": "1.5.0"
+      "sha256": "aea33e1d65057d6c47c2784ba1a93aa55d34e67cf85dbaef845d1ad6b3427350",
+      "version": "1.5.1"
     },
     "relatorio-final-inovacao": {
       "files": 112,
-      "sha256": "add3a560948cda602db6b8213448baee16badbc3fc3386a166fdee5c5c13deb6",
-      "version": "1.4.0"
+      "sha256": "0f9fb421b03f66b8da5e570e3c3f2e305c8d0719a2bf1509617a8305924307c9",
+      "version": "1.4.1"
     },
     "scorecard-inovacao": {
       "files": 113,
-      "sha256": "7aca56dce1e7db0b80b3d27eeb1a0fee877a35b3b2e8651ec1b949d9d0d082ad",
-      "version": "1.2.0"
+      "sha256": "0879525932331eb12a3b0bfd247ca6d4f6bf01a45f6c08cec23289dc5a0cde7e",
+      "version": "1.2.1"
     },
     "workshop-3e": {
       "files": 117,
-      "sha256": "8015b437223de9d5ff219fed3bdc3df953053ec37c262394100e4842b04658fa",
-      "version": "1.3.0"
+      "sha256": "9fc9f411670dc4cddd90252f9f8e3e3ce7c184b8b83e9c6ae4f70f065e71b7a0",
+      "version": "1.3.1"
     },
     "workshop-4d": {
       "files": 116,
-      "sha256": "2c8a56ec43f9ea42c4cbac0003eba661afe6bb388ca75494c859b61b83c6d1eb",
-      "version": "1.3.0"
+      "sha256": "8dd82fe850c354fde70dfed7f5e465f95658d9de153eed25f8a16d5f18b21a28",
+      "version": "1.3.1"
     },
     "workshop-5c": {
       "files": 115,
-      "sha256": "503bed531a7d2751d25356db82bd99d213051ff2e00b6fa7032f438af110cad4",
-      "version": "1.4.0"
+      "sha256": "bf273313e127e2e25ed69ab4874cd35681e3a29470f838bfc612366f2a1073b1",
+      "version": "1.4.1"
     }
   }
 }

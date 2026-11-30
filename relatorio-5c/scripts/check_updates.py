@@ -139,8 +139,9 @@ def reserve_attempt(identity: str, skill: Path) -> Path | None:
             if not raw.strip():
                 return None
             record = json.loads(raw)
-            if (not isinstance(record, dict) or record.get("schema_version") != 1
-                    or record.get("state") not in ATTEMPT_STATES):
+            if (not isinstance(record, dict) or type(record.get("schema_version")) is not int
+                    or record["schema_version"] != 1 or not isinstance(record.get("state"), str)
+                    or record["state"] not in ATTEMPT_STATES):
                 raise ValueError("estado de tentativa desconhecido")
             return None
         with os.fdopen(descriptor, "w", encoding="utf-8") as stream:

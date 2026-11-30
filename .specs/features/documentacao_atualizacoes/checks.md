@@ -4,7 +4,7 @@ Mutations: 3
 Build: `python3 _TOOLS/sync_shared.py --check`; `python3 _TOOLS/build_sources.py --check`; `python3 _TOOLS/build_catalog.py --check`; `python3 _TOOLS/check_channels.py --sem-npx`; `python3 _TOOLS/build_dist.py --check`
 Plan: `.specs/features/documentacao_atualizacoes/plan.md`
 
-18 checks em uma slice; duas doors aditivas; nenhuma questão aberta.
+20 checks em uma slice; duas doors aditivas; nenhuma questão aberta.
 
 ## Checks
 
@@ -71,6 +71,12 @@ Proof: `python3 -m pytest _TESTS/test_distribution.py::PackageTests::test_checke
 Proof: `python3 -m pytest _TESTS/test_distribution.py::PackageTests::test_package_matches_distributable_files_and_is_reproducible`
 Proof: walk - conferir o diff contra b47627e para descriptions, schemas, fontes metodológicas e renderizadores, e conferir os dois modos nos pacotes isolados.
 
+**C19** - Registro com raiz ou estado de tipo inválido, incluindo lista e objeto, informa limitação sem exceção, nova consulta ou regravação do registro (AC 8, 9; achado do Verifier em C14).
+Proof: `python3 -m pytest _TESTS/test_session_updates.py::FirstUseTests::test_invalid_record_shapes_do_not_crash`
+
+**C20** - A mesma identidade explícita continua sendo uma única tentativa mesmo quando CODEX_THREAD_ID muda entre duas chamadas (Surface; achado do Verifier em C7).
+Proof: `python3 -m pytest _TESTS/test_session_updates.py::FirstUseTests::test_explicit_session_independent_of_codex_fallback`
+
 ## Coverage
 
 | Set (size) | Member -> proof | Unproven |
@@ -84,6 +90,8 @@ Proof: walk - conferir o diff contra b47627e para descriptions, schemas, fontes 
 | Falhas (5) | catálogo ausente C9 · catálogo malformado C15 · registro indisponível C14 · registro corrompido C14 · processo interrompido C10 | - |
 | Doors (2) | CLI aditiva C3 C7 C13 · reserva e registro de tentativa C3 C4 C11 C14 | - |
 | Documentação e distribuição (3) | título e 13 cópias C1 · regra e guia C2 · 14 ZIPs C16 C18 | - |
+| Tipos inválidos do registro (5) | raiz lista C19 · estado lista C19 · estado objeto C19 · versão bool C19 · versão string C19 | - |
+| Identidade explícita e fallback (2) | CODEX_THREAD_ID inicial C20 · CODEX_THREAD_ID diferente C20 | - |
 
 ## Swept
 
@@ -100,7 +108,7 @@ Proof: walk - conferir o diff contra b47627e para descriptions, schemas, fontes 
 ## Handoff
 
 - **Settled mid-build:** user: "plano aprovado pode executar"; aprovação registrada no plan.md em 30/11/2026.
-- **Dispatched:** none - Verifier será enviado após provas verdes no HEAD da implementação; não há capturas ou agente de telas.
-- **Boundary:** C1-C18 implementados; 50 testes e 97 subtestes passaram antes do primeiro commit. Pacotes reconstruídos com versões minor; aguardando provas no HEAD e Verifier.
+- **Dispatched:** Verifier independente /root/verify_first_use_updates, sem histórico herdado, em 1cff5e4; returned. Três mutações mortas e dois achados registrados em verification.md. Não há capturas ou agente de telas.
+- **Boundary:** C1-C20 implementados; 52 testes e 102 subtestes passaram após os ajustes F1/F2. Pacotes reconstruídos com a correção de registro; aguardando commit e provas finais no HEAD.
 - **Abandoned:** none.
 - **Walked:** C1: fonte e 13 cópias idênticas com eric_skills, treze preservado e esteira-eric sem design system. C2: lidas as 14 aberturas e o guia; instrução obrigatória inicial, identidade Claude explicitamente expandida, limite de execução por host e falha não bloqueante. C18: comparadas descriptions com b47627e e conferido diff sem schemas, renderizadores ou originais modificados; os 14 ZIPs foram extraídos em diretório temporário e cada CLI fez primeira consulta offline e repetição silenciosa.

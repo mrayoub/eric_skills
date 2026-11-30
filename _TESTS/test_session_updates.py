@@ -229,6 +229,33 @@ raise SystemExit(m.main())
         self.assertEqual(self.records()[0][1]["state"], "started")
         self.assertEqual(self.run_check(), (0, ""))
 
+    def test_invalid_record_shapes_do_not_crash(self):
+        self.run_check()
+        path = self.records()[0][0]
+        invalid_records = [[], {"schema_version": 1, "state": ["checked"]},
+                           {"schema_version": 1, "state": {}},
+                           {"schema_version": True, "state": "checked"},
+                           {"schema_version": "1", "state": "checked"}]
+        for record in invalid_records:
+            with self.subTest(record=record), mock.patch.object(CHECK, "load_catalog") as read:
+                raw = json.dumps(record)
+                path.write_text(raw)
+                code, output = self.run_check()
+                self.assertEqual(code, 0)
+                self.assertIn("registro", output)
+                self.assertNotIn("atualizada", output)
+                self.assertEqual(path.read_text(), raw)
+                read.assert_not_called()
+
+    def test_explicit_session_independent_of_codex_fallback(self):
+        first = self.run_check(session="claude:stable-id", env={"CODEX_THREAD_ID": "thread-A"})
+        self.assertEqual(first[0], 0)
+        self.assertIn("atualizada", first[1])
+        with mock.patch.object(CHECK, "load_catalog", side_effect=AssertionError("repeated explicit identity")) as read:
+            self.assertEqual(self.run_check(session="claude:stable-id", env={"CODEX_THREAD_ID": "thread-B"}), (0, ""))
+        read.assert_not_called()
+        self.assertEqual(len(self.records()), 1)
+
 
 class PackageIntegrationTests(unittest.TestCase):
     def test_all_fourteen_packages_first_use(self):

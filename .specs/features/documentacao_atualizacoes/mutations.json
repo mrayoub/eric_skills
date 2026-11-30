@@ -1,0 +1,23 @@
+[
+  {
+    "file": "_DESIGN_SYSTEM/scripts/check_updates.py",
+    "old": "json.dumps([identity, str(skill.resolve())],",
+    "new": "json.dumps([identity],",
+    "proof": "python3 -m pytest _TESTS/test_session_updates.py::FirstUseTests::test_other_skill_same_session",
+    "label": "C5 - suprimir indevidamente a segunda skill"
+  },
+  {
+    "file": "_DESIGN_SYSTEM/scripts/check_updates.py",
+    "old": "            return None\n        with os.fdopen(descriptor, \"w\", encoding=\"utf-8\") as stream:",
+    "new": "            return path\n        with os.fdopen(descriptor, \"w\", encoding=\"utf-8\") as stream:",
+    "proof": "python3 -m pytest _TESTS/test_session_updates.py::FirstUseTests::test_repeat_does_not_read_catalog",
+    "label": "C4 - repetir consulta na mesma conversa e instalação"
+  },
+  {
+    "file": "_DESIGN_SYSTEM/scripts/check_updates.py",
+    "old": "finish_attempt(attempt, \"checked\" if confirmed else \"unavailable\")",
+    "new": "finish_attempt(attempt, \"checked\")",
+    "proof": "python3 -m pytest _TESTS/test_session_updates.py::FirstUseTests::test_unavailable_is_recorded_once",
+    "label": "C9 - confirmar catálogo indisponível"
+  }
+]

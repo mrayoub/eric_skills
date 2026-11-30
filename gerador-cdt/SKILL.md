@@ -5,7 +5,7 @@ license: "Licença de Uso Restrito CCEE. Termos completos em LICENSE."
 metadata:
   requirements: "Requer Python 3 e os pacotes de assets/design-system/requirements.txt para gerar DOCX e PDF."
   author: "GEIN-CCEE"
-  version: "1.5.0"
+  version: "1.5.1"
 ---
 
 # Gerador de CDT
