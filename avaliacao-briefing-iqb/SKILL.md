@@ -5,12 +5,19 @@ license: "Licença de Uso Restrito CCEE. Termos completos em LICENSE."
 metadata:
   requirements: "Requer Python 3 e os pacotes de assets/design-system/requirements.txt para gerar DOCX, PPTX e PDF."
   author: "GEIN-CCEE"
-  version: "1.1.36"
+  version: "1.2.0"
 ---
 
 # Avaliação IQB da Entrevista Inicial ou do Briefing
 
 Avalia a qualidade da Entrevista Inicial de sete campos ou do Briefing de uma página pela rubrica interna IQB; não mede maturidade do projeto pelo Scorecard da Strategyzer.
+
+## Verificação de versão
+
+Antes da primeira tarefa desta skill em cada conversa, execute a consulta conforme
+[o guia de atualizações](references/atualizacoes.md). Reutilize a tentativa nas próximas
+interações; não repita por mensagem ou etapa. No Claude Code, use a identidade
+`claude:${CLAUDE_SESSION_ID}` somente se o aplicativo a tiver expandido.
 
 ## Leia primeiro
 

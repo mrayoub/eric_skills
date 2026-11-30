@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Compara as skills GEIN-CCEE instaladas com o catálogo publicado e avisa o que tem versão nova.
 
-Só lê: nunca altera arquivos. Sem rede ou sem acesso ao catálogo, explica e sai com 0.
+Não instala atualizações. Pode gravar catálogo e tentativas no cache do usuário.
+Sem rede ou sem acesso ao catálogo, explica e sai com 0.
 """
 from __future__ import annotations
 
@@ -11,6 +12,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 import urllib.parse
 import urllib.request
@@ -24,6 +26,7 @@ AUTHOR = re.compile(r'^  author: "GEIN-CCEE"$', re.M)
 EXCLUDED_DIRS = {"__pycache__", "node_modules"}
 EXCLUDED_FILES = {".DS_Store"}
 TOKEN_HOSTS = {"raw.githubusercontent.com", "api.github.com"}
+ATTEMPT_STATES = {"started", "checked", "unavailable"}
 
 
 class SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
@@ -105,6 +108,113 @@ def as_tuple(version: str) -> tuple[int, ...]:
     return tuple(int(part) for part in version.split("."))
 
 
+def session_identity(explicit: str | None) -> str | None:
+    """Use a identidade da conversa, nunca a de um turno ou processo."""
+    value = explicit if explicit is not None else (
+        f"codex:{os.environ['CODEX_THREAD_ID']}" if os.environ.get("CODEX_THREAD_ID") else "")
+    value = value.strip()
+    host, separator, identity = value.partition(":")
+    if (not separator or not host.strip() or not identity.strip()
+            or any(char in value for char in ("$", "{", "}", "<", ">", "\n", "\r", "\x00"))):
+        return None
+    return value
+
+
+def attempt_data(state: str) -> dict:
+    return {"schema_version": 1, "state": state, "updated_at": time.time()}
+
+
+def reserve_attempt(identity: str, skill: Path) -> Path | None:
+    """Criação exclusiva decide qual processo consulta; None indica repetição/limitação."""
+    key = hashlib.sha256(json.dumps([identity, str(skill.resolve())],
+                                   ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
+    path = CACHE.parent / "first-use" / "v1" / f"{key}.json"
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        except FileExistsError:
+            raw = path.read_text(encoding="utf-8")
+            # O vencedor pode ainda estar escrevendo a reserva inicial.
+            if not raw.strip():
+                return None
+            record = json.loads(raw)
+            if (not isinstance(record, dict) or record.get("schema_version") != 1
+                    or record.get("state") not in ATTEMPT_STATES):
+                raise ValueError("estado de tentativa desconhecido")
+            return None
+        with os.fdopen(descriptor, "w", encoding="utf-8") as stream:
+            json.dump(attempt_data("started"), stream)
+        return path
+    except (OSError, ValueError, UnicodeError) as exc:
+        print(f"Não foi possível usar o registro de sessão ({type(exc).__name__}). "
+              "A versão não foi confirmada; a tarefa pode continuar. "
+              "Para tentar novamente, use a consulta manual.")
+        return None
+
+
+def finish_attempt(path: Path, state: str) -> None:
+    """Substituição atômica preserva started se a gravação final falhar."""
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                         prefix="attempt-", suffix=".tmp", delete=False) as stream:
+            temporary = Path(stream.name)
+            json.dump(attempt_data(state), stream)
+        os.replace(temporary, path)
+    except OSError as exc:
+        print(f"Não foi possível concluir o registro de sessão ({type(exc).__name__}). "
+              "O resultado acima não ficou registrado como consulta concluída.")
+    finally:
+        if temporary is not None:
+            try:
+                temporary.unlink(missing_ok=True)
+            except OSError:
+                pass  # Falha de limpeza do cache não impede a tarefa da skill.
+
+
+def compare_skills(skills: dict[str, Path], source: str, refresh: bool) -> tuple[int, bool]:
+    """Devolve contagem de updates e confirmação, separada dos códigos da CLI."""
+    try:
+        catalog = load_catalog(source, refresh)["skills"]
+        if not isinstance(catalog, dict):
+            raise ValueError("skills deve ser objeto")
+        for name in skills:
+            entry = catalog.get(name)
+            if entry is not None and (not isinstance(entry, dict)
+                    or not isinstance(entry.get("version"), str)
+                    or not re.fullmatch(r"\d+\.\d+\.\d+", entry["version"])
+                    or not isinstance(entry.get("sha256"), str)
+                    or not re.fullmatch(r"[0-9a-f]{64}", entry["sha256"])):
+                raise ValueError(f"entrada de versão inválida para {name}")
+    except Exception as exc:  # rede, acesso privado, JSON ou versão inválidos
+        print(f"Não foi possível ler o catálogo ({type(exc).__name__}: {exc}). "
+              "Sem acesso ao repositório, defina GITHUB_TOKEN ou consulte quem mantém as skills.")
+        return 0, False
+    outdated = 0
+    confirmed = True
+    for name, skill in sorted(skills.items()):
+        try:
+            local = ".".join(VERSION_LINE.search((skill / "SKILL.md").read_text(encoding="utf-8")).groups())
+            entry = catalog.get(name)
+            if entry is None:
+                confirmed = False
+                print(f"{name}: instalada {local}; fora do catálogo")
+            elif as_tuple(entry["version"]) > as_tuple(local):
+                outdated += 1
+                print(f"{name}: instalada {local}; disponível {entry['version']}")
+            elif entry["version"] == local and entry["sha256"] != skill_hash(skill):
+                print(f"{name}: {local} alterada localmente (difere da versão publicada)")
+            else:
+                print(f"{name}: atualizada ({local})")
+        except (OSError, UnicodeDecodeError, AttributeError) as exc:
+            confirmed = False
+            print(f"{name}: não foi possível ler esta skill ({type(exc).__name__}); ignorada")
+    if outdated:
+        print("Para atualizar: `npx skills update` (instalação por npx) ou baixe os .skill na página de Releases.")
+    return outdated, confirmed
+
+
 def main() -> int:
     for stream in (sys.stdout, sys.stderr):  # UTF-8 também no console do Windows (cp1252)
         if hasattr(stream, "reconfigure"):
@@ -115,8 +225,38 @@ def main() -> int:
     parser.add_argument("--catalog", default=CATALOG_URL, help="URL ou arquivo do catálogo")
     parser.add_argument("--refresh", action="store_true", help="ignora o cache de 24 h")
     parser.add_argument("--strict", action="store_true", help="sai com 1 se houver atualização")
+    parser.add_argument("--once-per-session", action="store_true",
+                        help="consulta só esta skill uma vez por conversa e instalação")
+    parser.add_argument("--session-id", help="identidade estável host:id; padrão: codex:CODEX_THREAD_ID")
     args = parser.parse_args()
+    if args.session_id is not None and not args.once_per_session:
+        parser.error("--session-id exige --once-per-session")
     here = Path(__file__).resolve()
+    if args.once_per_session:
+        identity = session_identity(args.session_id)
+        if identity is None:
+            print("Não foi possível identificar a sessão. A versão não foi confirmada; "
+                  "não invente um identificador por turno. Consulte o guia para seu ambiente.")
+            return 0
+        skill = here.parent.parent
+        if here.parent.name != "scripts" or not (skill / "SKILL.md").is_file():
+            print("Não foi possível identificar a skill desta sessão. "
+                  "Execute scripts/check_updates.py dentro do pacote instalado.")
+            return 0
+        try:
+            text = (skill / "SKILL.md").read_text(encoding="utf-8")
+        except (OSError, UnicodeError):
+            text = ""
+        if not AUTHOR.search(text) or not VERSION_LINE.search(text):
+            print("Não foi possível identificar esta skill GEIN-CCEE; a versão não foi confirmada.")
+            return 0
+        skills = {skill.name: skill}
+        attempt = reserve_attempt(identity, skill)
+        if attempt is None:
+            return 0
+        outdated, confirmed = compare_skills(skills, args.catalog, args.refresh)
+        finish_attempt(attempt, "checked" if confirmed else "unavailable")
+        return 1 if outdated and args.strict else 0
     if here.parent.name == "scripts" and (here.parent.parent / "SKILL.md").is_file():
         default_path = here.parent.parent.parent
     else:
@@ -126,30 +266,7 @@ def main() -> int:
     if not skills:
         print("Nenhuma skill GEIN-CCEE encontrada nas pastas informadas.")
         return 0
-    try:
-        catalog = load_catalog(args.catalog, args.refresh)["skills"]
-    except Exception as exc:  # rede, 404 de repositório privado sem token, JSON inválido
-        print(f"Não foi possível ler o catálogo ({type(exc).__name__}: {exc}). "
-              "Sem acesso ao repositório, defina GITHUB_TOKEN ou consulte quem mantém as skills.")
-        return 0
-    outdated = 0
-    for name, skill in sorted(skills.items()):
-        try:
-            local = ".".join(VERSION_LINE.search((skill / "SKILL.md").read_text(encoding="utf-8")).groups())
-            entry = catalog.get(name)
-            if entry is None:
-                print(f"{name}: instalada {local}; fora do catálogo")
-            elif as_tuple(entry["version"]) > as_tuple(local):
-                outdated += 1
-                print(f"{name}: instalada {local}; disponível {entry['version']}")
-            elif entry["version"] == local and entry["sha256"] != skill_hash(skill):
-                print(f"{name}: {local} alterada localmente (difere da versão publicada)")
-            else:
-                print(f"{name}: atualizada ({local})")
-        except (OSError, UnicodeDecodeError) as exc:
-            print(f"{name}: não foi possível ler esta skill ({type(exc).__name__}); ignorada")
-    if outdated:
-        print("Para atualizar: `npx skills update` (instalação por npx) ou baixe os .skill na página de Releases.")
+    outdated, _ = compare_skills(skills, args.catalog, args.refresh)
     return 1 if outdated and args.strict else 0
 
 

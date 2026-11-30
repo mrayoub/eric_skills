@@ -61,12 +61,24 @@ Clone o repositório e crie links simbólicos de cada pasta de skill em `~/.clau
 
 ## 4. Verificar atualizações
 
+As skills exigem uma tentativa de consulta no primeiro uso de cada uma por conversa.
+No Codex local, o verificador usa a identidade da conversa recebida do aplicativo:
+
+```bash
+python3 "<pasta-da-skill>/scripts/check_updates.py" --once-per-session
+```
+
+As próximas interações reutilizam a tentativa, inclusive quando o catálogo ficou indisponível.
+Veja [o guia distribuído em cada pacote](_SHARED/atualizacoes.md) para Claude Code,
+limitações de outros ambientes e consulta manual. Para consultar novamente por pedido do usuário:
+
 ```bash
 python3 <pasta-da-skill>/scripts/check_updates.py
 ```
 
-Lista cada skill como `atualizada`, `instalada X; disponível Y` ou `alterada localmente`. Não altera
-nenhum arquivo. Com o repositório privado, defina `GITHUB_TOKEN` para ler o catálogo.
+O modo manual lista cada skill como `atualizada`, `instalada X; disponível Y` ou `alterada localmente`.
+Não instala atualizações; pode gravar catálogo e tentativas no cache local. Com o repositório privado,
+defina `GITHUB_TOKEN` para ler o catálogo.
 
 ## 5. Publicar uma nova versão (mantenedores)
 

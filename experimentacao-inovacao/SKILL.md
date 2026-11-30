@@ -5,12 +5,19 @@ license: "Licença de Uso Restrito CCEE. Termos completos em LICENSE."
 metadata:
   requirements: "Requer Python 3 e os pacotes de assets/design-system/requirements.txt para gerar DOCX, PPTX e PDF."
   author: "GEIN-CCEE"
-  version: "1.4.31"
+  version: "1.5.0"
 ---
 
 # Experimentação de inovação
 
 Conduz a fase Experimentar da esteira em três blocos (aprofundamento e planejamento, execução e consolidação), ligando hipótese master, Test Cards, MVP construído, execução, evidências, Learning Cards, avaliação do MVP e recomendação proporcional ao observado.
+
+## Verificação de versão
+
+Antes da primeira tarefa desta skill em cada conversa, execute a consulta conforme
+[o guia de atualizações](references/atualizacoes.md). Reutilize a tentativa nas próximas
+interações; não repita por mensagem ou etapa. No Claude Code, use a identidade
+`claude:${CLAUDE_SESSION_ID}` somente se o aplicativo a tiver expandido.
 
 ## Leia primeiro
 

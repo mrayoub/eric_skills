@@ -5,12 +5,19 @@ license: "Licença de Uso Restrito CCEE, exceto o material do Pitch Canvas (asse
 metadata:
   requirements: "Requer Python 3 e os pacotes de assets/design-system/requirements.txt para gerar DOCX, PPTX e PDF."
   author: "GEIN-CCEE"
-  version: "1.3.31"
+  version: "1.4.0"
 ---
 
 # Relatório final e apresentação da esteira
 
 Transforme o histórico do projeto em uma recomendação explícita, proporcional às evidências, e em um pedido de decisão que a gestão possa avaliar. O relatório é a base auditável; os slides são sua síntese visual para exposição oral. O endosso do time de inovação é uma recomendação, não uma aprovação atribuída à gestão.
+
+## Verificação de versão
+
+Antes da primeira tarefa desta skill em cada conversa, execute a consulta conforme
+[o guia de atualizações](references/atualizacoes.md). Reutilize a tentativa nas próximas
+interações; não repita por mensagem ou etapa. No Claude Code, use a identidade
+`claude:${CLAUDE_SESSION_ID}` somente se o aplicativo a tiver expandido.
 
 ## Leia primeiro
 
