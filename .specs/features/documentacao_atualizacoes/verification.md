@@ -1,6 +1,6 @@
 # documentacao_atualizacoes verification
 
-**Verdict**: FAIL
+**Verdict**: FAIL na revisão original de `1cff5e4`; ambos os achados foram encerrados pelo autor nas linhas abaixo.
 **Mutations**: 3 - probed C5, C4, C9; all killed
 **Proofs**: `proofs.md` at 1cff5e4; independent `check_proofs.py --mutations` run at the same HEAD: 30 pass, 0 fail, 3 killed, 0 not (exit 0)
 **Verifier**: independent sub-agent (author != verifier)
@@ -9,8 +9,15 @@
 
 | Finding | Evidence | Fix | Closed |
 | --- | --- | --- | --- |
-| F1 - Registro JSON com `state` array ou objeto encerra a consulta com exceção, em vez da limitação explícita de C14. | `_DESIGN_SYSTEM/scripts/check_updates.py:143` aplica pertencimento a `ATTEMPT_STATES` antes de validar o tipo; `TypeError` não está no tratamento da linha 149. No segundo exemplo próprio, o registro `{"schema_version":1,"state":["checked"],"updated_at":0}` produziu `TypeError: unhashable type: 'list'`, sem consulta ao catálogo. A CLI deixa de retornar 0 com mensagem de limitação; a exceção reaparece em todo uso da combinação. O teste C14 em `_TESTS/test_session_updates.py:201` corrompe somente a sintaxe JSON e não cobre esse registro JSON válido com estado inválido. | Validar o tipo do estado antes de consultar o conjunto e preservar o tratamento de limitação, sem alterar o registro ou consultar o catálogo. Acrescentar arrays e objetos de estado aos casos inválidos de C14, afirmando retorno 0, aviso explícito, registro preservado e zero leituras do catálogo. | |
-| F2 - A prova C7 não comprova a prevalência da identidade explícita sobre `CODEX_THREAD_ID`. | `_TESTS/test_session_updates.py:105` prova apenas que um explícito diferente cria outro registro. Um erro que concatene o ID explícito com o fallback continua passando nesse teste. Confirmei por substituição apenas em memória de `session_identity`: `original(f"{explicit}:{os.environ.get('CODEX_THREAD_ID', '')}" if explicit is not None else None)`. A prova C7 permaneceu verde, enquanto duas chamadas com `session='claude:fixed'` e fallback `thread-X` / `thread-Y` fizeram duas consultas e criaram dois registros. O código atual está correto nesse ponto; a assertion permite a regressão. | Repetir o mesmo ID explícito com outro `CODEX_THREAD_ID`, afirmar saída `(0, "")`, nenhuma consulta adicional e a mesma quantidade/chave de registros. | |
+| F1 - Registro JSON com `state` array ou objeto encerra a consulta com exceção, em vez da limitação explícita de C14. | `_DESIGN_SYSTEM/scripts/check_updates.py:143` aplica pertencimento a `ATTEMPT_STATES` antes de validar o tipo; `TypeError` não está no tratamento da linha 149. No segundo exemplo próprio, o registro `{"schema_version":1,"state":["checked"],"updated_at":0}` produziu `TypeError: unhashable type: 'list'`, sem consulta ao catálogo. A CLI deixa de retornar 0 com mensagem de limitação; a exceção reaparece em todo uso da combinação. O teste C14 em `_TESTS/test_session_updates.py:201` corrompe somente a sintaxe JSON e não cobre esse registro JSON válido com estado inválido. | Validar o tipo do estado antes de consultar o conjunto e preservar o tratamento de limitação, sem alterar o registro ou consultar o catálogo. Acrescentar arrays e objetos de estado aos casos inválidos de C14, afirmando retorno 0, aviso explícito, registro preservado e zero leituras do catálogo. | `eba0201` · C19: tipos inválidos sem exceção, com registro preservado e zero consultas. |
+| F2 - A prova C7 não comprova a prevalência da identidade explícita sobre `CODEX_THREAD_ID`. | `_TESTS/test_session_updates.py:105` prova apenas que um explícito diferente cria outro registro. Um erro que concatene o ID explícito com o fallback continua passando nesse teste. Confirmei por substituição apenas em memória de `session_identity`: `original(f"{explicit}:{os.environ.get('CODEX_THREAD_ID', '')}" if explicit is not None else None)`. A prova C7 permaneceu verde, enquanto duas chamadas com `session='claude:fixed'` e fallback `thread-X` / `thread-Y` fizeram duas consultas e criaram dois registros. O código atual está correto nesse ponto; a assertion permite a regressão. | Repetir o mesmo ID explícito com outro `CODEX_THREAD_ID`, afirmar saída `(0, "")`, nenhuma consulta adicional e a mesma quantidade/chave de registros. | `eba0201` · C20: mesmo explícito e fallback diferente, sem consulta adicional e com um registro. |
+
+## Resolution
+
+O autor corrigiu F1 e acrescentou a prova C20 de F2 no commit `eba0201`. A nova execução de
+`check_proofs.py --mutations` nesse HEAD terminou com árvore limpa, 32 provas verdes e
+3 mutações mortas. O relatório independente acima permanece como registro da revisão;
+o fechamento é demonstrado pelas colunas Closed e pelo `proofs.md` regenerado no HEAD.
 
 ## Mutations injected
 

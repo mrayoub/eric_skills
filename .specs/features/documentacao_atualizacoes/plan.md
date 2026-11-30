@@ -1,7 +1,7 @@
 # Nomenclatura do design system e verificação no primeiro uso
 
 **Approved**: 2026-11-30 - user: "plano aprovado pode executar"
-**Status**: Implementado localmente; provas e revisão independente em andamento.
+**Status**: Concluído localmente; revisão independente encerrada e gate sem erros ou avisos. As provas regeneradas em proofs.md identificam o HEAD verificado.
 **Baseline**: `b47627e`.
 **Scope update**: O usuário corrigiu a proposta: "a verificacao de versao de skills fosse obrigatoria no inicio de uso de cada skill e nao em cada requisicao" e pediu avaliar a primeira execução por sessão e seus riscos. Esta versão substitui a proposta de consulta apenas opcional.
 

@@ -109,6 +109,6 @@ Proof: `python3 -m pytest _TESTS/test_session_updates.py::FirstUseTests::test_ex
 
 - **Settled mid-build:** user: "plano aprovado pode executar"; aprovação registrada no plan.md em 30/11/2026.
 - **Dispatched:** Verifier independente /root/verify_first_use_updates, sem histórico herdado, em 1cff5e4; returned. Três mutações mortas e dois achados registrados em verification.md. Não há capturas ou agente de telas.
-- **Boundary:** C1-C20 implementados; 52 testes e 102 subtestes passaram após os ajustes F1/F2. Pacotes reconstruídos com a correção de registro; aguardando commit e provas finais no HEAD.
+- **Boundary:** C1-C20 closed at `eba0201`; 52 testes e 102 subtestes passaram após os ajustes F1/F2. Provas no HEAD: 32 pass, 0 fail e 3 mutações mortas; relatórios encerrados pelo commit de correção.
 - **Abandoned:** none.
 - **Walked:** C1: fonte e 13 cópias idênticas com eric_skills, treze preservado e esteira-eric sem design system. C2: lidas as 14 aberturas e o guia; instrução obrigatória inicial, identidade Claude explicitamente expandida, limite de execução por host e falha não bloqueante. C18: comparadas descriptions com b47627e e conferido diff sem schemas, renderizadores ou originais modificados; os 14 ZIPs foram extraídos em diretório temporário e cada CLI fez primeira consulta offline e repetição silenciosa.
