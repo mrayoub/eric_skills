@@ -2,6 +2,7 @@
 
 **Approved**: 2026-11-30 - user: "plano aprovado pode executar"
 **Status**: Concluído localmente; revisão independente encerrada e gate sem erros ou avisos. As provas regeneradas em proofs.md identificam o HEAD verificado.
+**Publication authorized**: 2026-11-30 - user: "lembre-se de seguindo a skill /tlc-spec-lean que no final se estiver tudo certo vc deve executar os erges, commits e push para ir para o remoto executando todos os ci's padroes". Publicar a branch, integrar por PR após os checks obrigatórios e acompanhar os workflows padrão após o merge.
 **Baseline**: `b47627e`.
 **Scope update**: O usuário corrigiu a proposta: "a verificacao de versao de skills fosse obrigatoria no inicio de uso de cada skill e nao em cada requisicao" e pediu avaliar a primeira execução por sessão e seus riscos. Esta versão substitui a proposta de consulta apenas opcional.
 
@@ -155,7 +156,7 @@ Não há mudança de tela, captura vinculante ou necessidade de regenerar PDF/PP
 | Renomear IDs, originais ou demais ocorrências históricas de my_skills | Somente o título do README foi selecionado. |
 | Alterar a contagem de treze para catorze no design system | A esteira-eric continua sem o sistema. |
 | Refatorar outros protocolos, gatilhos ou renderizadores | Não é necessário para a consulta por sessão. |
-| Push, release ou deploy | O escopo proposto é local. |
+| Bypass de checks, force push ou alteração da proteção de main | A publicação foi autorizada, mas continua sujeita ao PR e aos CIs padrão do repositório. |
 
 ## Assumptions
 
@@ -181,3 +182,4 @@ Nenhuma referência visual foi fornecida.
 - `_DESIGN_SYSTEM/scripts/check_updates.py`: cache e códigos de saída atuais.
 - `_TOOLS/build_dist.py`: frontmatter aceito; `_TOOLS/sync_shared.py`: distribuição compartilhada.
 - `.specs/STATE.md`: decisões existentes preservadas e AD-006 registra a regra aprovada nesta implementação.
+- Instrução posterior do usuário autoriza commits, push e merges com CIs padrão; AD-007 preserva essa orientação para este repositório.
