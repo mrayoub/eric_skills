@@ -29,7 +29,11 @@
       "type": "heading",
       "data": {
         "section_key": "findings_heading",
-        "text": "Entrada incompleta e status invisível atravessaram todo o 4D"
+        "text": "Entrada incompleta e status invisível atravessaram todo o 4D",
+        "stage_refs": [
+          "d1",
+          "d2"
+        ]
       }
     },
     {
@@ -75,7 +79,11 @@
       "type": "heading",
       "data": {
         "section_key": "solution_hypothesis_heading",
-        "text": "Uma entrada orientada com status visível é a hipótese que segue ao 3E"
+        "text": "Uma entrada orientada com status visível é a hipótese que segue ao 3E",
+        "stage_refs": [
+          "d3",
+          "d4"
+        ]
       }
     },
     {
@@ -94,7 +102,10 @@
       "type": "heading",
       "data": {
         "section_key": "convergence_heading",
-        "text": "O grupo priorizou o formulário guiado e convergiu para a entrada"
+        "text": "O grupo priorizou o formulário guiado e convergiu para a entrada",
+        "stage_refs": [
+          "d4"
+        ]
       }
     },
     {
@@ -167,6 +178,50 @@
     "content_version": "1.0.0",
     "completeness": "complete",
     "orientation": "wide",
-    "sample": true
+    "sample": true,
+    "method_application": {
+      "sessions": [
+        {
+          "id": "sessao",
+          "variant": "standard",
+          "stages": [
+            {
+              "id": "d1",
+              "label": "D1 Descongelar",
+              "meaning": "Alinhar o contexto e explicitar percepções, tensões e expectativas.",
+              "official_stage_ids": [
+                "d1"
+              ]
+            },
+            {
+              "id": "d2",
+              "label": "D2 Diagnosticar",
+              "meaning": "Aprofundar a jornada e as causas, obstáculos e condições do desafio.",
+              "official_stage_ids": [
+                "d2"
+              ]
+            },
+            {
+              "id": "d3",
+              "label": "D3 Desenhar",
+              "meaning": "Gerar alternativas e consolidar propostas ligadas ao diagnóstico.",
+              "official_stage_ids": [
+                "d3"
+              ]
+            },
+            {
+              "id": "d4",
+              "label": "D4 Decidir",
+              "meaning": "Priorizar alternativas com regra explícita e registrar razões e encaminhamentos.",
+              "official_stage_ids": [
+                "d4"
+              ]
+            }
+          ],
+          "out_of_scope_stages": [],
+          "adaptation_reason": ""
+        }
+      ]
+    }
   }
 }

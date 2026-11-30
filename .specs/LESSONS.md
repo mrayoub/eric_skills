@@ -56,6 +56,48 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: F4 / AC38 (document-rendering)
 - last seen: 2026-11-17T19:25:02Z
 
+### L-008 - Teste sequências de tabela seguida de texto para conservar contexto e identificação de continuação.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `design-system/relatorios` · harmful: 0
+- features: referencias_fases_estilo_5c
+- evidence: verification.md finding 1 / C4 (design-system/relatorios)
+- last seen: 2026-11-27T14:17:06Z
+
+### L-009 - Confira cabeçalhos repetíveis e texto íntegro também no DOCX extenso, além do PDF.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `design-system/relatorios` · harmful: 0
+- features: referencias_fases_estilo_5c
+- evidence: verification.md finding 2 / C5 (design-system/relatorios)
+- last seen: 2026-11-27T14:17:06Z
+
+### L-010 - Exercite cada formato prometido de um relatório depreciado com conteúdo que atravesse páginas.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `design-system/relatorios` · harmful: 0
+- features: referencias_fases_estilo_5c
+- evidence: verification.md finding 3 / C6 (design-system/relatorios)
+- last seen: 2026-11-27T14:17:06Z
+
+### L-011 - Verifique agrupamento, ordem e conteúdo com aplicações adaptadas, pocket e múltiplas sessões reais.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `design-system/relatorios` · harmful: 0
+- features: referencias_fases_estilo_5c
+- evidence: verification.md finding 4 / C5 (design-system/relatorios)
+- last seen: 2026-11-27T14:17:06Z
+
+### L-012 - Preserve o desenho das faixas dos cards ao transpor os few-shots de PDF para HTML.
+- signal: `spec_deviation` · recurrence: 1 feature(s) · scope: `design-system/relatorios` · harmful: 0
+- features: referencias_fases_estilo_5c
+- evidence: screens.md round 1 / C13 C15 (design-system/relatorios)
+- last seen: 2026-11-27T14:17:06Z
+
+### L-013 - Valide o tipo dos campos de um registro JSON antes de aplicar regras de pertencimento a conjuntos, preservando o tratamento de cache inválido.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `skill-updates` · harmful: 0
+- features: documentacao_atualizacoes
+- evidence: verification.md F1 / C19 (skill-updates)
+- last seen: 2026-11-30T21:24:02Z
+
+### L-014 - Teste a mesma identidade explícita com mudanças na identidade inferida do host para provar precedência e impedir consultas duplicadas.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `skill-updates` · harmful: 0
+- features: documentacao_atualizacoes
+- evidence: verification.md F2 / C20 (skill-updates)
+- last seen: 2026-11-30T21:24:02Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

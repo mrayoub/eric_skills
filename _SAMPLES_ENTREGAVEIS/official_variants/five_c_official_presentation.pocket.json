@@ -86,6 +86,27 @@
       ]
     },
     {
+      "id": "visual_execution_c2",
+      "type": "card_grid",
+      "data": {
+        "section_key": "execution_c2",
+        "columns": 2,
+        "cards": [
+          {
+            "title": "Previsão ausente",
+            "text": "Quatro dos seis presentes procuraram atendimento sem previsão."
+          },
+          {
+            "title": "Protocolo útil",
+            "text": "Dois presentes citaram utilidade no protocolo de abertura."
+          }
+        ]
+      },
+      "citation_ids": [
+        "F02"
+      ]
+    },
+    {
       "id": "h_execution_c3",
       "type": "heading",
       "data": {

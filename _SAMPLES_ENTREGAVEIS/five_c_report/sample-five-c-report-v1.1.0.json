@@ -42,6 +42,9 @@
     {
       "data": {
         "section_key": "c1_heading",
+        "stage_refs": [
+          "c1"
+        ],
         "text": "C1: Contextualizar"
       },
       "id": "heading-c1",
@@ -61,6 +64,9 @@
     {
       "data": {
         "section_key": "c2_heading",
+        "stage_refs": [
+          "c2"
+        ],
         "text": "C2: Compreender"
       },
       "id": "heading-c2",
@@ -80,6 +86,9 @@
     {
       "data": {
         "section_key": "c3_heading",
+        "stage_refs": [
+          "c3"
+        ],
         "text": "C3: Confirmar"
       },
       "id": "heading-c3",
@@ -99,6 +108,9 @@
     {
       "data": {
         "section_key": "c4_heading",
+        "stage_refs": [
+          "c4"
+        ],
         "text": "C4: Cocriar"
       },
       "id": "heading-c4",
@@ -123,6 +135,9 @@
     {
       "data": {
         "section_key": "c5_heading",
+        "stage_refs": [
+          "c5"
+        ],
         "text": "C5: Conduzir"
       },
       "id": "heading-c5",
@@ -256,6 +271,58 @@
     "artifact_id": "sample-five-c-report",
     "completeness": "complete",
     "content_version": "1.1.0",
+    "method_application": {
+      "sessions": [
+        {
+          "adaptation_reason": "",
+          "id": "sessao",
+          "out_of_scope_stages": [],
+          "stages": [
+            {
+              "id": "c1",
+              "label": "C1 Contextualizar",
+              "meaning": "Apresentar o desafio, suas fontes, objetivo e combinados.",
+              "official_stage_ids": [
+                "c1"
+              ]
+            },
+            {
+              "id": "c2",
+              "label": "C2 Compreender",
+              "meaning": "Escutar experiências, dificuldades e oportunidades com episódios concretos.",
+              "official_stage_ids": [
+                "c2"
+              ]
+            },
+            {
+              "id": "c3",
+              "label": "C3 Confirmar",
+              "meaning": "Converter dores priorizadas em experiência desejada e critérios observáveis.",
+              "official_stage_ids": [
+                "c3"
+              ]
+            },
+            {
+              "id": "c4",
+              "label": "C4 Cocriar",
+              "meaning": "Gerar e desenvolver propostas em conjunto, ligadas às dores identificadas.",
+              "official_stage_ids": [
+                "c4"
+              ]
+            },
+            {
+              "id": "c5",
+              "label": "C5 Conduzir",
+              "meaning": "Apresentar propostas, priorizar com regra acordada e definir encaminhamentos.",
+              "official_stage_ids": [
+                "c5"
+              ]
+            }
+          ],
+          "variant": "standard"
+        }
+      ]
+    },
     "orientation": "landscape",
     "sample": true
   },

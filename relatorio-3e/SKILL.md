@@ -5,12 +5,19 @@ license: "Licença de Uso Restrito CCEE. Termos completos em LICENSE."
 metadata:
   requirements: "Requer Python 3 e os pacotes de assets/design-system/requirements.txt para gerar DOCX, PPTX e PDF."
   author: "GEIN-CCEE"
-  version: "1.2.3"
+  version: "1.3.1"
 ---
 
 # Compilar o Relatório 3E
 
 Consolida solução, construção, experimentos e rota; separa plano, execução e reconstrução posterior.
+
+## Verificação de versão
+
+Antes da primeira tarefa desta skill em cada conversa, execute a consulta conforme
+[o guia de atualizações](references/atualizacoes.md). Reutilize a tentativa nas próximas
+interações; não repita por mensagem ou etapa. No Claude Code, use a identidade
+`claude:${CLAUDE_SESSION_ID}` somente se o aplicativo a tiver expandido.
 
 ## Escolha da entrega
 
@@ -88,6 +95,8 @@ Energia Elétrica). Consulte [a esteira](references/eric-esteira.md) quando prec
 interpretar etapas, pontos de avaliação (BP1/BP2), rotas ou relações entre entregáveis.
 
 ## Entrega em arquivo
+
+Nos quatro entregáveis, preserve a referência visual de fase e sessão separada do título analítico. Siga também a seção de composição visual da [receita](references/entregaveis-oficiais.md), com cards, quadros e tabelas sustentados pelas fontes, nos padrões dos exemplos de cada método.
 
 Use [linguagem simples](references/linguagem-dos-entregaveis.md), revise com o [guia de escrita](references/guia-de-escrita.md) e siga o [design system](assets/design-system/README.md) e os tipos oficiais acima por padrão; os tipos antigos só
 quando o usuário solicitar os depreciados. Faça a análise uma vez e derive relatório e apresentação da mesma base.

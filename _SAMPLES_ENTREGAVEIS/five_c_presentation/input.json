@@ -48,7 +48,10 @@
       "type": "heading",
       "data": {
         "section_key": "pains_heading",
-        "text": "Participantes descrevem falta de status como a principal fricção"
+        "text": "Participantes descrevem falta de status como a principal fricção",
+        "stage_refs": [
+          "c2"
+        ]
       }
     },
     {
@@ -91,7 +94,11 @@
       "type": "heading",
       "data": {
         "section_key": "pain_map_heading",
-        "text": "Três dores fictícias concentram os relatos sobre solicitações de dados"
+        "text": "Três dores fictícias concentram os relatos sobre solicitações de dados",
+        "stage_refs": [
+          "c2",
+          "c3"
+        ]
       }
     },
     {
@@ -134,7 +141,10 @@
       "type": "heading",
       "data": {
         "section_key": "mentions_heading",
-        "text": "Acompanhamento lidera as menções, à frente da clareza do pedido"
+        "text": "Acompanhamento lidera as menções, à frente da clareza do pedido",
+        "stage_refs": [
+          "c3"
+        ]
       }
     },
     {
@@ -181,7 +191,12 @@
       "type": "heading",
       "data": {
         "section_key": "diagnosis_check_heading",
-        "text": "A escuta corrobora o diagnóstico e destaca devoluções como tema emergente"
+        "text": "A escuta corrobora o diagnóstico e destaca devoluções como tema emergente",
+        "stage_refs": [
+          "c1",
+          "c2",
+          "c3"
+        ]
       }
     },
     {
@@ -232,7 +247,10 @@
       "type": "heading",
       "data": {
         "section_key": "proposals_heading",
-        "text": "Os grupos propuseram status visível, formulário guiado e orientação prévia"
+        "text": "Os grupos propuseram status visível, formulário guiado e orientação prévia",
+        "stage_refs": [
+          "c4"
+        ]
       }
     },
     {
@@ -275,7 +293,10 @@
       "type": "heading",
       "data": {
         "section_key": "prioritization_heading",
-        "text": "Status visível recebeu quase metade dos créditos do C5"
+        "text": "Status visível recebeu quase metade dos créditos do C5",
+        "stage_refs": [
+          "c5"
+        ]
       }
     },
     {
@@ -359,6 +380,58 @@
     "content_version": "1.0.0",
     "completeness": "complete",
     "orientation": "wide",
-    "sample": true
+    "sample": true,
+    "method_application": {
+      "sessions": [
+        {
+          "id": "sessao",
+          "variant": "standard",
+          "stages": [
+            {
+              "id": "c1",
+              "label": "C1 Contextualizar",
+              "meaning": "Apresentar o desafio, suas fontes, objetivo e combinados.",
+              "official_stage_ids": [
+                "c1"
+              ]
+            },
+            {
+              "id": "c2",
+              "label": "C2 Compreender",
+              "meaning": "Escutar experiências, dificuldades e oportunidades com episódios concretos.",
+              "official_stage_ids": [
+                "c2"
+              ]
+            },
+            {
+              "id": "c3",
+              "label": "C3 Confirmar",
+              "meaning": "Converter dores priorizadas em experiência desejada e critérios observáveis.",
+              "official_stage_ids": [
+                "c3"
+              ]
+            },
+            {
+              "id": "c4",
+              "label": "C4 Cocriar",
+              "meaning": "Gerar e desenvolver propostas em conjunto, ligadas às dores identificadas.",
+              "official_stage_ids": [
+                "c4"
+              ]
+            },
+            {
+              "id": "c5",
+              "label": "C5 Conduzir",
+              "meaning": "Apresentar propostas, priorizar com regra acordada e definir encaminhamentos.",
+              "official_stage_ids": [
+                "c5"
+              ]
+            }
+          ],
+          "out_of_scope_stages": [],
+          "adaptation_reason": ""
+        }
+      ]
+    }
   }
 }

@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "studio": [
+    "four_d_presentation: import, edit context X, real export, reimport and preview",
+    "four_d_official_presentation: import, edit context X, real export, reimport and preview",
+    "three_e_presentation: import, edit context X, real export, reimport and preview",
+    "three_e_official_presentation: import, edit context X, real export, reimport and preview",
+    "five_c_presentation: import, edit context X, real export, reimport and preview",
+    "five_c_official_presentation: import, edit context X, real export, reimport and preview"
+  ],
+  "gallery": "twelve report deliverables open with editable links"
+}

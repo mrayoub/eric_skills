@@ -64,7 +64,7 @@
       "data": {
         "level": 2,
         "section_key": "e1_description",
-        "text": "E1 Esclarecer: descrição da etapa"
+        "text": "E1 Esclarecer: Descrição da etapa"
       },
       "id": "h_e1_description",
       "type": "heading"
@@ -84,7 +84,7 @@
       "data": {
         "level": 2,
         "section_key": "e1_execution",
-        "text": "E1 Esclarecer: execução realizada"
+        "text": "E1 Esclarecer: Execução realizada"
       },
       "id": "h_e1_execution",
       "type": "heading"
@@ -104,7 +104,7 @@
       "data": {
         "level": 2,
         "section_key": "e1_outcome",
-        "text": "E1 Esclarecer: desfecho"
+        "text": "E1 Esclarecer: Desfecho"
       },
       "id": "h_e1_outcome",
       "type": "heading"
@@ -124,7 +124,7 @@
       "data": {
         "level": 2,
         "section_key": "e2_description",
-        "text": "E2 Estruturar: descrição da etapa"
+        "text": "E2 Estruturar: Descrição da etapa"
       },
       "id": "h_e2_description",
       "type": "heading"
@@ -144,7 +144,7 @@
       "data": {
         "level": 2,
         "section_key": "e2_execution",
-        "text": "E2 Estruturar: execução realizada"
+        "text": "E2 Estruturar: Execução realizada"
       },
       "id": "h_e2_execution",
       "type": "heading"
@@ -161,10 +161,35 @@
       "type": "paragraph"
     },
     {
+      "citation_ids": [
+        "F02"
+      ],
+      "data": {
+        "cards": [
+          {
+            "text": "Abrirá o registro do pedido.",
+            "title": "Atendimento"
+          },
+          {
+            "text": "Atualizará a passagem entre áreas.",
+            "title": "Operação"
+          },
+          {
+            "text": "Verificará acesso e esforço de manutenção.",
+            "title": "Apoio técnico"
+          }
+        ],
+        "columns": 3,
+        "section_key": "e2_execution"
+      },
+      "id": "visual_e2_execution",
+      "type": "card_grid"
+    },
+    {
       "data": {
         "level": 2,
         "section_key": "e2_outcome",
-        "text": "E2 Estruturar: desfecho"
+        "text": "E2 Estruturar: Desfecho"
       },
       "id": "h_e2_outcome",
       "type": "heading"
@@ -184,7 +209,7 @@
       "data": {
         "level": 2,
         "section_key": "e3_description",
-        "text": "E3 Experimentar: descrição da etapa"
+        "text": "E3 Experimentar: Descrição da etapa"
       },
       "id": "h_e3_description",
       "type": "heading"
@@ -204,7 +229,7 @@
       "data": {
         "level": 2,
         "section_key": "e3_execution",
-        "text": "E3 Experimentar: execução realizada"
+        "text": "E3 Experimentar: Execução realizada"
       },
       "id": "h_e3_execution",
       "type": "heading"
@@ -221,10 +246,34 @@
       "type": "paragraph"
     },
     {
+      "citation_ids": [
+        "F02"
+      ],
+      "data": {
+        "headers": [
+          "Observação planejada",
+          "Situação"
+        ],
+        "rows": [
+          [
+            "Atualizações e tempo de registro",
+            "Simulação ainda não executada"
+          ],
+          [
+            "Critério do teste",
+            "A fechar antes da coleta"
+          ]
+        ],
+        "section_key": "e3_execution"
+      },
+      "id": "visual_e3_execution",
+      "type": "table"
+    },
+    {
       "data": {
         "level": 2,
         "section_key": "e3_outcome",
-        "text": "E3 Experimentar: desfecho"
+        "text": "E3 Experimentar: Desfecho"
       },
       "id": "h_e3_outcome",
       "type": "heading"

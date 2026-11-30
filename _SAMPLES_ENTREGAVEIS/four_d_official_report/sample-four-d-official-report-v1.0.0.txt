@@ -22,73 +22,96 @@ O 4D aprofunda um desafio por percepções, diagnóstico, alternativas e prioriz
 
 Fontes: F01
 
-D1 Descongelar: descrição da etapa
+D1 Descongelar: Descrição da etapa
 
 Alinhar o contexto e explicitar percepções, tensões e expectativas.
 
 Fontes: F01
 
-D1 Descongelar: execução realizada
+D1 Descongelar: Execução realizada
 
 Os quatro participantes relataram episódios de pedidos sem retorno. A condução apresentou o briefing e registrou a expectativa de acompanhar o fluxo.
 
 Fontes: F02
 
-D1 Descongelar: desfecho
+D1 Descongelar: Desfecho
 
 A conversa delimitou o acompanhamento como questão do diagnóstico. O relato de demora ainda não identifica sua causa nem mede o prazo real.
 
 Fontes: F02
 
-D2 Diagnosticar: descrição da etapa
+D2 Diagnosticar: Descrição da etapa
 
 Aprofundar a jornada e as causas, obstáculos e condições do desafio.
 
 Fontes: F01
 
-D2 Diagnosticar: execução realizada
+D2 Diagnosticar: Execução realizada
 
 A jornada mostrou que o protocolo, a previsão e o responsável ficam em registros diferentes. No barco, os participantes relacionaram o retrabalho à passagem entre atendimento e operação.
 
 Fontes: F02
 
-D2 Diagnosticar: desfecho
+| Card | Conteúdo |
+| --- | --- |
+| Registros dispersos | Registros dispersos: Protocolo, previsão e responsável em registros diferentes. |
+| Passagem entre áreas | Passagem entre áreas: Atendimento e operação relacionaram a passagem ao retrabalho. |
+
+Fontes: F02
+
+D2 Diagnosticar: Desfecho
 
 O registro disperso apareceu nas duas dinâmicas. A leitura sugere examinar a passagem entre áreas, além do tempo de resposta percebido; não houve medição de retrabalho.
 
 Fontes: F02
 
-D3 Desenhar: descrição da etapa
+D3 Desenhar: Descrição da etapa
 
 Gerar alternativas e consolidar propostas ligadas ao diagnóstico.
 
 Fontes: F01
 
-D3 Desenhar: execução realizada
+D3 Desenhar: Execução realizada
 
 O brainwriting gerou três alternativas: visão compartilhada, aviso de mudança e revisão do repasse. O grupo associou cada uma às dificuldades registradas na jornada.
 
 Fontes: F02
 
-D3 Desenhar: desfecho
+| Card | Conteúdo |
+| --- | --- |
+| Visão compartilhada | Visão compartilhada: Reunir os registros de acompanhamento. |
+| Aviso de mudança | Aviso de mudança: Comunicar mudanças no pedido. |
+| Revisão do repasse | Revisão do repasse: Reexaminar a passagem entre áreas. |
+
+Fontes: F02
+
+D3 Desenhar: Desfecho
 
 A visão compartilhada reuniu mecanismo e público numa hipótese. Acreditamos que ela pode tornar o fluxo previsível, porque o diagnóstico mostrou registros dispersos; precisamos validar se as áreas atualizam e usam a informação.
 
 Fontes: F02
 
-D4 Decidir: descrição da etapa
+D4 Decidir: Descrição da etapa
 
 Priorizar alternativas com regra explícita e registrar razões e encaminhamentos.
 
 Fontes: F01
 
-D4 Decidir: execução realizada
+D4 Decidir: Execução realizada
 
 Cada participante recebeu três créditos. A visão compartilhada recebeu oito dos doze créditos; o aviso recebeu três e a revisão do repasse, um. A ata conservou a objeção sobre atualização dos dados.
 
 Fontes: F02
 
-D4 Decidir: desfecho
+| Alternativa | Créditos |
+| --- | --- |
+| Visão compartilhada | 8 |
+| Aviso de mudança | 3 |
+| Revisão do repasse | 1 |
+
+Fontes: F02
+
+D4 Decidir: Desfecho
 
 A preferência orienta o que aprofundar no 3E. Não houve aprovação de construção; responsabilidade pela atualização e esforço de manutenção continuam abertos.
 

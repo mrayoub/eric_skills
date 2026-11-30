@@ -10,7 +10,10 @@
       "type": "heading",
       "data": {
         "section_key": "solution_heading",
-        "text": "A entrada guiada é a solução que sai do 3E fictício"
+        "text": "A entrada guiada é a solução que sai do 3E fictício",
+        "stage_refs": [
+          "e1"
+        ]
       }
     },
     {
@@ -29,7 +32,11 @@
       "type": "heading",
       "data": {
         "section_key": "traceability_heading",
-        "text": "Cada componente do primeiro recorte responde a uma dor do 4D"
+        "text": "Cada componente do primeiro recorte responde a uma dor do 4D",
+        "stage_refs": [
+          "e1",
+          "e2"
+        ]
       }
     },
     {
@@ -84,7 +91,11 @@
       "type": "heading",
       "data": {
         "section_key": "build_and_test_heading",
-        "text": "Perguntas guiadas e teste de completude vêm primeiro"
+        "text": "Perguntas guiadas e teste de completude vêm primeiro",
+        "stage_refs": [
+          "e2",
+          "e3"
+        ]
       }
     },
     {
@@ -171,6 +182,42 @@
     "content_version": "1.0.0",
     "completeness": "complete",
     "orientation": "wide",
-    "sample": true
+    "sample": true,
+    "method_application": {
+      "sessions": [
+        {
+          "id": "sessao",
+          "variant": "standard",
+          "stages": [
+            {
+              "id": "e1",
+              "label": "E1 Esclarecer",
+              "meaning": "Refinar a hipótese de solução, valor, escopo e critérios.",
+              "official_stage_ids": [
+                "e1"
+              ]
+            },
+            {
+              "id": "e2",
+              "label": "E2 Estruturar",
+              "meaning": "Definir componentes, construção, dependências, responsáveis e prazos.",
+              "official_stage_ids": [
+                "e2"
+              ]
+            },
+            {
+              "id": "e3",
+              "label": "E3 Experimentar",
+              "meaning": "Planejar testes com hipótese, teste, medida e critério, sem antecipar resultados.",
+              "official_stage_ids": [
+                "e3"
+              ]
+            }
+          ],
+          "out_of_scope_stages": [],
+          "adaptation_reason": ""
+        }
+      ]
+    }
   }
 }

@@ -1,0 +1,23 @@
+[
+  {
+    "file": "_DESIGN_SYSTEM/scripts/workshop_context.py",
+    "old": "if expected and refs != [expected]:",
+    "new": "if False and expected and refs != [expected]:",
+    "proof": "python3 -m pytest -q _DESIGN_SYSTEM/tests/test_workshop_context.py -k test_invalid_references",
+    "label": "C2 ignore contradictoire canonical stage reference"
+  },
+  {
+    "file": "_DESIGN_SYSTEM/scripts/workshop_context.py",
+    "old": "return SectionTitle(str(title), context if context.endswith(suffix) else context+suffix, getattr(title, 'section_key', ''))",
+    "new": "return SectionTitle(str(title), '', getattr(title, 'section_key', ''))",
+    "proof": "python3 -m pytest -q _DESIGN_SYSTEM/tests/test_workshop_context.py -k test_presentation_exports",
+    "label": "C4 drop stage context from continuation"
+  },
+  {
+    "file": "_DESIGN_SYSTEM/scripts/render.py",
+    "old": "band(head.paragraphs[0], inset_pt=9, vertical_pt=5)\n                    table.rows[0]._tr.get_or_add_trPr().append(OxmlElement('w:tblHeader'))",
+    "new": "band(head.paragraphs[0], inset_pt=9, vertical_pt=5)\n                    table.rows[0]._tr.get_or_add_trPr().append(OxmlElement('w:cantSplit'))",
+    "proof": "python3 -m pytest -q _DESIGN_SYSTEM/tests/test_workshop_context.py -k test_report_groups",
+    "label": "C5 disable repeated stage header in DOCX continuation"
+  }
+]

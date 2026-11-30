@@ -22,55 +22,70 @@ O 3E estrutura uma hipótese de solução em escopo, construção e experimentos
 
 Fontes: F01
 
-## E1 Esclarecer: descrição da etapa
+## E1 Esclarecer: Descrição da etapa
 
 Refinar a hipótese de solução, valor, escopo e critérios.
 
 Fontes: F01
 
-## E1 Esclarecer: execução realizada
+## E1 Esclarecer: Execução realizada
 
 O grupo refinou a hipótese do 4D: tornar visíveis responsável, estado e previsão do pedido. Integração automática e substituição dos sistemas ficaram fora do primeiro recorte.
 
 Fontes: F02
 
-## E1 Esclarecer: desfecho
+## E1 Esclarecer: Desfecho
 
 Os três componentes respondem à dificuldade de continuidade registrada no 4D. A hipótese permanece parcial quanto ao esforço de atualização, que precisa ser avaliado antes da coleta.
 
 Fontes: F02
 
-## E2 Estruturar: descrição da etapa
+## E2 Estruturar: Descrição da etapa
 
 Definir componentes, construção, dependências, responsáveis e prazos.
 
 Fontes: F01
 
-## E2 Estruturar: execução realizada
+## E2 Estruturar: Execução realizada
 
 O plano prevê um protótipo com campos de responsável, estado e previsão. Atendimento abrirá o registro; operação atualizará a passagem. O apoio técnico verificará acesso, enquanto prazos e esforço de manutenção seguem a definir.
 
 Fontes: F02
 
-## E2 Estruturar: desfecho
+| Card | Conteúdo |
+| --- | --- |
+| Atendimento | Atendimento: Abrirá o registro do pedido. |
+| Operação | Operação: Atualizará a passagem entre áreas. |
+| Apoio técnico | Apoio técnico: Verificará acesso e esforço de manutenção. |
+
+Fontes: F02
+
+## E2 Estruturar: Desfecho
 
 A construção está planejada, não concluída. A rota permanece indefinida até a avaliação técnica; a dependência central é manter o registro atualizado sem duplicar trabalho.
 
 Fontes: F02
 
-## E3 Experimentar: descrição da etapa
+## E3 Experimentar: Descrição da etapa
 
 Planejar testes com hipótese, teste, medida e critério, sem antecipar resultados.
 
 Fontes: F01
 
-## E3 Experimentar: execução realizada
+## E3 Experimentar: Execução realizada
 
 TC-01: acreditamos que as duas áreas conseguirão manter o pedido atualizado. O teste acompanhará uma rodada simulada; medirá atualizações feitas e tempo de registro. O limiar será fechado antes da coleta, com responsáveis pelo fluxo.
 
 Fontes: F02
 
-## E3 Experimentar: desfecho
+| Observação planejada | Situação |
+| --- | --- |
+| Atualizações e tempo de registro | Simulação ainda não executada |
+| Critério do teste | A fechar antes da coleta |
+
+Fontes: F02
+
+## E3 Experimentar: Desfecho
 
 O Test Card é prospectivo e ainda precisa do critério aprovado antes da coleta. Não há resultado de uso ou eficácia. O plano separa observar atualização de medir eventual melhoria da previsibilidade.
 

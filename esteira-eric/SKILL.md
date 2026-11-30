@@ -5,7 +5,7 @@ license: "Licença de Uso Restrito CCEE. Termos completos em LICENSE."
 metadata:
   requirements: "Não gera entregáveis; Python opcional, só para preferências locais e aviso de atualização."
   author: "GEIN-CCEE"
-  version: "1.2.5"
+  version: "1.3.1"
 ---
 
 # Esteira ERIC
@@ -13,6 +13,13 @@ metadata:
 Orienta o projeto de inovação pela esteira e encaminha para a skill certa. Esta skill **não produz entregáveis**:
 quem escreve briefing, relatório, cards ou apresentação é a skill específica. Qualquer skill pode ser usada a
 qualquer momento; a etapa é contexto, nunca pré-requisito.
+
+## Verificação de versão
+
+Antes da primeira tarefa desta skill em cada conversa, execute a consulta conforme
+[o guia de atualizações](references/atualizacoes.md). Reutilize a tentativa nas próximas
+interações; não repita por mensagem ou etapa. No Claude Code, use a identidade
+`claude:${CLAUDE_SESSION_ID}` somente se o aplicativo a tiver expandido.
 
 ## Grilling
 

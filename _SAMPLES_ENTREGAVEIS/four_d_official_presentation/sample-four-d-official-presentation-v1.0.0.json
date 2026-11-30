@@ -81,6 +81,27 @@
       "type": "paragraph"
     },
     {
+      "citation_ids": [
+        "F02"
+      ],
+      "data": {
+        "cards": [
+          {
+            "text": "Protocolo, previsão e responsável em registros diferentes.",
+            "title": "Registros dispersos"
+          },
+          {
+            "text": "Atendimento e operação relacionaram a passagem ao retrabalho.",
+            "title": "Passagem entre áreas"
+          }
+        ],
+        "columns": 2,
+        "section_key": "execution_d2"
+      },
+      "id": "visual_execution_d2",
+      "type": "card_grid"
+    },
+    {
       "data": {
         "level": 2,
         "section_key": "execution_d3",
@@ -101,6 +122,31 @@
       "type": "paragraph"
     },
     {
+      "citation_ids": [
+        "F02"
+      ],
+      "data": {
+        "cards": [
+          {
+            "text": "Reunir os registros de acompanhamento.",
+            "title": "Visão compartilhada"
+          },
+          {
+            "text": "Comunicar mudanças no pedido.",
+            "title": "Aviso de mudança"
+          },
+          {
+            "text": "Reexaminar a passagem entre áreas.",
+            "title": "Revisão do repasse"
+          }
+        ],
+        "columns": 3,
+        "section_key": "execution_d3"
+      },
+      "id": "visual_execution_d3",
+      "type": "card_grid"
+    },
+    {
       "data": {
         "level": 2,
         "section_key": "execution_d4",
@@ -119,6 +165,34 @@
       },
       "id": "p_execution_d4",
       "type": "paragraph"
+    },
+    {
+      "citation_ids": [
+        "F02"
+      ],
+      "data": {
+        "headers": [
+          "Alternativa",
+          "Créditos"
+        ],
+        "rows": [
+          [
+            "Visão compartilhada",
+            "8"
+          ],
+          [
+            "Aviso de mudança",
+            "3"
+          ],
+          [
+            "Revisão do repasse",
+            "1"
+          ]
+        ],
+        "section_key": "execution_d4"
+      },
+      "id": "visual_execution_d4",
+      "type": "table"
     },
     {
       "data": {

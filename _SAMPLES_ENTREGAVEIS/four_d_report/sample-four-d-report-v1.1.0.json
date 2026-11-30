@@ -72,6 +72,10 @@
     {
       "data": {
         "section_key": "d1_d2_diagnosis",
+        "stage_refs": [
+          "d1",
+          "d2"
+        ],
         "text": "D1 e D2: Percepções e diagnóstico"
       },
       "id": "h-d1_d2_diagnosis",
@@ -141,6 +145,9 @@
     {
       "data": {
         "section_key": "d2_process_journey",
+        "stage_refs": [
+          "d2"
+        ],
         "text": "Jornada do processo"
       },
       "id": "h-d2_process_journey",
@@ -200,6 +207,9 @@
     {
       "data": {
         "section_key": "d3_strategic_consolidation",
+        "stage_refs": [
+          "d3"
+        ],
         "text": "Alternativas"
       },
       "id": "h-d3_strategic_consolidation",
@@ -269,6 +279,9 @@
     {
       "data": {
         "section_key": "d4_prioritization",
+        "stage_refs": [
+          "d4"
+        ],
         "text": "Priorização"
       },
       "id": "h-d4_prioritization",
@@ -342,6 +355,12 @@
     {
       "data": {
         "section_key": "cross_themes",
+        "stage_refs": [
+          "d1",
+          "d2",
+          "d3",
+          "d4"
+        ],
         "text": "Temas que atravessaram o 4D"
       },
       "id": "h-cross_themes",
@@ -404,6 +423,10 @@
     {
       "data": {
         "section_key": "solution_hypothesis",
+        "stage_refs": [
+          "d3",
+          "d4"
+        ],
         "text": "Hipótese de solução"
       },
       "id": "h-solution_hypothesis",
@@ -491,6 +514,50 @@
     "completion_stage": "d4_decide",
     "content_version": "1.1.0",
     "execution_mode": "post_workshop",
+    "method_application": {
+      "sessions": [
+        {
+          "adaptation_reason": "",
+          "id": "sessao",
+          "out_of_scope_stages": [],
+          "stages": [
+            {
+              "id": "d1",
+              "label": "D1 Descongelar",
+              "meaning": "Alinhar o contexto e explicitar percepções, tensões e expectativas.",
+              "official_stage_ids": [
+                "d1"
+              ]
+            },
+            {
+              "id": "d2",
+              "label": "D2 Diagnosticar",
+              "meaning": "Aprofundar a jornada e as causas, obstáculos e condições do desafio.",
+              "official_stage_ids": [
+                "d2"
+              ]
+            },
+            {
+              "id": "d3",
+              "label": "D3 Desenhar",
+              "meaning": "Gerar alternativas e consolidar propostas ligadas ao diagnóstico.",
+              "official_stage_ids": [
+                "d3"
+              ]
+            },
+            {
+              "id": "d4",
+              "label": "D4 Decidir",
+              "meaning": "Priorizar alternativas com regra explícita e registrar razões e encaminhamentos.",
+              "official_stage_ids": [
+                "d4"
+              ]
+            }
+          ],
+          "variant": "standard"
+        }
+      ]
+    },
     "method_key": "4d",
     "method_run_id": "sample-4d-run",
     "orientation": "landscape",

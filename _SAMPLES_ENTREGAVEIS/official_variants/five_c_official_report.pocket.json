@@ -70,7 +70,7 @@
       "type": "heading",
       "data": {
         "section_key": "c1_description",
-        "text": "C1 Contextualizar: descrição da etapa",
+        "text": "C1 Contextualizar: Descrição da etapa",
         "level": 2
       }
     },
@@ -90,7 +90,7 @@
       "type": "heading",
       "data": {
         "section_key": "c1_execution",
-        "text": "C1 Contextualizar: execução realizada",
+        "text": "C1 Contextualizar: Execução realizada",
         "level": 2
       }
     },
@@ -110,7 +110,7 @@
       "type": "heading",
       "data": {
         "section_key": "c1_outcome",
-        "text": "C1 Contextualizar: desfecho",
+        "text": "C1 Contextualizar: Desfecho",
         "level": 2
       }
     },
@@ -130,7 +130,7 @@
       "type": "heading",
       "data": {
         "section_key": "c2_description",
-        "text": "C2 Compreender: descrição da etapa",
+        "text": "C2 Compreender: Descrição da etapa",
         "level": 2
       }
     },
@@ -150,7 +150,7 @@
       "type": "heading",
       "data": {
         "section_key": "c2_execution",
-        "text": "C2 Compreender: execução realizada",
+        "text": "C2 Compreender: Execução realizada",
         "level": 2
       }
     },
@@ -166,11 +166,32 @@
       ]
     },
     {
+      "id": "visual_c2_execution",
+      "type": "card_grid",
+      "data": {
+        "section_key": "c2_execution",
+        "columns": 2,
+        "cards": [
+          {
+            "title": "Previsão ausente",
+            "text": "Quatro dos seis presentes procuraram atendimento sem previsão."
+          },
+          {
+            "title": "Protocolo útil",
+            "text": "Dois presentes citaram utilidade no protocolo de abertura."
+          }
+        ]
+      },
+      "citation_ids": [
+        "F02"
+      ]
+    },
+    {
       "id": "h_c2_outcome",
       "type": "heading",
       "data": {
         "section_key": "c2_outcome",
-        "text": "C2 Compreender: desfecho",
+        "text": "C2 Compreender: Desfecho",
         "level": 2
       }
     },
@@ -190,7 +211,7 @@
       "type": "heading",
       "data": {
         "section_key": "c3_description",
-        "text": "C3 Confirmar: descrição da etapa",
+        "text": "C3 Confirmar: Descrição da etapa",
         "level": 2
       }
     },
@@ -210,7 +231,7 @@
       "type": "heading",
       "data": {
         "section_key": "c3_execution",
-        "text": "C3 Confirmar: execução realizada",
+        "text": "C3 Confirmar: Execução realizada",
         "level": 2
       }
     },
@@ -230,7 +251,7 @@
       "type": "heading",
       "data": {
         "section_key": "c3_outcome",
-        "text": "C3 Confirmar: desfecho",
+        "text": "C3 Confirmar: Desfecho",
         "level": 2
       }
     },

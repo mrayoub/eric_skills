@@ -86,3 +86,13 @@ entregue parcial ou inconclusivo com a pendência, preservando os campos e sem a
 O renderer valida o schema e o significado estrutural do inventário antes de gerar derivados. Relatórios são A4
 paisagem; apresentações, 16:9. Os layouts reaproveitam a identidade visual existente. Gere JSON, PDF, HTML e DOCX
 ou PPTX pelo script incluído, entregando o JSON e manifesto com os arquivos de leitura.
+
+## Referência de fase e composição visual
+
+Esta orientação vale para os dois oficiais e os dois depreciados. Mantenha o título analítico e a identificação da etapa em informações distintas. O renderer mostra a fase e a sessão na área `contexto_workshop` de cada slide, incluindo continuações; capa, método, fechamento e fontes têm contexto editorial, sem receber uma fase arbitrária.
+
+Nos oficiais, o vínculo vem das chaves canônicas e de `metadata.method_application.sessions`. Nos depreciados novos, forneça o mesmo inventário e declare `data.stage_refs` nos headings metodológicos. Por exemplo, `stage_refs: ["presencial_c2", "presencial_c3"]` referencia os IDs aplicados do inventário e identifica uma síntese transversal. Use os IDs próprios de D, E ou C e da sessão; não copie esse exemplo literalmente para outro método. Uma etapa adaptada conserva seu nome e significado. Entrada histórica desconhecida mostra `Etapa não informada`; não use esse fallback em uma nova entrega quando as fontes permitirem resolver o vínculo.
+
+No relatório oficial, cada fase é um grupo visual com cabeçalho e três subpartes: Descrição da etapa, Execução realizada e Desfecho. Preserve essas chaves e seus textos no JSON. A composição e a continuação entre páginas são responsabilidade do renderer, sem juntar os três campos em um parágrafo único.
+
+Use os bons exemplos visuais da família: evidências ou temas comparáveis em cards, comparação e contagens em quadros ou tabelas, propostas em cards com benefícios esperados e limites. Preserve a hierarquia, tipografia, cores, faixas, espaçamentos e fontes dos exemplos; adapte o número de itens ao material. Duas propostas documentadas pedem dois cards, sem inventar uma terceira. O texto analítico e as sínteses obrigatórias continuam presentes. Evite uma sequência inteira de blocos de parágrafos idênticos quando os dados sustentam componentes comparativos. Divida conteúdo extenso, mantendo contexto e legibilidade; não diminua fontes para caber.

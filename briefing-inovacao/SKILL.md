@@ -5,12 +5,19 @@ license: "Licença de Uso Restrito CCEE. Termos completos em LICENSE."
 metadata:
   requirements: "Requer Python 3 e os pacotes de assets/design-system/requirements.txt para gerar DOCX, PPTX e PDF."
   author: "GEIN-CCEE"
-  version: "1.1.35"
+  version: "1.2.1"
 ---
 
 # Entrevista Inicial, Briefing e Perguntas para fechar lacunas
 
 Produz Entrevista Inicial de sete campos, Briefing de uma página ou Perguntas para fechar lacunas conforme solicitado; a criação não atribui nota IQB a si própria.
+
+## Verificação de versão
+
+Antes da primeira tarefa desta skill em cada conversa, execute a consulta conforme
+[o guia de atualizações](references/atualizacoes.md). Reutilize a tentativa nas próximas
+interações; não repita por mensagem ou etapa. No Claude Code, use a identidade
+`claude:${CLAUDE_SESSION_ID}` somente se o aplicativo a tiver expandido.
 
 ## Leia primeiro
 

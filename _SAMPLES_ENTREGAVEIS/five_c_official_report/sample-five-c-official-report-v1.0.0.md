@@ -22,91 +22,112 @@ O 5C organiza a escuta e a cocriação com clientes, do contexto aos encaminhame
 
 Fontes: F01
 
-## C1 Contextualizar: descrição da etapa
+## C1 Contextualizar: Descrição da etapa
 
 Apresentar o desafio, suas fontes, objetivo e combinados.
 
 Fontes: F01
 
-## C1 Contextualizar: execução realizada
+## C1 Contextualizar: Execução realizada
 
 A equipe apresentou o diagnóstico e perguntou quais dúvidas permaneciam na prática. Os seis presentes conheceram a agenda e os combinados de registro; propostas ficaram para depois da escuta.
 
 Fontes: F02
 
-## C1 Contextualizar: desfecho
+## C1 Contextualizar: Desfecho
 
 Os participantes reconheceram a questão do acompanhamento e pediram atenção à passagem entre áreas. Esse enquadramento define o recorte, sem representar todo o público do serviço.
 
 Fontes: F02
 
-## C2 Compreender: descrição da etapa
+## C2 Compreender: Descrição da etapa
 
 Escutar experiências, dificuldades e oportunidades com episódios concretos.
 
 Fontes: F01
 
-## C2 Compreender: execução realizada
+## C2 Compreender: Execução realizada
 
 Quatro dos seis presentes relataram procurar atendimento quando não viam uma previsão. Os episódios apontaram mudanças de responsável sem atualização visível. Dois participantes também citaram utilidade no protocolo de abertura.
 
 Fontes: F02
 
-## C2 Compreender: desfecho
+| Card | Conteúdo |
+| --- | --- |
+| Previsão ausente | Previsão ausente: Quatro dos seis presentes procuraram atendimento sem previsão. |
+| Protocolo útil | Protocolo útil: Dois presentes citaram utilidade no protocolo de abertura. |
+
+Fontes: F02
+
+## C2 Compreender: Desfecho
 
 A escuta aprofundou a relação entre estado, responsável e previsão. As quatro menções indicam experiências dos presentes, não prevalência no mercado nem votos de priorização.
 
 Fontes: F02
 
-## C3 Confirmar: descrição da etapa
+## C3 Confirmar: Descrição da etapa
 
 Converter dores priorizadas em experiência desejada e critérios observáveis.
 
 Fontes: F01
 
-## C3 Confirmar: execução realizada
+## C3 Confirmar: Execução realizada
 
 A confirmação reuniu três necessidades: ver o estado, entender a previsão e identificar o responsável. Os participantes descreveram situações em que a previsão muda e pediram que o motivo da mudança fosse visível.
 
 Fontes: F02
 
-## C3 Confirmar: desfecho
+## C3 Confirmar: Desfecho
 
 Os critérios desejados foram registrados como sinais observáveis de acompanhamento. Não houve aprovação de meta de prazo nem medição de satisfação.
 
 Fontes: F02
 
-## C4 Cocriar: descrição da etapa
+## C4 Cocriar: Descrição da etapa
 
 Gerar e desenvolver propostas em conjunto, ligadas às dores identificadas.
 
 Fontes: F01
 
-## C4 Cocriar: execução realizada
+## C4 Cocriar: Execução realizada
 
 Dois grupos produziram canvases. Um propôs uma consulta com estado, previsão e responsável; outro, avisos quando esses dados mudam. As duas propostas responderam às necessidades confirmadas.
 
 Fontes: F02
 
-## C4 Cocriar: desfecho
+| Card | Conteúdo |
+| --- | --- |
+| Consulta de andamento | Consulta de andamento: Estado, previsão e responsável disponíveis para consulta. |
+| Avisos de mudança | Avisos de mudança: Informar quando estado, previsão ou responsável mudarem. |
+
+Fontes: F02
+
+## C4 Cocriar: Desfecho
 
 As propostas são hipóteses cocriadas. Menos contatos de acompanhamento é benefício esperado, ainda sem medição; atualização dos dados e acesso às informações são dependências a avaliar.
 
 Fontes: F02
 
-## C5 Conduzir: descrição da etapa
+## C5 Conduzir: Descrição da etapa
 
 Apresentar propostas, priorizar com regra acordada e definir encaminhamentos.
 
 Fontes: F01
 
-## C5 Conduzir: execução realizada
+## C5 Conduzir: Execução realizada
 
 Cada um dos seis presentes recebeu dez créditos. A consulta recebeu quarenta dos sessenta créditos; os avisos, vinte. A ata registrou a objeção sobre a possibilidade de mostrar uma previsão desatualizada.
 
 Fontes: F02
 
-## C5 Conduzir: desfecho
+| Proposta | Créditos |
+| --- | --- |
+| Consulta de andamento | 40 |
+| Avisos de mudança | 20 |
+
+Fontes: F02
+
+## C5 Conduzir: Desfecho
 
 A consulta ficou como preferência para investigação. A distribuição não aprova implementação nem demonstra eficácia; a qualidade da atualização segue como condição para testar a proposta.
 

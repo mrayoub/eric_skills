@@ -13,6 +13,16 @@ FONT_DIR = ROOT / "assets" / "fonts" / "static"
 SUPPORTED_LAYOUTS = ("card_portrait", "executive_one_page", "report_portrait", "report_landscape", "presentation")
 
 
+def workshop():
+    import importlib.util
+    global _WORKSHOP
+    if '_WORKSHOP' not in globals():
+        spec = importlib.util.spec_from_file_location('workshop_context', ROOT / 'scripts/workshop_context.py')
+        _WORKSHOP = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(_WORKSHOP)
+    return _WORKSHOP
+
+
 class PdfOverflow(ValueError):
     """O conteúdo excede a página única exigida pelo perfil."""
 
@@ -94,6 +104,7 @@ def slide_style_specs(tokens: dict[str, Any]) -> dict[str, dict[str, Any]]:
     return {
         "cover": spec("slide_cover_title", "document_primary"),
         "slide_title": spec("slide_title", "document_primary"),
+        "context": spec("slide_body", "document_accent", size=12),
         "body": spec("slide_body", "text_body"),
         "body_inverse": spec("slide_body", "inverse"),
         "metric": spec("slide_metric", "document_primary"),
@@ -180,19 +191,28 @@ def block_flowables(block: dict[str, Any], styles: dict[str, Any], width: float,
     return [Paragraph(_cited(block_text(block), block), styles["body"])]
 
 
-def _sections(blocks: list[dict[str, Any]], block_text: Callable[[dict[str, Any]], str]) -> list[tuple[str, list[dict[str, Any]]]]:
+def _sections(blocks: list[dict[str, Any]], block_text: Callable[[dict[str, Any]], str], content=None) -> list[tuple[str, list[dict[str, Any]]]]:
     result: list[tuple[str, list[dict[str, Any]]]] = []
-    title = "Notas"
+    is_workshop = content is not None and workshop().applies(content)
+    title = workshop().SectionTitle('Notas', 'Etapa não informada') if is_workshop else 'Notas'
     body: list[dict[str, Any]] = []
     for block in blocks:
         if block["type"] == "heading":
             if body:
                 result.append((title, body))
             title, body = block_text(block), []
+            if content is not None and workshop().applies(content):
+                data = block.get('data', {})
+                key = data.get('section_key', '')
+                title = workshop().SectionTitle(title, workshop().label(content, key, data.get('stage_refs')), key)
         elif block["type"] == "page_break":
             if body:
                 result.append((title, body))
-            title, body = "Notas", []
+                if is_workshop:
+                    title = workshop().continued(title)
+            if not is_workshop:
+                title = 'Notas'
+            body = []
         else:
             body.append(block)
     if body:
@@ -325,6 +345,20 @@ def plan_flow(content: dict[str, Any], slots: dict[str, dict[str, Any]]) -> tupl
         if len(row) == 2:
             for cell in row:
                 cell["half"] = True
+    if content['deliverable_type'].endswith('_official_report'):
+        grouped = []
+        for row in rows:
+            cell = row[0]
+            stage_id = workshop().canonical_stage(content, cell['key'])
+            if stage_id:
+                if not grouped or grouped[-1][0].get('stage_id') != stage_id:
+                    heading = {'type': 'heading', 'data': {'text': workshop().label(content, cell['key']), 'section_key': stage_id}}
+                    grouped.append([{**cell, 'key': stage_id, 'heading': heading, 'stage_id': stage_id, 'parts': [], 'blocks': []}])
+                grouped[-1][0]['parts'].append(cell)
+                grouped[-1][0]['blocks'].extend(cell['blocks'])
+            else:
+                grouped.append(row)
+        rows = grouped
     return rows, [block for block in content["blocks"] if id(block) not in used]
 
 
@@ -490,6 +524,35 @@ def _flow_row(row: list[dict[str, Any]], styles: dict[str, Any], width: float,
               iqb_widths: dict[str, list[int]]) -> list[Any]:
     """Uma linha do layout do Studio: card compacto, caixa escura ou painel de notas, em 1 ou 2 colunas."""
     from reportlab.platypus import KeepTogether, Paragraph, Spacer, Table, TableStyle
+
+    if row[0].get('parts'):
+        cell = row[0]
+        label = block_text(cell['heading'])
+        band_style = styles['section']
+        class StageTable(Table):
+            def split(self, availWidth, availHeight):
+                result = super().split(availWidth, availHeight)
+                for index, table in enumerate(result):
+                    if isinstance(table, Table):
+                        table._stage_continuation = bool(index or getattr(self, '_stage_continuation', False))
+                        table._cellvalues[0] = [Paragraph(_markup(label + (' (continuação)' if table._stage_continuation else '')), band_style)]
+                return result
+        matrix = [[Paragraph(_markup(label), band_style)]]
+        for part in cell['parts']:
+            items = [Paragraph(_markup(block_text(part['heading'])), styles['card_title'])] if part['heading'] else []
+            for block in part['blocks']:
+                for flowable in _report_block(block, styles, width - 22, block_text, table_rows, table_views, iqb_widths):
+                    items.extend(getattr(flowable, '_content', [flowable]) if type(flowable).__name__ == 'KeepTogether' else [flowable])
+                items.append(Spacer(1, 4))
+            matrix.append([items])
+        table = StageTable(matrix, colWidths=[width], repeatRows=1, splitByRow=0, splitInRow=1, hAlign='LEFT')
+        table.setStyle(TableStyle([
+            ('BACKGROUND', (0, 0), (-1, 0), styles['_colors']['document_deep']),
+            ('LEFTPADDING', (0, 0), (-1, -1), 9), ('RIGHTPADDING', (0, 0), (-1, -1), 9),
+            ('TOPPADDING', (0, 0), (-1, -1), 5), ('BOTTOMPADDING', (0, 0), (-1, -1), 5),
+            ('VALIGN', (0, 0), (-1, -1), 'TOP'),
+        ]))
+        return [KeepTogether([table])]
 
     palette = styles["_colors"]
     gap = 8
@@ -735,6 +798,41 @@ def _report_block(block: dict[str, Any], styles: dict[str, Any], width: float,
     return items
 
 
+def legacy_section_long(content, blocks, tokens, profile, block_text, table_rows, table_views):
+    """Seções depreciadas extensas precisam do mesmo cabeçalho repetível das fases oficiais."""
+    if not workshop().applies(content) or not content['deliverable_type'].endswith('_report') or '_official_' in content['deliverable_type']:
+        return False
+    try:
+        from reportlab.lib.units import mm
+        from reportlab.pdfgen.canvas import Canvas
+    except ImportError:
+        return False  # Conserva a disponibilidade de DOCX sem o motor opcional de PDF.
+    _register_fonts(tokens)
+    page = tokens['page'][profile['paper']]
+    width = (page['width'] - page['margin_left'] - page['margin_right']) * mm - 22
+    height = (page['height'] - page['margin_top'] - page['margin_bottom'] - 10) * mm
+    styles = make_styles(tokens, profile['layout'])
+    canvas = Canvas(io.BytesIO())
+    measured = 42
+    for block in blocks:
+        for flow in _report_block(block, styles, width, block_text, table_rows, table_views, {}):
+            members = flow._content if type(flow).__name__ == 'KeepTogether' else [flow]
+            measured += sum(member.wrapOn(canvas, width, 100000)[1] for member in members)
+        measured += 7
+    return measured > .9 * height
+
+
+def workshop_report_title(content, title, block_text):
+    heading = next((b for b in content['blocks'] if b['type'] == 'heading' and block_text(b) == title), None)
+    if heading:
+        data = heading.get('data', {})
+        context = workshop().label(content, data.get('section_key', ''), data.get('stage_refs'))
+        normalize = lambda value: re.sub(r'\W+', ' ', value).casefold().strip()
+        if context != 'Etapa não informada' and normalize(context) not in normalize(title):
+            return context + ': ' + title
+    return title
+
+
 def _render_report(content: dict[str, Any], tokens: dict[str, Any], profile: dict[str, Any],
                    path: Path, *, deliverable_label: str, footer_label: str,
                    block_text: Callable[[dict[str, Any]], str],
@@ -844,6 +942,14 @@ def _render_report(content: dict[str, Any], tokens: dict[str, Any], profile: dic
                 continue
         _, title, blocks, _wide = item
         section_number += 1
+        if legacy_section_long(content, blocks, tokens, profile, block_text, table_rows, table_views):
+            heading = {'type': 'heading', 'data': {'text': workshop_report_title(content, title, block_text)}}
+            row = [{'heading': heading, 'stage_id': title, 'parts': [{'heading': None, 'blocks': blocks}]}]
+            story.append(SectionBookmark(title, f'section-{section_number}'))
+            story.extend(_flow_row(row, styles, usable_width, block_text, table_rows, table_views, iqb_widths))
+            story.append(Spacer(1, 10))
+            position += 1
+            continue
         story.extend([CondPageBreak(110), SectionBookmark(title, f"section-{section_number}"),
                       section_band(title, usable_width), Spacer(1, 7), Indenter(left=11, right=11)])
         for block in blocks:
@@ -901,30 +1007,91 @@ def plan_slides(content: dict[str, Any], block_text: Callable[[dict[str, Any]], 
                 table_rows: Callable[[dict[str, Any]], tuple[list[str], list[list[str]]]],
                 table_views: Callable[[dict[str, Any]], list[tuple[str, str, list[str], list[list[str]]]]] | None,
                 body_width: float, body_height: float,
-                sources_fit: Callable[[list[str]], bool]) -> list[tuple[str, Any]]:
+                sources_fit: Callable[[list[str]], bool], tokens=None) -> list[tuple[str, Any]]:
     """Sequência de slides (capa, seções com tabelas paginadas e fontes), comum ao PDF e ao HTML."""
-    sections = _sections(content["blocks"], block_text)
+    sections = _sections(content["blocks"], block_text, content)
     slides: list[tuple[str, Any]] = [("cover", None)]
+
+    def emit_text(title, blocks):
+        if not tokens or not workshop().applies(content):
+            return [('section', (title, blocks))]
+        from reportlab.pdfgen.canvas import Canvas
+        from reportlab.platypus import Spacer
+        styles = make_styles(tokens, 'presentation')
+        for key, spec in slide_style_specs(tokens).items():
+            styles[key] = _paragraph_style(tokens, 'slide_measure_'+key, spec)
+        canvas = Canvas(io.BytesIO())
+
+        def measured(values):
+            height = 0
+            for value in values:
+                if value['type'] == 'card_grid':
+                    card = {**value, 'data': {**value['data'], 'columns': min(3, int(value['data'].get('columns', 2)))}}
+                    flows = _report_card_grid(card, styles, body_width)
+                else:
+                    flows = block_flowables(value, styles, body_width, block_text, table_rows)
+                for flow in flows:
+                    members = flow._content if type(flow).__name__ == 'KeepTogether' else [flow]
+                    height += sum(member.wrapOn(canvas, body_width, 100000)[1] for member in members)
+                height += 12
+            return height
+
+        result, pending = [], []
+        for block in blocks:
+            if pending and measured(pending+[block]) > body_height:
+                result.append(('section', (title, pending)))
+                title, pending = workshop().continued(title), []
+            if block['type'] not in ('paragraph', 'rich_text') or measured([block]) <= body_height:
+                pending.append(block)
+                continue
+            words = block_text(block).split()
+            while words:
+                def piece(count):
+                    # Cada fragmento tem um único campo textual: data.content não pode duplicar o original.
+                    return {**block, 'type': 'paragraph', 'data': {'section_key': block['data'].get('section_key'), 'text': ' '.join(words[:count])}}
+                low, high = 1, len(words)
+                while low < high:
+                    mid = (low+high+1)//2
+                    if measured([piece(mid)]) <= body_height:
+                        low = mid
+                    else:
+                        high = mid-1
+                fragment = piece(low)
+                if measured([fragment]) > body_height:
+                    raise PdfOverflow('uma palavra não cabe no slide; revise o conteúdo')
+                words = words[low:]
+                if words:
+                    result.append(('section', (title, [fragment])))
+                    title = workshop().continued(title)
+                else:
+                    pending = [fragment]
+        if pending:
+            result.append(('section', (title, pending)))
+        return result
+
     for section_title, blocks in sections:
+        section_start = len(slides)
         pending: list[dict[str, Any]] = []
         for block in blocks:
             if block["type"] != "table":
                 pending.append(block)
                 continue
             if pending:
-                slides.append(("section", (section_title, pending)))
+                text_title = workshop().continued(section_title) if workshop().applies(content) and len(slides) > section_start else section_title
+                slides.extend(emit_text(text_title, pending))
                 pending = []
             views = table_views(block) if table_views else [("", "", *table_rows(block))]
-            continued = False
+            continued = workshop().applies(content) and len(slides) > section_start
             for _, legend, heads, rows in views:
                 for chunk, _ in paginate_table_rows(heads, rows, body_width, body_height):
                     table_block = {**block, "data": {"headers": heads, "rows": chunk,
                                                       "title": legend or block.get("data", {}).get("title", "")}}
-                    slide_title = section_title + (" (continuação)" if continued else "")
+                    slide_title = workshop().continued(section_title) if continued else section_title
                     slides.append(("section", (slide_title, [table_block])))
                     continued = True
         if pending:
-            slides.append(("section", (section_title, pending)))
+            text_title = workshop().continued(section_title) if workshop().applies(content) and len(slides) > section_start else section_title
+            slides.extend(emit_text(text_title, pending))
     if content["citations"]:
         # Preserve uma linha de fonte por item e abra continuação quando necessário.
         source_lines = []
@@ -973,7 +1140,7 @@ def _render_presentation(content: dict[str, Any], tokens: dict[str, Any], path: 
     names = {"cover": "slide_cover", "slide_title": "slide_title", "body": "slide_body",
              "body_inverse": "slide_body_inverse", "metric": "slide_metric", "source": "slide_source",
              "table_header": "slide_table_header", "table_body": "slide_table_body",
-             "card_title": "slide_card_title", "footer": "slide_footer", "eyebrow": "slide_eyebrow"}
+             "card_title": "slide_card_title", "footer": "slide_footer", "eyebrow": "slide_eyebrow", "context": "workshop_context"}
     slide_styles = {key: _paragraph_style(tokens, names[key], spec) for key, spec in slide_style_specs(tokens).items()}
     footer, eyebrow = slide_styles.pop("footer"), slide_styles.pop("eyebrow")
     styles.update(slide_styles)
@@ -992,7 +1159,7 @@ def _render_presentation(content: dict[str, Any], tokens: dict[str, Any], path: 
         flow = [Paragraph(_markup(item), styles["source"]) for item in lines]
         return sum(item.wrap(body_rect[2], body_rect[3])[1] + 12 for item in flow) <= body_rect[3]
 
-    slides = plan_slides(content, block_text, table_rows, table_views, body_rect[2], body_rect[3], sources_fit)
+    slides = plan_slides(content, block_text, table_rows, table_views, body_rect[2], body_rect[3], sources_fit, tokens=tokens)
 
     buffer = io.BytesIO()
     canvas = Canvas(buffer, pagesize=(page_width, page_height), invariant=1,
@@ -1027,6 +1194,10 @@ def _render_presentation(content: dict[str, Any], tokens: dict[str, Any], path: 
         canvas.rect(0, 0, page_width, page_height, fill=1, stroke=0)
         canvas.drawImage(image, logo_x, logo_rect[1] + (logo_rect[3] - image_height * scale) / 2,
                          width=image_width * scale, height=image_height * scale, mask="auto")
+        if workshop().applies(content):
+            context = getattr(payload[0], 'context', '') if kind == 'section' else workshop().label(content, 'cover' if kind == 'cover' else 'sources')
+            context_rect = rectangle('contexto_workshop') if 'contexto_workshop' in slots else (16 * mm, page_height - 28 * mm, 245 * mm, 12 * mm)
+            draw_frame([Paragraph(_markup(context), styles['context'])], context_rect, number, 'Contexto do workshop')
         if kind == "cover":
             canvas.setFillColor(palette["document_accent"])
             canvas.rect(0, 0, 6 * mm, page_height, fill=1, stroke=0)

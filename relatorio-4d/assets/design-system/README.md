@@ -1,4 +1,4 @@
-# Sistema visual dos entregáveis de `my_skills`
+# Sistema visual dos entregáveis de `eric_skills`
 
 Esta pasta é o contrato compartilhado das treze skills. O `content_json` validado por schema é a fonte canônica; HTML, PDF, DOCX, PPTX e Markdown são derivados. O conteúdo e as fontes não mudam quando se troca o formato.
 

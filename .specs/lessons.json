@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 8,
+  "next_id": 15,
   "lessons": [
     {
       "id": "L-001",
@@ -130,6 +130,132 @@
       ],
       "created": "2026-11-17T19:25:02Z",
       "last_seen": "2026-11-17T19:25:02Z"
+    },
+    {
+      "id": "L-008",
+      "key": "ac_gap::teste sequencias de tabela seguida de texto para conservar contexto e identificacao de continuacao",
+      "text": "Teste sequências de tabela seguida de texto para conservar contexto e identificação de continuação.",
+      "signal": "ac_gap",
+      "scope": "design-system/relatorios",
+      "status": "candidate",
+      "features": [
+        "referencias_fases_estilo_5c"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md finding 1 / C4 (design-system/relatorios)"
+      ],
+      "created": "2026-11-27T14:17:06Z",
+      "last_seen": "2026-11-27T14:17:06Z"
+    },
+    {
+      "id": "L-009",
+      "key": "spec_precision_gap::confira cabecalhos repetiveis e texto integro tambem no docx extenso alem do pdf",
+      "text": "Confira cabeçalhos repetíveis e texto íntegro também no DOCX extenso, além do PDF.",
+      "signal": "spec_precision_gap",
+      "scope": "design-system/relatorios",
+      "status": "candidate",
+      "features": [
+        "referencias_fases_estilo_5c"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md finding 2 / C5 (design-system/relatorios)"
+      ],
+      "created": "2026-11-27T14:17:06Z",
+      "last_seen": "2026-11-27T14:17:06Z"
+    },
+    {
+      "id": "L-010",
+      "key": "spec_precision_gap::exercite cada formato prometido de um relatorio depreciado com conteudo que atravesse paginas",
+      "text": "Exercite cada formato prometido de um relatório depreciado com conteúdo que atravesse páginas.",
+      "signal": "spec_precision_gap",
+      "scope": "design-system/relatorios",
+      "status": "candidate",
+      "features": [
+        "referencias_fases_estilo_5c"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md finding 3 / C6 (design-system/relatorios)"
+      ],
+      "created": "2026-11-27T14:17:06Z",
+      "last_seen": "2026-11-27T14:17:06Z"
+    },
+    {
+      "id": "L-011",
+      "key": "spec_precision_gap::verifique agrupamento ordem e conteudo com aplicacoes adaptadas pocket e multiplas sessoes reais",
+      "text": "Verifique agrupamento, ordem e conteúdo com aplicações adaptadas, pocket e múltiplas sessões reais.",
+      "signal": "spec_precision_gap",
+      "scope": "design-system/relatorios",
+      "status": "candidate",
+      "features": [
+        "referencias_fases_estilo_5c"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md finding 4 / C5 (design-system/relatorios)"
+      ],
+      "created": "2026-11-27T14:17:06Z",
+      "last_seen": "2026-11-27T14:17:06Z"
+    },
+    {
+      "id": "L-012",
+      "key": "spec_deviation::preserve o desenho das faixas dos cards ao transpor os few shots de pdf para html",
+      "text": "Preserve o desenho das faixas dos cards ao transpor os few-shots de PDF para HTML.",
+      "signal": "spec_deviation",
+      "scope": "design-system/relatorios",
+      "status": "candidate",
+      "features": [
+        "referencias_fases_estilo_5c"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "screens.md round 1 / C13 C15 (design-system/relatorios)"
+      ],
+      "created": "2026-11-27T14:17:06Z",
+      "last_seen": "2026-11-27T14:17:06Z"
+    },
+    {
+      "id": "L-013",
+      "key": "ac_gap::valide o tipo dos campos de um registro json antes de aplicar regras de pertencimento a conjuntos preservando o tratamento de cache invalido",
+      "text": "Valide o tipo dos campos de um registro JSON antes de aplicar regras de pertencimento a conjuntos, preservando o tratamento de cache inválido.",
+      "signal": "ac_gap",
+      "scope": "skill-updates",
+      "status": "candidate",
+      "features": [
+        "documentacao_atualizacoes"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md F1 / C19 (skill-updates)"
+      ],
+      "created": "2026-11-30T21:24:02Z",
+      "last_seen": "2026-11-30T21:24:02Z"
+    },
+    {
+      "id": "L-014",
+      "key": "spec_precision_gap::teste a mesma identidade explicita com mudancas na identidade inferida do host para provar precedencia e impedir consultas duplicadas",
+      "text": "Teste a mesma identidade explícita com mudanças na identidade inferida do host para provar precedência e impedir consultas duplicadas.",
+      "signal": "spec_precision_gap",
+      "scope": "skill-updates",
+      "status": "candidate",
+      "features": [
+        "documentacao_atualizacoes"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md F2 / C20 (skill-updates)"
+      ],
+      "created": "2026-11-30T21:24:02Z",
+      "last_seen": "2026-11-30T21:24:02Z"
     }
   ]
 }

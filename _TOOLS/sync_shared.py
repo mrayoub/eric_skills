@@ -68,6 +68,7 @@ def actions(skill: Path) -> list[tuple[str, Path, Path | None]]:
         (ROOT / "_SHARED/linguagem-dos-entregaveis.md", "linguagem-dos-entregaveis.md", False),
         (ROOT / "_SHARED/guia-de-escrita.md", "guia-de-escrita.md", False),
         (ROOT / "_SHARED/preferencias-do-usuario.md", "preferencias-do-usuario.md", False),
+        (ROOT / "_SHARED/atualizacoes.md", "atualizacoes.md", False),
     ]
     for src, name, optional in references:
         dst = skill / "references" / name
@@ -136,6 +137,7 @@ def main() -> int:
                     ROOT / "_SHARED/linguagem-dos-entregaveis.md", ROOT / "_SHARED/guia-de-escrita.md",
                     ROOT / "LICENSE",
                     ROOT / "_SHARED/preferencias.py", ROOT / "_SHARED/preferencias-do-usuario.md",
+                    ROOT / "_SHARED/atualizacoes.md",
                     ROOT / "THIRD_PARTY_NOTICES.md"]
         for path in required:
             if not path.exists():

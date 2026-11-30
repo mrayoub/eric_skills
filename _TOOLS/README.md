@@ -65,6 +65,9 @@ Reconstrua e inclua a pasta no mesmo commit que muda uma skill. O pacote tem exa
 que entram no hash, os mesmos que o `npx skills` instala.
 O verificador para usuários fica em `_DESIGN_SYSTEM/scripts/check_updates.py` e é copiado para
 `<skill>/scripts/check_updates.py` nas catorze skills, inclusive `esteira-eric`.
+O guia `_SHARED/atualizacoes.md` também é copiado para as catorze referências. Cada `SKILL.md`
+exige consulta no primeiro uso por conversa, com `--once-per-session`; o registro é separado
+do cache do catálogo, e o comando manual conserva a possibilidade de uma nova consulta explícita.
 
 ## CI e publicação
 

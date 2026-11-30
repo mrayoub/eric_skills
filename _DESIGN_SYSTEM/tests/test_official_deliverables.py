@@ -38,7 +38,8 @@ def validate(item):
 
 
 def data_blocks(item):
-    return [b for b in item["blocks"] if b["type"] not in ("heading", "page_break")]
+    # As sínteses obrigatórias são textuais; quadros e cards complementam a mesma seção.
+    return [b for b in item["blocks"] if b["type"] in ("paragraph", "callout", "metric")]
 
 
 def stages(item):

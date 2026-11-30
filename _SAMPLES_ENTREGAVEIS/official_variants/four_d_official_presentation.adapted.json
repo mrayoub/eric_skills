@@ -86,6 +86,27 @@
       ]
     },
     {
+      "id": "visual_execution_d2",
+      "type": "card_grid",
+      "data": {
+        "section_key": "execution_d2",
+        "columns": 2,
+        "cards": [
+          {
+            "title": "Registros dispersos",
+            "text": "Protocolo, previsão e responsável em registros diferentes."
+          },
+          {
+            "title": "Passagem entre áreas",
+            "text": "Atendimento e operação relacionaram a passagem ao retrabalho."
+          }
+        ]
+      },
+      "citation_ids": [
+        "F02"
+      ]
+    },
+    {
       "id": "h_execution_d3",
       "type": "heading",
       "data": {
@@ -100,6 +121,31 @@
       "data": {
         "section_key": "execution_d3",
         "text": "O brainwriting gerou três alternativas: visão compartilhada, aviso de mudança e revisão do repasse. O grupo associou cada uma às dificuldades registradas na jornada. A visão compartilhada reuniu mecanismo e público numa hipótese. Acreditamos que ela pode tornar o fluxo previsível, porque o diagnóstico mostrou registros dispersos; precisamos validar se as áreas atualizam e usam a informação."
+      },
+      "citation_ids": [
+        "F02"
+      ]
+    },
+    {
+      "id": "visual_execution_d3",
+      "type": "card_grid",
+      "data": {
+        "section_key": "execution_d3",
+        "columns": 3,
+        "cards": [
+          {
+            "title": "Visão compartilhada",
+            "text": "Reunir os registros de acompanhamento."
+          },
+          {
+            "title": "Aviso de mudança",
+            "text": "Comunicar mudanças no pedido."
+          },
+          {
+            "title": "Revisão do repasse",
+            "text": "Reexaminar a passagem entre áreas."
+          }
+        ]
       },
       "citation_ids": [
         "F02"

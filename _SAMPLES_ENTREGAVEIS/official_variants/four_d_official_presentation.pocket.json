@@ -86,6 +86,27 @@
       ]
     },
     {
+      "id": "visual_execution_d2",
+      "type": "card_grid",
+      "data": {
+        "section_key": "execution_d2",
+        "columns": 2,
+        "cards": [
+          {
+            "title": "Registros dispersos",
+            "text": "Protocolo, previsão e responsável em registros diferentes."
+          },
+          {
+            "title": "Passagem entre áreas",
+            "text": "Atendimento e operação relacionaram a passagem ao retrabalho."
+          }
+        ]
+      },
+      "citation_ids": [
+        "F02"
+      ]
+    },
+    {
       "id": "h_conclusion",
       "type": "heading",
       "data": {

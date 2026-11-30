@@ -3,74 +3,74 @@
   "schema_version": "1.0.0",
   "skills": {
     "avaliacao-briefing-iqb": {
-      "files": 110,
-      "sha256": "c310c153eb179946de13d13a155227b74e2a586d99d621ccf6999a8d072f2123",
-      "version": "1.1.35"
+      "files": 112,
+      "sha256": "1bb05b7da8c241343b2c88602044ad16d181704e73670be625134373f277e20c",
+      "version": "1.2.1"
     },
     "briefing-inovacao": {
-      "files": 111,
-      "sha256": "1ffe6ebe653d60182768f9c1855a6b802368d102bb44d6b77f35acbb8064d0cc",
-      "version": "1.1.35"
+      "files": 113,
+      "sha256": "cc7de247eac6e87c63f2ca679957c82104b34f7cab07a9ea34c5fe3d106d598c",
+      "version": "1.2.1"
     },
     "esteira-eric": {
-      "files": 13,
-      "sha256": "038f72d1e28e22773f0da0fcb0b43cc133197bf4fc23ad3def845921d2ce1fcc",
-      "version": "1.2.5"
+      "files": 14,
+      "sha256": "dda296bd01d2c7d6f01ef99ee401da16b7b0595e40151899fe94af1993e453e8",
+      "version": "1.3.1"
     },
     "experimentacao-inovacao": {
-      "files": 120,
-      "sha256": "11cf479cf680c668da6fd87dad8f9feb8f498f9e6d0ced4d4b1f3d149a22ee2b",
-      "version": "1.4.30"
+      "files": 122,
+      "sha256": "0c1b231b6e806e97b9b6306c01013281304abb06d67eb653bef321da4b1af726",
+      "version": "1.5.1"
     },
     "gerador-cdt": {
-      "files": 111,
-      "sha256": "fc06dbc2f7425eb846f002ccc53b33da790aced2a17131dfd13dbad2090f3f25",
-      "version": "1.4.8"
+      "files": 113,
+      "sha256": "c8cbfbf1c0c704f2ddca9499c058c7bc37f20c0c260b477909adf039e272c1ec",
+      "version": "1.5.1"
     },
     "potencial-inovacao": {
-      "files": 109,
-      "sha256": "26d361fadfb4bed12a4088629c12cd0b6f9969bc5f948d2862fbb24c3cc5f614",
-      "version": "1.1.35"
+      "files": 111,
+      "sha256": "663e96afc0b48effe1040eb991d394e17fab85326c5501faf272a73101633dfc",
+      "version": "1.2.1"
     },
     "relatorio-3e": {
-      "files": 116,
-      "sha256": "4258449c0cbb46fbfea30089fd0bcf580030ca20cdb7e163fe218f924305999b",
-      "version": "1.2.3"
+      "files": 118,
+      "sha256": "9e3a8c4638cd817cd6994b1b18750f7c018a04124a90baf106ec934221b2ffeb",
+      "version": "1.3.1"
     },
     "relatorio-4d": {
-      "files": 117,
-      "sha256": "49e82868b7df258d7f54a118634ca51b4305ae83616967f1405cf377862d0cd9",
-      "version": "1.2.3"
+      "files": 119,
+      "sha256": "fa2144826730061c52f1f01940daeddb92bc3377f7141bad40784a3abfdd73ac",
+      "version": "1.3.1"
     },
     "relatorio-5c": {
-      "files": 117,
-      "sha256": "646ce0f27313beb475d3098b9676e0d4c6ed8cb7f0c9f039633a7de24baeceac",
-      "version": "1.4.4"
+      "files": 119,
+      "sha256": "aea33e1d65057d6c47c2784ba1a93aa55d34e67cf85dbaef845d1ad6b3427350",
+      "version": "1.5.1"
     },
     "relatorio-final-inovacao": {
-      "files": 110,
-      "sha256": "87770b23323dabe0413fae081c2454768cf1b17c4b8db163337bc0d14e7179d3",
-      "version": "1.3.30"
+      "files": 112,
+      "sha256": "0f9fb421b03f66b8da5e570e3c3f2e305c8d0719a2bf1509617a8305924307c9",
+      "version": "1.4.1"
     },
     "scorecard-inovacao": {
-      "files": 111,
-      "sha256": "1670638a42007e0fe569e941c88d0673fb1a21b9e5770fcb84485231d70899d8",
-      "version": "1.1.35"
+      "files": 113,
+      "sha256": "0879525932331eb12a3b0bfd247ca6d4f6bf01a45f6c08cec23289dc5a0cde7e",
+      "version": "1.2.1"
     },
     "workshop-3e": {
-      "files": 115,
-      "sha256": "f759c68d50246e5839940f6bdcf02470af836d580f3e05df93d34a177d762f04",
-      "version": "1.2.3"
+      "files": 117,
+      "sha256": "9fc9f411670dc4cddd90252f9f8e3e3ce7c184b8b83e9c6ae4f70f065e71b7a0",
+      "version": "1.3.1"
     },
     "workshop-4d": {
-      "files": 114,
-      "sha256": "a3705877687e7839fa3576c0398e47f01ae1a610832ea67c6c5fda293817d0c7",
-      "version": "1.2.3"
+      "files": 116,
+      "sha256": "8dd82fe850c354fde70dfed7f5e465f95658d9de153eed25f8a16d5f18b21a28",
+      "version": "1.3.1"
     },
     "workshop-5c": {
-      "files": 113,
-      "sha256": "045c7532c272bffaeef210d64c0800f66802cae1a8492ded173f6689d79fde72",
-      "version": "1.3.5"
+      "files": 115,
+      "sha256": "bf273313e127e2e25ed69ab4874cd35681e3a29470f838bfc612366f2a1073b1",
+      "version": "1.4.1"
     }
   }
 }

@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import json
 from pathlib import Path
+from workshop_sample_visuals import enrich, annotate_legacy
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "_SAMPLES_ENTREGAVEIS"
@@ -130,9 +131,9 @@ def compose(method: str, form: str, sessions: list, variant_note: str = "") -> d
                     outcome = "A confirmação indica os temas a aprofundar. Os critérios de experiência ficaram fora do escopo por desenho; não são lacuna de registro desta sessão."
             prefix = f"{session['id']}: " if len(sessions) > 1 else ""
             if form == "report":
-                section(stage["id"] + "_description", stage["label"] + ": descrição da etapa", prefix + stage["meaning"], "F01")
-                section(stage["id"] + "_execution", stage["label"] + ": execução realizada", prefix + execution)
-                section(stage["id"] + "_outcome", stage["label"] + ": desfecho", prefix + outcome)
+                section(stage["id"] + "_description", stage["label"] + ": Descrição da etapa", prefix + stage["meaning"], "F01")
+                section(stage["id"] + "_execution", stage["label"] + ": Execução realizada", prefix + execution)
+                section(stage["id"] + "_outcome", stage["label"] + ": Desfecho", prefix + outcome)
             else:
                 section("execution_" + stage["id"], title, prefix + execution + " " + outcome)
     reduced = all(s["variant"] == "pocket" for s in sessions)
@@ -173,7 +174,7 @@ def compose(method: str, form: str, sessions: list, variant_note: str = "") -> d
     if form == "presentation":
         section("decision", titles[2], decision)
         section("call_to_action", titles[3], cta)
-    return item
+    return enrich(item, method)
 
 
 METHODS = json.loads((ROOT / "_DESIGN_SYSTEM/official-methods.json").read_text())
@@ -181,6 +182,9 @@ METHODS = json.loads((ROOT / "_DESIGN_SYSTEM/official-methods.json").read_text()
 
 def main() -> None:
     for method, definition in METHODS.items():
+        for form in ('report', 'presentation'):
+            path = OUT / (method+'_'+form) / 'input.json'
+            write(path, annotate_legacy(json.loads(path.read_text()), method, definition))
         base = {"id": "sessao", "variant": "standard", "stages": [{**s, "official_stage_ids": [s["id"]]} for s in definition["stages"]], "out_of_scope_stages": [], "adaptation_reason": ""}
         for form in ("report", "presentation"):
             kind = f"{method}_official_{form}"

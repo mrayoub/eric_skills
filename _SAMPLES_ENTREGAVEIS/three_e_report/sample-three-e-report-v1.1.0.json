@@ -22,6 +22,9 @@
     {
       "data": {
         "section_key": "e1_heading",
+        "stage_refs": [
+          "e1"
+        ],
         "text": "E1: Esclarecer"
       },
       "id": "heading-e1",
@@ -41,6 +44,9 @@
     {
       "data": {
         "section_key": "e2_heading",
+        "stage_refs": [
+          "e2"
+        ],
         "text": "E2: Estruturar"
       },
       "id": "heading-e2",
@@ -65,6 +71,10 @@
     {
       "data": {
         "section_key": "traceability_heading",
+        "stage_refs": [
+          "e1",
+          "e2"
+        ],
         "text": "Do 4D à solução"
       },
       "id": "heading-traceability",
@@ -120,6 +130,9 @@
     {
       "data": {
         "section_key": "e3_heading",
+        "stage_refs": [
+          "e3"
+        ],
         "text": "E3: Experimentar"
       },
       "id": "heading-e3",
@@ -225,6 +238,42 @@
     "artifact_id": "sample-three-e-report",
     "completeness": "complete",
     "content_version": "1.1.0",
+    "method_application": {
+      "sessions": [
+        {
+          "adaptation_reason": "",
+          "id": "sessao",
+          "out_of_scope_stages": [],
+          "stages": [
+            {
+              "id": "e1",
+              "label": "E1 Esclarecer",
+              "meaning": "Refinar a hipótese de solução, valor, escopo e critérios.",
+              "official_stage_ids": [
+                "e1"
+              ]
+            },
+            {
+              "id": "e2",
+              "label": "E2 Estruturar",
+              "meaning": "Definir componentes, construção, dependências, responsáveis e prazos.",
+              "official_stage_ids": [
+                "e2"
+              ]
+            },
+            {
+              "id": "e3",
+              "label": "E3 Experimentar",
+              "meaning": "Planejar testes com hipótese, teste, medida e critério, sem antecipar resultados.",
+              "official_stage_ids": [
+                "e3"
+              ]
+            }
+          ],
+          "variant": "standard"
+        }
+      ]
+    },
     "orientation": "landscape",
     "sample": true
   },

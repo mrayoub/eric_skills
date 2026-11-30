@@ -28,15 +28,38 @@ A jornada mostrou que o protocolo, a previsão e o responsável ficam em registr
 
 Fontes: F02
 
+| Card | Conteúdo |
+| --- | --- |
+| Registros dispersos | Registros dispersos: Protocolo, previsão e responsável em registros diferentes. |
+| Passagem entre áreas | Passagem entre áreas: Atendimento e operação relacionaram a passagem ao retrabalho. |
+
+Fontes: F02
+
 ## As alternativas combinam registro compartilhado e revisão da passagem
 
 O brainwriting gerou três alternativas: visão compartilhada, aviso de mudança e revisão do repasse. O grupo associou cada uma às dificuldades registradas na jornada. A visão compartilhada reuniu mecanismo e público numa hipótese. Acreditamos que ela pode tornar o fluxo previsível, porque o diagnóstico mostrou registros dispersos; precisamos validar se as áreas atualizam e usam a informação.
 
 Fontes: F02
 
+| Card | Conteúdo |
+| --- | --- |
+| Visão compartilhada | Visão compartilhada: Reunir os registros de acompanhamento. |
+| Aviso de mudança | Aviso de mudança: Comunicar mudanças no pedido. |
+| Revisão do repasse | Revisão do repasse: Reexaminar a passagem entre áreas. |
+
+Fontes: F02
+
 ## O grupo priorizou a visão compartilhada sem aprovar sua construção
 
 Cada participante recebeu três créditos. A visão compartilhada recebeu oito dos doze créditos; o aviso recebeu três e a revisão do repasse, um. A ata conservou a objeção sobre atualização dos dados. A preferência orienta o que aprofundar no 3E. Não houve aprovação de construção; responsabilidade pela atualização e esforço de manutenção continuam abertos.
+
+Fontes: F02
+
+| Alternativa | Créditos |
+| --- | --- |
+| Visão compartilhada | 8 |
+| Aviso de mudança | 3 |
+| Revisão do repasse | 1 |
 
 Fontes: F02
 
