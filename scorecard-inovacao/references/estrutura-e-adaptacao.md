@@ -47,3 +47,18 @@ Se uma dimensão oficial não fizer sentido, marque `não aplicável` e justifiq
 | Piloto e adoção | comportamento, resultados operacionais, custos e guardrails | Não extrapolar além da população, janela e versão observadas. |
 
 O scorecard registra **quanto se sabe em cada dimensão**, enquanto os cards e relatórios preservam o detalhe de cada teste. Um gate pode requerer evidência específica independentemente de qualquer pontuação agregada.
+
+## Títulos e chaves do conteúdo canônico
+
+Ao preparar o JSON para renderização, mantenha o título legível e informe `section_key`
+no campo `data` do bloco correspondente. As três seções obrigatórias do contrato são:
+
+| Título no documento | section_key |
+| --- | --- |
+| Alinhamento e oportunidade | `alignment_opportunity` |
+| Redução de riscos | `risk_reduction` |
+| Próximo gate | `next_gate` |
+
+Fontes examinadas, mapa documental e leitura entre fases continuam úteis conforme o
+caso; seus títulos não criam novas chaves obrigatórias. Esta tabela documenta o contrato
+existente, sem mudar a escala, a rubrica ou criar uma média geral.

@@ -13,7 +13,7 @@
 
 > **Nota:** este template nao utiliza emojis, em conformidade com a politica zero emojis do ERIC (ADR-012). As etapas sao identificadas por codigos de cor e nomes.
 
-Este documento descreve a estrutura do board Mural a ser criado automaticamente pela skill `facilitate_3e_workshop`. O board segue a metodologia 3E e serve como suporte visual e colaborativo para o workshop.
+Este documento descreve o blueprint de board Mural que apoia a skill `workshop-3e`. Monte o board manualmente ou por ferramenta disponível e autorizada; a skill isolada não garante sua criação automática. O board segue a metodologia 3E e serve como suporte visual e colaborativo para o workshop.
 
 Use o board em qualquer fase, registrando datas e versões. O E3 prepara critérios quando o teste ainda não ocorreu; resultados e aprendizados reais podem ser anexados após a execução, mesmo fora de `experimentation`.
 
@@ -159,7 +159,7 @@ O board e dividido em **5 areas** principais, dispostas em fluxo horizontal (da 
 |---|---|---|
 | Titulo | Texto | "[FIM] Resumo do Workshop" |
 | Outputs consolidados | Texto automatico | Lista de todos os outputs gerados |
-| Proximos passos | Texto | "Acionar compile_3e_report para gerar o relatorio de estruturacao" |
+| Proximos passos | Texto | "Acionar relatorio-3e para gerar o relatorio de estruturacao" |
 
 ---
 
