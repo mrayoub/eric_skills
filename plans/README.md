@@ -1,5 +1,9 @@
 # Planos de implementação — skills de inovação
 
+Rodada atual: [cinco planos de confiabilidade](../.specs/roadmap-confiabilidade.md),
+em revisão humana; exemplos metodológicos completos 4D/3E pausados. A lista histórica
+abaixo conserva seu próprio escopo, numeração e estados.
+
 Gerados pela skill `improve` em 2026-09-28, contra o commit `967749d` (tag
 `improve-baseline-2026-09-28`). Base: auditoria das 11 skills e revisão crítica de
 `MELHORIAS_SKILLS.md`. Execute na ordem abaixo, salvo o que as dependências permitirem
