@@ -1,17 +1,23 @@
 [
-  {"file": "_EVALS/pilot_records.py",
-   "old": "expected = 0 if scenario['id'] in ('repeat', 'compact', 'resume') else 1",
-   "new": "expected = 0 if scenario['id'] in ('repeat', 'compact') else 1",
-   "proof": "python3 -m pytest _TESTS/test_eval_pilots.py::test_first_use_evidence",
-   "label": "resume deixa de exigir zero leituras do catálogo"},
-  {"file": "_EVALS/pilot_records.py",
-   "old": "if type(tasks) is not int or not 0 <= tasks <= 8:",
-   "new": "if type(tasks) is not int or not 0 <= tasks <= 9:",
-   "proof": "python3 -m pytest _TESTS/test_eval_pilots.py::test_first_use_budget",
-   "label": "limite de solicitações por host sobe de 8 para 9"},
-  {"file": "_EVALS/pilot_records.py",
-   "old": "if (scenario.get('native_activation') is not True or type(scenario.get('helper_invocations')) is not int",
-   "new": "if (type(scenario.get('helper_invocations')) is not int",
-   "proof": "python3 -m pytest _TESTS/test_eval_pilots.py::test_first_use_evidence",
-   "label": "pass deixa de exigir ativação nativa"}
+ {
+  "file": "_EVALS/pilot_records.py",
+  "old": "expected = 0 if scenario['id'] in ('repeat', 'compact', 'resume', 'offline') else 1",
+  "new": "expected = 0 if scenario['id'] in ('repeat', 'compact', 'offline') else 1",
+  "proof": "python3 -m pytest _TESTS/test_eval_pilots.py::test_first_use_resume_and_activation",
+  "label": "resume deixa de exigir zero leituras do catálogo"
+ },
+ {
+  "file": "_EVALS/pilot_records.py",
+  "old": "if type(tasks) is not int or not 0 <= tasks <= 8:",
+  "new": "if type(tasks) is not int or not 0 <= tasks <= 9:",
+  "proof": "python3 -m pytest _TESTS/test_eval_pilots.py::test_first_use_budget",
+  "label": "limite de solicitações por host sobe de 8 para 9"
+ },
+ {
+  "file": "_EVALS/pilot_records.py",
+  "old": "if (scenario.get('native_activation') is not True or type(scenario.get('helper_invocations')) is not int",
+  "new": "if (type(scenario.get('helper_invocations')) is not int",
+  "proof": "python3 -m pytest _TESTS/test_eval_pilots.py::test_first_use_resume_and_activation",
+  "label": "pass deixa de exigir ativação nativa"
+ }
 ]
