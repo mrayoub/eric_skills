@@ -98,6 +98,24 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: verification.md F2 / C20 (skill-updates)
 - last seen: 2026-11-30T21:24:02Z
 
+### L-015 - Teste a retomada do Codex em um novo processo com TMPDIR diferente e preserve a identidade e o caminho real da skill.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `atualizacoes` · harmful: 0
+- features: primeiro_uso_codex
+- evidence: C4 (atualizacoes)
+- last seen: 2026-12-01T20:55:22Z
+
+### L-016 - Valide o formato antes de reconhecer um marcador do cache legado. Reserve a exceção de arquivo vazio à disputa pelo marcador corrente.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `atualizacoes` · harmful: 0
+- features: primeiro_uso_codex
+- evidence: C5 (atualizacoes)
+- last seen: 2026-12-01T20:55:22Z
+
+### L-017 - Teste a recusa de um diretório temporário de sessão que pertence ao próprio usuário e tem permissão de leitura para outras contas.
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `atualizacoes` · harmful: 0
+- features: primeiro_uso_codex
+- evidence: C6 (atualizacoes)
+- last seen: 2026-12-01T20:55:22Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

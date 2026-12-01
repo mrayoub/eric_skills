@@ -46,3 +46,7 @@ no Codex com sandbox padrão a consulta falha com `PermissionError` antes do cat
 que pede plano de correção próprio. Item 3 coletado: quatro casos concluídos com 25/25
 expectativas atendidas; os casos 4D precisam de nova rodada com timeout maior, aprovado antes.
 Item 6 permanece pausado.
+
+A [correção de primeiro uso no Codex](features/primeiro_uso_codex/plan.md) foi
+implementada e verificada em separado. Os resultados do piloto acima registram o
+comportamento do snapshot avaliado.

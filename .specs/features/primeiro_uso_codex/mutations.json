@@ -1,0 +1,23 @@
+[
+  {
+    "file": "_DESIGN_SYSTEM/scripts/check_updates.py",
+    "old": "              \"e a versão não foi confirmada. \"",
+    "new": "              \"sem resultado para esta consulta. \"",
+    "proof": "python3 -m pytest -q _TESTS/test_session_updates.py::FirstUseTests::test_codex_offline_without_fresh_catalog",
+    "label": "C3 - omite aviso explícito de versão sem confirmação"
+  },
+  {
+    "file": "_DESIGN_SYSTEM/scripts/check_updates.py",
+    "old": "    directory = root / name\n",
+    "new": "    directory = root / f\"{name}-{os.getpid()}\"\n",
+    "proof": "python3 -m pytest -q _TESTS/test_session_updates.py::FirstUseTests::test_codex_concurrent_processes_and_resume",
+    "label": "C4 - isola a reserva por processo"
+  },
+  {
+    "file": "_DESIGN_SYSTEM/scripts/check_updates.py",
+    "old": "or info.st_mode & 0o077",
+    "new": "or info.st_mode & 0o033",
+    "proof": "python3 -m pytest -q _TESTS/test_session_updates.py::FirstUseTests::test_codex_rejects_unusable_session_directory",
+    "label": "C6 - aceita diretório de sessão legível por outros"
+  }
+]

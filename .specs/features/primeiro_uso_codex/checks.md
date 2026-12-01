@@ -71,6 +71,6 @@ Proof: `python3 -m pytest _TESTS/test_session_updates.py::PackageIntegrationTest
 
 - **Settled mid-build:** none.
 - **Dispatched:** Verifier independente em `c549c75`, retornou com três achados em `verification.md`.
-- **Boundary:** C1–C10 implementados. Suíte de sessão com 28 testes e 53 subtestes aprovados.
+- **Boundary:** C1–C10 implementados e achados fechados em `663756b`. Suíte de sessão com 28 testes e 55 subtestes aprovados.
 - **Abandoned:** none.
 - **Walked:** no sandbox ativo, duas skills copiadas para a área temporária usaram o `CODEX_THREAD_ID` nativo. O catálogo local registrou `checked` e o catálogo ausente registrou `unavailable`. Cada chamada repetida em outro processo com `TMPDIR` diferente saiu em silêncio.
