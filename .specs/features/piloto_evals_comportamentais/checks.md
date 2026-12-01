@@ -51,7 +51,7 @@ Proof: walk - examinar os resultados revisados, a trilha nativa e os motivos té
 ## Handoff
 
 - **Settled mid-build:** user: "pode usando o /tlc-spec-lean os 5 planos".
-- **Dispatched:** none.
-- **Boundary:** coleta concluída em 01/12/2026; casos 4D precisam de nova rodada com timeout maior aprovado.
+- **Dispatched:** Verifier sub-agent independente (Claude Code) em 438eda1, 01/12/2026; relatório em verification.md.
+- **Boundary:** coleta concluída em 01/12/2026; achados do Verifier fechados em 7e8e8e9; casos 4D precisam de nova rodada com timeout maior aprovado.
 - **Abandoned:** none.
 - **Walked:** C2/C5/C6: seis casos sequenciais no Codex com skill nativa; 4 completed, relatorio-4d:1 technical_error (timeout 300 s), relatorio-4d:2 not_run. Avaliador Claude Code, diferente do produtor, julgou 25 expectativas (25 pass) com localizadores e recalculou o IQB com iqb.py do snapshot.

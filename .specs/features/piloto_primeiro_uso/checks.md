@@ -48,7 +48,7 @@ Proof: walk - examinar os resultados revisados, a trilha nativa e os motivos té
 ## Handoff
 
 - **Settled mid-build:** user: "pode usando o /tlc-spec-lean os 5 planos".
-- **Dispatched:** none.
-- **Boundary:** coleta concluída em 01/12/2026; achado do Codex para plano separado.
+- **Dispatched:** Verifier sub-agent independente (Claude Code) em 438eda1, 01/12/2026; relatório em verification.md.
+- **Boundary:** coleta concluída em 01/12/2026; achados do Verifier fechados em 7e8e8e9; achado do Codex para plano separado.
 - **Abandoned:** none.
 - **Walked:** C2/C5: registro.json e evidencias/ revisados em 01/12/2026. Claude 7 pass; Codex 2 pass, 4 fail (PermissionError no sandbox padrão), compact blocked (exec sem compactação manual). Cache do usuário guardado e restaurado com o mesmo hash; contas, hooks, permissões e skills inalterados; evidências sanitizadas.
