@@ -4,72 +4,72 @@
   "skills": {
     "avaliacao-briefing-iqb": {
       "files": 114,
-      "sha256": "598c66bb14f929a2b7417c292d9c10741636b84d3834c6cf5d018cf4dd6924fa",
+      "sha256": "e58797548ac6476027dbcfd418c74cd5ab6961f7670c6f7f0d4f5d060d7b8284",
       "version": "1.3.1"
     },
     "briefing-inovacao": {
       "files": 115,
-      "sha256": "dbc6dadfbb5d0146674ec92128e567a2004e2cfd6c6116413d8e31b6cc575f02",
+      "sha256": "d97f2eee554c39f564530de22b68090c0b11bf536249ca894752de6cc18aa517",
       "version": "1.3.1"
     },
     "esteira-eric": {
       "files": 14,
-      "sha256": "1aeb7a752921c65c198afebb0a7da9e592aa0fe686d5454cf6a713f554fb87d5",
+      "sha256": "ee6ab7c299df5968e1c590b0207d677e1f1fd79d81aee323b93af2dd82f5c269",
       "version": "1.3.2"
     },
     "experimentacao-inovacao": {
       "files": 125,
-      "sha256": "f921ffd207d2684af5a3fcc568e138759eb6b2704cbd327155a7ddf172ecafac",
+      "sha256": "97f2f4fe8466599a01819c920a18698f5fbbea446913b1d143f44496e1be8945",
       "version": "1.6.1"
     },
     "gerador-cdt": {
       "files": 115,
-      "sha256": "2e5ec85bf9ba2d1345a1e64be29a1bc0dfc56eb56c79afa32f62b1444db8a085",
+      "sha256": "f97fb2574e6adcd159ea7bd3f79fb28381ce0c282b336db526a9a82a2e8deeb0",
       "version": "1.6.1"
     },
     "potencial-inovacao": {
       "files": 113,
-      "sha256": "9ec87df8c5080e0c29c44684b1dce29cb467f27570bb59010aa352a20c6e7eec",
+      "sha256": "378221efc5aa19e9a76f9acf8e2ddd5d4ac3a1846e4a3d179b9898888a0e55f2",
       "version": "1.3.1"
     },
     "relatorio-3e": {
       "files": 121,
-      "sha256": "d9b17d6d7c18ff5d02ca1fe0f66ec1b94bd763ab18f9fc54030ea3df430889ff",
+      "sha256": "2135822a9f837e47849acfdacdfcd949c760229ef34d9aafcd69a0a2b372c455",
       "version": "1.4.1"
     },
     "relatorio-4d": {
       "files": 122,
-      "sha256": "f6c0fcde6f80dc0efdf6945ade291e893106c4a6d79876b3625d951e3e02076d",
+      "sha256": "4cf1b500ffbec292bf2d69e4958702e6c7407235cefc6e0a5ff7c68a1bbf082e",
       "version": "1.4.1"
     },
     "relatorio-5c": {
       "files": 122,
-      "sha256": "f71aab9c25f8637b2bb13b13e65faf122168134676d7f9ddde5742799af231be",
+      "sha256": "9c0c7307ef573a0c3bce4f7c61fe6ddc1337cfd7176f59a44c9518af26857a2a",
       "version": "1.6.1"
     },
     "relatorio-final-inovacao": {
       "files": 114,
-      "sha256": "e95cc289fc3a4026afcc447c39e3c6bfa58237e9fb83bc347e8c8852d02b7add",
+      "sha256": "ec2e0e4279c3f6ec3921eb440beaf168774ef120410f79590eb6ad75bf81e178",
       "version": "1.5.1"
     },
     "scorecard-inovacao": {
       "files": 115,
-      "sha256": "341a8fa5ac7b6b468f22f9600fff7ee5a33216b7bd3161362eadb0a1e32c13af",
+      "sha256": "f542a9672f81ee524b0941488394cb9213353af272a87e55cbdf0efc9079a9f6",
       "version": "1.3.1"
     },
     "workshop-3e": {
       "files": 120,
-      "sha256": "6425d775a1cdd8dd21a97b72d3ed2b98182c76f4bb238c02bcdd4049fec4fe3a",
+      "sha256": "2e90265290bc43d2b705bbd4b92f48684b175a2a649c1cbd6e27941be6de7d5b",
       "version": "1.4.1"
     },
     "workshop-4d": {
       "files": 119,
-      "sha256": "c6d4ec53ed72d5f50d10d4d7fb8cb5d8b55e072cdc5aff340deb28befbb07cd8",
+      "sha256": "a7dd787cc8ce85bd3a5b8699df88aa60eb6026b1603973ca8ddc0136e23f4601",
       "version": "1.4.1"
     },
     "workshop-5c": {
       "files": 118,
-      "sha256": "ca04b16cd6be12d60172defd54bea971890ad8789a574679e4e5836cd35460a5",
+      "sha256": "e7b0720a5b8f891f6d8db154610ab40b462fa20760dfb08ec25638f42ef50ba6",
       "version": "1.5.1"
     }
   }

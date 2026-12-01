@@ -48,7 +48,8 @@ class FirstUseTests(unittest.TestCase):
             name: {"version": "1.0.0", "sha256": CHECK.skill_hash(skill)}
             for name, skill in self.skills.items()}}), encoding="utf-8")
 
-    def run_check(self, *extra, skill="workshop-4d", session="test:conversation-A", once=True, env=None):
+    def run_check(self, *extra, skill="workshop-4d", session="test:conversation-A", once=True, env=None,
+                  codex_temp_root=None):
         args = ["check_updates.py", "--catalog", str(self.catalog)]
         if once:
             args.append("--once-per-session")
@@ -58,6 +59,7 @@ class FirstUseTests(unittest.TestCase):
         output = io.StringIO()
         with mock.patch.object(CHECK, "__file__", str(self.skills[skill] / "scripts/check_updates.py")), \
                 mock.patch.object(CHECK, "CACHE", self.cache), \
+                mock.patch.object(CHECK, "CODEX_TEMP_ROOT", codex_temp_root or self.session_temp, create=True), \
                 mock.patch.object(CHECK.tempfile, "gettempdir", return_value=str(self.session_temp)), \
                 mock.patch.dict(os.environ, {"CODEX_THREAD_ID": "", "CODEX_SESSION_ID": "not-a-thread", **(env or {})}), \
                 mock.patch.object(sys, "argv", args), contextlib.redirect_stdout(output):
@@ -131,14 +133,17 @@ class FirstUseTests(unittest.TestCase):
         self.assertEqual(len(self.codex_records()), 1)
 
     def test_codex_reserves_outside_read_only_cache(self):
-        with self.block_cache_writes():
-            code, output = self.run_check(session=None, env={"CODEX_THREAD_ID": "thread-A"})
-        self.assertEqual(code, 0)
-        self.assertIn("workshop-4d: atualizada", output)
-        [(path, record)] = self.codex_records()
-        self.assertEqual(record["state"], "checked")
+        for missing_default in (False, True):
+            with self.subTest(fallback=missing_default), self.block_cache_writes():
+                root = self.root / "absent system root" / "temp" if missing_default else self.session_temp
+                code, output = self.run_check(session=None, env={"CODEX_THREAD_ID": f"thread-{missing_default}"},
+                                              codex_temp_root=root)
+                self.assertEqual(code, 0)
+                self.assertIn("workshop-4d: atualizada", output)
+        records = self.codex_records()
+        self.assertEqual([record["state"] for _, record in records], ["checked", "checked"])
         self.assertEqual(self.records(), [])
-        self.assertFalse(path.is_relative_to(self.skills["workshop-4d"]))
+        self.assertTrue(all(not path.is_relative_to(self.skills["workshop-4d"]) for path, _ in records))
 
     def test_codex_catalog_cache_age_boundary(self):
         now = int(time.time())
@@ -209,6 +214,11 @@ class FirstUseTests(unittest.TestCase):
                     read.assert_not_called()
                 self.assertEqual(path.read_text(encoding="utf-8"), original)
                 self.assertEqual(self.codex_records(), [])
+        path.write_bytes(b"")
+        with self.block_cache_writes():
+            self.assertIn("workshop-4d: atualizada", self.run_check(session="codex:legacy")[1])
+        self.assertEqual([record["state"] for _, record in self.codex_records()], ["checked"])
+        self.assertEqual(path.read_bytes(), b"")
 
     def test_codex_rejects_unusable_session_directory(self):
         self.assertIn("atualizada", self.run_check(session="codex:initial")[1])
@@ -252,6 +262,8 @@ class FirstUseTests(unittest.TestCase):
 
             with mock.patch.object(Path, "lstat", different_owner):
                 assert_refused("foreign-owner")
+            marker_dir.chmod(0o744)
+            assert_refused("readable-by-others")
 
 
     def test_missing_or_placeholder_session(self):
@@ -289,6 +301,7 @@ spec = importlib.util.spec_from_file_location("checker", sys.argv.pop(1))
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)
 m.CACHE = pathlib.Path(sys.argv.pop(1))
+m.CODEX_TEMP_ROOT = pathlib.Path(sys.argv.pop(1))
 counter = pathlib.Path(sys.argv.pop(1))
 original = m.load_catalog
 def lookup(*args):
@@ -299,7 +312,7 @@ m.load_catalog = lookup
 raise SystemExit(m.main())
 ''', encoding="utf-8")
         command = [sys.executable, str(bootstrap), str(self.skills["workshop-4d"] / "scripts/check_updates.py"),
-                   str(self.cache), str(counter), "--catalog", str(self.catalog),
+                   str(self.cache), str(self.session_temp), str(counter), "--catalog", str(self.catalog),
                    "--once-per-session", "--session-id", session]
         env = {**os.environ, "TMPDIR": str(self.session_temp), "TEMP": str(self.session_temp)}
         processes = [subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env)
@@ -319,9 +332,13 @@ raise SystemExit(m.main())
         command, env, counter = self.concurrent_commands("codex:parallel")
         self.assertEqual(self.records(), [])
         self.assertEqual([record["state"] for _, record in self.codex_records()], ["checked"])
+        next_temp = self.root / "new process temp"
+        next_temp.mkdir()
+        env.update(TMPDIR=str(next_temp), TEMP=str(next_temp))
         resumed = subprocess.run(command, env=env, capture_output=True, text=True, timeout=20)
         self.assertEqual((resumed.returncode, resumed.stdout, resumed.stderr), (0, "", ""))
         self.assertEqual(counter.read_text().splitlines(), ["lookup"])
+        self.assertEqual(list(next_temp.iterdir()), [])
 
     def test_strict_outdated_is_checked(self):
         catalog = json.loads(self.catalog.read_text())
@@ -468,10 +485,12 @@ class PackageIntegrationTests(unittest.TestCase):
 spec = importlib.util.spec_from_file_location("checker", sys.argv.pop(1))
 m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 m.CACHE = pathlib.Path(sys.argv.pop(1))
+m.CODEX_TEMP_ROOT = pathlib.Path(sys.argv.pop(1))
 raise SystemExit(m.main())
 '''
                     args = [sys.executable, "-c", code, str(script), str(base / "cache/catalog.json"),
-                            "--catalog", str(ROOT / "catalog.json"), "--once-per-session", "--session-id", session]
+                            str(state_dir), "--catalog", str(ROOT / "catalog.json"), "--once-per-session",
+                            "--session-id", session]
                     first = subprocess.run(args, capture_output=True, text=True, cwd=base, env=env, timeout=20)
                     self.assertEqual(first.returncode, 0, first.stderr)
                     self.assertEqual(first.stdout.strip(), f"{name}: atualizada ({catalog['skills'][name]['version']})")

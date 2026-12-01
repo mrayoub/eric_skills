@@ -22,6 +22,8 @@ from pathlib import Path
 CATALOG_URL = "https://raw.githubusercontent.com/mrayoub/eric_skills/main/catalog.json"
 CACHE = Path.home() / ".cache" / "eric-skills" / "catalog.json"
 CACHE_SECONDS = 24 * 3600
+CODEX_TEMP_ROOT = (Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local") / "Temp"
+                   if os.name == "nt" else Path("/tmp"))
 VERSION_LINE = re.compile(r'^  version: "(\d+)\.(\d+)\.(\d+)"$', re.M)
 AUTHOR = re.compile(r'^  author: "GEIN-CCEE"$', re.M)
 EXCLUDED_DIRS = {"__pycache__", "node_modules"}
@@ -125,12 +127,12 @@ def attempt_data(state: str) -> dict:
     return {"schema_version": 1, "state": state, "updated_at": time.time()}
 
 
-def validate_attempt(path: Path) -> None:
+def validate_attempt(path: Path, *, allow_empty: bool = False) -> None:
     if not stat.S_ISREG(path.lstat().st_mode):
         raise ValueError("registro de sessão não é um arquivo regular")
     raw = path.read_text(encoding="utf-8")
     # O vencedor pode ainda estar escrevendo a reserva inicial.
-    if not raw.strip():
+    if allow_empty and not raw.strip():
         return
     record = json.loads(raw)
     if (not isinstance(record, dict) or type(record.get("schema_version")) is not int
@@ -139,14 +141,23 @@ def validate_attempt(path: Path) -> None:
         raise ValueError("estado de tentativa desconhecido")
 
 
-def codex_attempt_directory(skill: Path) -> Path:
-    root = Path(tempfile.gettempdir()).resolve()
+def create_attempt_directory(root: Path, name: str, skill: Path) -> Path:
+    root = root.resolve()
     if root == Path.cwd().resolve() or root.is_relative_to(skill.resolve()):
         raise PermissionError("área temporária fora do diretório de trabalho indisponível")
-    uid = os.getuid() if hasattr(os, "getuid") else None
-    name = f"eric-skills-first-use-v1-{uid}" if uid is not None else "eric-skills-first-use-v1"
     directory = root / name
     directory.mkdir(mode=0o700, exist_ok=True)
+    return directory
+
+
+def codex_attempt_directory(skill: Path) -> Path:
+    uid = os.getuid() if hasattr(os, "getuid") else None
+    name = f"eric-skills-first-use-v1-{uid}" if uid is not None else "eric-skills-first-use-v1"
+    # Preferir uma raiz fixa evita nova consulta se TMPDIR mudar ao retomar a conversa.
+    try:
+        directory = create_attempt_directory(CODEX_TEMP_ROOT, name, skill)
+    except (FileNotFoundError, PermissionError):
+        directory = create_attempt_directory(Path(tempfile.gettempdir()), name, skill)
     info = directory.lstat()
     if (not stat.S_ISDIR(info.st_mode)
             or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
@@ -175,7 +186,7 @@ def reserve_attempt(identity: str, skill: Path) -> Path | None:
         try:
             descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         except FileExistsError:
-            validate_attempt(path)
+            validate_attempt(path, allow_empty=True)
             return None
         with os.fdopen(descriptor, "w", encoding="utf-8") as stream:
             json.dump(attempt_data("started"), stream)

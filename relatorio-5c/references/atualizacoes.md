@@ -62,8 +62,10 @@ cache vencer e a rede estiver bloqueada, a versão fica sem confirmação. Nos d
 hosts, os marcadores continuam no cache do usuário.
 
 O marcador registra a primeira tentativa por conversa e instalação. A retomada usa
-esse registro enquanto ele existir. A limpeza do diretório temporário pelo sistema
-pode permitir outra tentativa.
+esse registro enquanto ele existir. O Codex prefere a raiz temporária padrão do
+sistema para usar o mesmo marcador entre processos. Se o sandbox restringir essa
+raiz, o script tenta usar a área temporária acessível ao processo. A limpeza dessa
+área ou uma mudança nas raízes disponíveis pode permitir outra tentativa.
 
 Consultar não instala nem substitui as skills. Atualizar exige pedido do usuário e
 segue o canal de instalação existente. A instrução exige a consulta inicial; impor

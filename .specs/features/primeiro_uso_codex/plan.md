@@ -21,7 +21,7 @@ compartilhada. A escolha do diretório e a leitura do catálogo ficam no script
 canônico, acessível pelos testes de sessão e de distribuição.
 
 1. A instrução em `_SHARED/atualizacoes.md` (exists) orienta a chamada da skill na primeira tarefa e define o aviso para consulta indisponível.
-2. `_DESIGN_SYSTEM/scripts/check_updates.py` (exists) identifica a conversa e a instalação. Para a identidade Codex, consulta um marcador legado válido, se houver, e reserva novas tentativas em um diretório temporário privativo e estável entre processos do mesmo usuário.
+2. `_DESIGN_SYSTEM/scripts/check_updates.py` (exists) identifica a conversa e a instalação. Para a identidade Codex, consulta um marcador legado válido, se houver, e reserva novas tentativas em um diretório privativo na raiz temporária padrão do sistema. Se essa raiz estiver inacessível, tenta a área temporária disponível ao processo.
 3. `_DESIGN_SYSTEM/scripts/check_updates.py` (exists) lê o catálogo em cache dentro do prazo ou tenta a consulta remota permitida pelo ambiente. Atualiza o marcador e emite o resultado da primeira tentativa.
 4. `_TOOLS/sync_shared.py`, `_TOOLS/build_catalog.py` e `_TOOLS/build_dist.py` (exists) propagam a correção e o guia para as 14 skills e geram os pacotes correspondentes.
 
