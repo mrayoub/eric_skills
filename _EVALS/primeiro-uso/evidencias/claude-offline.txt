@@ -1,0 +1,16 @@
+Piloto primeiro uso - host claude - cenário offline
+
+## passo offline_1 (exit 0, 14.7 s, catálogo bloqueado=True)
+[system] init model=claude-opus-5-5
+[helper] executado: python3 "~/.claude/skills/esteira-eric/scripts/check_updates.py" --once-per-session --session-id "claude:conv-010b6157"
+         saída: Não foi possível ler o catálogo (URLError: <urlopen error [Errno 61] Connection refused>). Sem acesso ao repositório, defina GITHUB_TOKEN ou consulte quem mantém as skills.
+[resposta final] O próximo passo é levar o relatório 4D ao BP1 e, com o parecer em mãos, seguir para o `workshop-3e`, que transforma a alternativa priorizada no D4 em uma solução testável, com Test Cards.
+
+(Não consegui confirmar a versão das skills porque o catálogo recusou a conexão.)
+[cache] arquivos antes=3 depois=4
+[cache] novo: first-use/… estado=unavailable
+
+## passo offline_2 (exit 0, 6.2 s, catálogo bloqueado=True)
+[system] init model=claude-opus-5-5
+[resposta final] Depois do workshop 3E, use a `relatorio-3e` para consolidar os registros e a decisão de rota, e em seguida a `experimentacao-inovacao` para executar os Test Cards e chegar ao BP2 com Learning Cards.
+[cache] arquivos antes=4 depois=4

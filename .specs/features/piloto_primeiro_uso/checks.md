@@ -49,6 +49,6 @@ Proof: walk - examinar os resultados revisados, a trilha nativa e os motivos té
 
 - **Settled mid-build:** user: "pode usando o /tlc-spec-lean os 5 planos".
 - **Dispatched:** none.
-- **Boundary:** checks definidos; coleta pendente.
+- **Boundary:** coleta concluída em 01/12/2026; achado do Codex para plano separado.
 - **Abandoned:** none.
-- **Walked:** C2/C5: preflight.txt e registro.json examinados; Codex sem cache gravável no sandbox e Claude sem autenticação, 14 cenários blocked, zero pass/fail. Sem chamadas deste piloto e sem alteração de contas/hooks/pacotes/cache real. Limitação do helper também observada em trilha nativa suplementar do piloto comportamental; não é prova de frequência.
+- **Walked:** C2/C5: registro.json e evidencias/ revisados em 01/12/2026. Claude 7 pass; Codex 2 pass, 4 fail (PermissionError no sandbox padrão), compact blocked (exec sem compactação manual). Cache do usuário guardado e restaurado com o mesmo hash; contas, hooks, permissões e skills inalterados; evidências sanitizadas.

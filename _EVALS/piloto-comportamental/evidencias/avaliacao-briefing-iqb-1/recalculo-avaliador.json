@@ -1,0 +1,64 @@
+{
+  "scores": {
+    "clarity": {
+      "yes_count": 9,
+      "raw_score": 5,
+      "final_score": 5,
+      "label": "Excelente",
+      "veto_triggered": false,
+      "veto_item_id": "CLA-10",
+      "veto_max_score": 2
+    },
+    "evidence": {
+      "yes_count": 9,
+      "raw_score": 5,
+      "final_score": 5,
+      "label": "Excelente",
+      "veto_triggered": false,
+      "veto_item_id": "EVI-06",
+      "veto_max_score": 1
+    },
+    "outcomes": {
+      "yes_count": 9,
+      "raw_score": 5,
+      "final_score": 5,
+      "label": "Excelente",
+      "veto_triggered": false,
+      "veto_item_id": "OUT-10",
+      "veto_max_score": 2
+    },
+    "actionability": {
+      "yes_count": 9,
+      "raw_score": 5,
+      "final_score": 5,
+      "label": "Excelente",
+      "veto_triggered": false,
+      "veto_item_id": "ACT-10",
+      "veto_max_score": 2
+    }
+  },
+  "iqb_score": 5.0,
+  "classification": "Excelente",
+  "orientation": "Pronto para execucao",
+  "diagnosis": "IQB 5.0 (Excelente). O documento avaliado esta completo e bem fundamentado. Pontos fortes: Clareza, Evidencias, Resultados, Acionabilidade. Documento avaliado pronto para execução.",
+  "anti_clustering": {
+    "triggered": true,
+    "original_scores": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "span": 0,
+    "re_evaluation_notes": "Auditoria de agrupamento necessária (span=0 <= 1). As quatro dimensões ficaram a até 0 ponto(s) umas das outras. Higher dimensions: clarity, evidence, outcomes, actionability. Reexaminar manualmente cada evidência; não forçar dispersão artificial."
+  },
+  "span": 0,
+  "tags": {
+    "clarity": "info",
+    "evidence": "info",
+    "outcomes": "info",
+    "actionability": "info"
+  },
+  "status": "complete",
+  "rubric_version": "1.1.0-portable"
+}

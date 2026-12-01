@@ -1,0 +1,3 @@
+Caso não executado.
+Regra do roteiro: parar no primeiro erro técnico e não repetir.
+O caso anterior (relatorio-4d-1) atingiu o timeout de 300 s; nenhuma chamada foi feita para este caso.

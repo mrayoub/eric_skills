@@ -1,0 +1,6 @@
+Piloto primeiro uso - host codex - cenário repeat
+
+## passo repeat (exit 0, 7.1 s, catálogo bloqueado=False)
+[thread] started/resumed
+[mensagem] A próxima skill é `briefing-inovacao`, para estruturar a Entrevista Inicial de sete campos e, a partir dela, produzir o Briefing de uma página.
+[cache] arquivos antes=4 depois=4

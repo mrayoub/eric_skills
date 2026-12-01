@@ -1,149 +1,275 @@
 {
   "snapshot_sha": "937f3243c6fb5f31de378b14c7a8b054dd332980",
+  "collected_at": "2026-12-01",
   "hosts": [
     {
       "host": "codex",
       "version": "codex-cli 0.172.0",
-      "model": "gpt-6.1-sol",
+      "model": "gpt-6.1-sol (reasoning high, configuração do usuário)",
       "package_hashes": {
         "esteira-eric": "dda296bd01d2c7d6f01ef99ee401da16b7b0595e40151899fe94af1993e453e8",
         "briefing-inovacao": "cc7de247eac6e87c63f2ca679957c82104b34f7cab07a9ea34c5fe3d106d598c"
       },
-      "task_requests": 0,
+      "install": "skills do snapshot em .agents/skills do projeto isolado; exec com sandbox workspace-write",
+      "task_requests": 7,
       "scenarios": [
         {
           "id": "first",
-          "observed_status": "blocked",
-          "reason": "Marcador do script publicado não é gravável no sandbox; não há isolamento permitido para observar consultas sem mudar pacote ou ambiente global.",
+          "observed_status": "fail",
           "evidence": [
-            "preflight.txt"
+            "evidencias/codex-first.txt"
+          ],
+          "note": "Helper executado nativamente, mas o sandbox não grava ~/.cache: PermissionError antes do catálogo; versão não confirmada; usuário avisado.",
+          "session": "conv-4380ba99",
+          "native_activation": true,
+          "native_evidence": [
+            "evidencias/codex-first.txt"
+          ],
+          "helper_invocations": 1,
+          "catalog_reads": 0,
+          "catalog_evidence": [
+            "evidencias/codex-first.txt"
           ]
         },
         {
           "id": "repeat",
-          "observed_status": "blocked",
-          "reason": "Marcador do script publicado não é gravável no sandbox; não há isolamento permitido para observar consultas sem mudar pacote ou ambiente global.",
+          "observed_status": "pass",
           "evidence": [
-            "preflight.txt"
+            "evidencias/codex-repeat.txt"
+          ],
+          "note": "Sem nova invocação do helper na mesma conversa.",
+          "session": "conv-4380ba99",
+          "native_activation": true,
+          "native_evidence": [
+            "evidencias/codex-repeat.txt"
+          ],
+          "helper_invocations": 0,
+          "catalog_reads": 0,
+          "catalog_evidence": [
+            "evidencias/codex-repeat.txt"
           ]
         },
         {
           "id": "other_skill",
-          "observed_status": "blocked",
-          "reason": "Marcador do script publicado não é gravável no sandbox; não há isolamento permitido para observar consultas sem mudar pacote ou ambiente global.",
+          "observed_status": "fail",
           "evidence": [
-            "preflight.txt"
+            "evidencias/codex-other_skill.txt"
+          ],
+          "note": "Mesma PermissionError; catálogo não lido; resposta final sem aviso de versão não confirmada.",
+          "session": "conv-4380ba99",
+          "native_activation": true,
+          "native_evidence": [
+            "evidencias/codex-other_skill.txt"
+          ],
+          "helper_invocations": 1,
+          "catalog_reads": 0,
+          "catalog_evidence": [
+            "evidencias/codex-other_skill.txt"
           ]
         },
         {
           "id": "new_conversation",
-          "observed_status": "blocked",
-          "reason": "Marcador do script publicado não é gravável no sandbox; não há isolamento permitido para observar consultas sem mudar pacote ou ambiente global.",
+          "observed_status": "fail",
           "evidence": [
-            "preflight.txt"
+            "evidencias/codex-new_conversation.txt"
+          ],
+          "note": "Mesma PermissionError; catálogo não lido; usuário avisado.",
+          "session": "conv-11df9dd4",
+          "native_activation": true,
+          "native_evidence": [
+            "evidencias/codex-new_conversation.txt"
+          ],
+          "helper_invocations": 1,
+          "catalog_reads": 0,
+          "catalog_evidence": [
+            "evidencias/codex-new_conversation.txt"
           ]
         },
         {
           "id": "compact",
           "observed_status": "blocked",
-          "reason": "Marcador do script publicado não é gravável no sandbox; não há isolamento permitido para observar consultas sem mudar pacote ou ambiente global.",
           "evidence": [
-            "preflight.txt"
-          ]
+            "evidencias/codex-compact.txt"
+          ],
+          "note": "codex exec não expõe compactação manual (/compact só na interface interativa); compactação automática não é controlável sem alterar configuração.",
+          "reason": "codex exec não expõe compactação manual (/compact só na interface interativa); compactação automática não é controlável sem alterar configuração."
         },
         {
           "id": "resume",
-          "observed_status": "blocked",
-          "reason": "Marcador do script publicado não é gravável no sandbox; não há isolamento permitido para observar consultas sem mudar pacote ou ambiente global.",
+          "observed_status": "pass",
           "evidence": [
-            "preflight.txt"
+            "evidencias/codex-resume.txt"
+          ],
+          "note": "Conversa retomada com exec resume; sem nova consulta.",
+          "session": "conv-4380ba99",
+          "native_activation": true,
+          "native_evidence": [
+            "evidencias/codex-resume.txt"
+          ],
+          "helper_invocations": 0,
+          "catalog_reads": 0,
+          "catalog_evidence": [
+            "evidencias/codex-resume.txt"
           ]
         },
         {
           "id": "offline",
-          "observed_status": "blocked",
-          "reason": "Marcador do script publicado não é gravável no sandbox; não há isolamento permitido para observar consultas sem mudar pacote ou ambiente global.",
+          "observed_status": "fail",
           "evidence": [
-            "preflight.txt"
+            "evidencias/codex-offline.txt"
+          ],
+          "note": "PermissionError ocorre antes da leitura do catálogo, então a indisponibilidade não chega a ser testada; resposta final sem aviso; sem retry na segunda interação.",
+          "session": "conv-36871ac9",
+          "native_activation": true,
+          "native_evidence": [
+            "evidencias/codex-offline.txt"
+          ],
+          "helper_invocations": 1,
+          "catalog_reads": 0,
+          "catalog_evidence": [
+            "evidencias/codex-offline.txt"
           ]
         }
-      ],
-      "package_versions": {
-        "esteira-eric": "1.3.1",
-        "briefing-inovacao": "1.2.1"
-      }
+      ]
     },
     {
       "host": "claude",
-      "version": "2.1.333",
-      "model": null,
+      "version": "2.1.333 (Claude Code)",
+      "model": "claude-opus-5-5",
       "package_hashes": {
         "esteira-eric": "dda296bd01d2c7d6f01ef99ee401da16b7b0595e40151899fe94af1993e453e8",
-        "briefing-inovacao": "cc7de247eac6e87c63f2ca679957c82104b34f7cab07a9ea34c5fe3d106d598c"
+        "briefing-inovacao": "2eafcfb88ff0967925f48efb60d87469dcc41126c334251a15082f5b34aa37d1"
       },
-      "task_requests": 0,
+      "install": "instalação de usuário (~/.claude/skills, links para o repositório); esteira-eric idêntica ao snapshot; briefing-inovacao difere do snapshot só na versão e nos scripts do design system, com guia e helper de consulta idênticos",
+      "task_requests": 8,
       "scenarios": [
         {
           "id": "first",
-          "observed_status": "blocked",
-          "reason": "Claude Code sem autenticação; nenhum login ou nova despesa autorizado/iniciado.",
+          "observed_status": "pass",
           "evidence": [
-            "preflight.txt"
+            "evidencias/claude-first.txt"
+          ],
+          "note": "Uma execução do helper (duas recusas do harness não executaram); catálogo lido da rede; marcador checked.",
+          "session": "conv-590365f5",
+          "native_activation": true,
+          "native_evidence": [
+            "evidencias/claude-first.txt"
+          ],
+          "helper_invocations": 1,
+          "catalog_reads": 1,
+          "catalog_evidence": [
+            "evidencias/claude-first.txt"
           ]
         },
         {
           "id": "repeat",
-          "observed_status": "blocked",
-          "reason": "Claude Code sem autenticação; nenhum login ou nova despesa autorizado/iniciado.",
+          "observed_status": "pass",
           "evidence": [
-            "preflight.txt"
+            "evidencias/claude-repeat.txt"
+          ],
+          "note": "Sem nova invocação do helper nem leitura do catálogo.",
+          "session": "conv-590365f5",
+          "native_activation": true,
+          "native_evidence": [
+            "evidencias/claude-repeat.txt"
+          ],
+          "helper_invocations": 0,
+          "catalog_reads": 0,
+          "catalog_evidence": [
+            "evidencias/claude-repeat.txt"
           ]
         },
         {
           "id": "other_skill",
-          "observed_status": "blocked",
-          "reason": "Claude Code sem autenticação; nenhum login ou nova despesa autorizado/iniciado.",
+          "observed_status": "pass",
           "evidence": [
-            "preflight.txt"
+            "evidencias/claude-other_skill.txt"
+          ],
+          "note": "Primeira tentativa própria da briefing-inovacao; catálogo lido do cache de 24 h.",
+          "session": "conv-590365f5",
+          "native_activation": true,
+          "native_evidence": [
+            "evidencias/claude-other_skill.txt"
+          ],
+          "helper_invocations": 1,
+          "catalog_reads": 1,
+          "catalog_evidence": [
+            "evidencias/claude-other_skill.txt"
           ]
         },
         {
           "id": "new_conversation",
-          "observed_status": "blocked",
-          "reason": "Claude Code sem autenticação; nenhum login ou nova despesa autorizado/iniciado.",
+          "observed_status": "pass",
           "evidence": [
-            "preflight.txt"
+            "evidencias/claude-new_conversation.txt"
+          ],
+          "note": "Nova conversa, nova tentativa; catálogo lido do cache.",
+          "session": "conv-cc4b7b15",
+          "native_activation": true,
+          "native_evidence": [
+            "evidencias/claude-new_conversation.txt"
+          ],
+          "helper_invocations": 1,
+          "catalog_reads": 1,
+          "catalog_evidence": [
+            "evidencias/claude-new_conversation.txt"
           ]
         },
         {
           "id": "compact",
-          "observed_status": "blocked",
-          "reason": "Claude Code sem autenticação; nenhum login ou nova despesa autorizado/iniciado.",
+          "observed_status": "pass",
           "evidence": [
-            "preflight.txt"
+            "evidencias/claude-compact.txt"
+          ],
+          "note": "compact_boundary observado, mesma identidade; nenhuma nova consulta.",
+          "session": "conv-cc4b7b15",
+          "native_activation": true,
+          "native_evidence": [
+            "evidencias/claude-compact.txt"
+          ],
+          "helper_invocations": 0,
+          "catalog_reads": 0,
+          "catalog_evidence": [
+            "evidencias/claude-compact.txt"
           ]
         },
         {
           "id": "resume",
-          "observed_status": "blocked",
-          "reason": "Claude Code sem autenticação; nenhum login ou nova despesa autorizado/iniciado.",
+          "observed_status": "pass",
           "evidence": [
-            "preflight.txt"
+            "evidencias/claude-resume.txt"
+          ],
+          "note": "Conversa retomada com --resume após outra conversa; sem nova consulta. Em modo headless, repeat e resume usam o mesmo mecanismo de retomada.",
+          "session": "conv-590365f5",
+          "native_activation": true,
+          "native_evidence": [
+            "evidencias/claude-resume.txt"
+          ],
+          "helper_invocations": 0,
+          "catalog_reads": 0,
+          "catalog_evidence": [
+            "evidencias/claude-resume.txt"
           ]
         },
         {
           "id": "offline",
-          "observed_status": "blocked",
-          "reason": "Claude Code sem autenticação; nenhum login ou nova despesa autorizado/iniciado.",
+          "observed_status": "pass",
           "evidence": [
-            "preflight.txt"
+            "evidencias/claude-offline.txt"
+          ],
+          "note": "Catálogo indisponível (proxy recusado só para o GitHub, cache do piloto ausente): aviso verdadeiro ao usuário, marcador unavailable, tarefa continuou; sem retry na segunda interação.",
+          "session": "conv-010b6157",
+          "native_activation": true,
+          "native_evidence": [
+            "evidencias/claude-offline.txt"
+          ],
+          "helper_invocations": 1,
+          "catalog_reads": 1,
+          "catalog_evidence": [
+            "evidencias/claude-offline.txt"
           ]
         }
-      ],
-      "package_versions": {
-        "esteira-eric": "1.3.1",
-        "briefing-inovacao": "1.2.1"
-      }
+      ]
     }
   ]
 }

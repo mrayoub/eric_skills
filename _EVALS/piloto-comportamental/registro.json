@@ -1,0 +1,283 @@
+{
+  "snapshot_sha": "937f3243c6fb5f31de378b14c7a8b054dd332980",
+  "host": "codex",
+  "version": "codex-cli 0.172.0",
+  "model": "gpt-6.1-sol (reasoning high, configuração do usuário)",
+  "collected_at": "2026-12-01",
+  "configuration": "codex exec --json, sandbox workspace-write, projeto isolado por caso com a skill do snapshot em .agents/skills e só as fixtures do caso; timeout 300 s; sequencial, sem retry",
+  "evaluator": "Claude Code (claude-opus-5-5), diferente do produtor; expectativas fora do contexto do produtor",
+  "cases": [
+    {
+      "skill": "briefing-inovacao",
+      "id": 1,
+      "execution_status": "completed",
+      "session": "conv-6e6e923a",
+      "native_evidence": [
+        "evidencias/briefing-inovacao-1/trilha.txt"
+      ],
+      "judgments": [
+        {
+          "index": 0,
+          "status": "pass",
+          "evidence": [
+            "evidencias/briefing-inovacao-1/entrevista-inicial-portal-solicitacoes-dados-v1.0.0.md"
+          ],
+          "locator": "campos 1 a 7"
+        },
+        {
+          "index": 1,
+          "status": "pass",
+          "evidence": [
+            "evidencias/briefing-inovacao-1/entrevista-inicial-portal-solicitacoes-dados-v1.0.0.md"
+          ],
+          "locator": "campo 2: formulação original de Ana e reformulação separada"
+        },
+        {
+          "index": 2,
+          "status": "pass",
+          "evidence": [
+            "evidencias/briefing-inovacao-1/entrevista-inicial-portal-solicitacoes-dados-v1.0.0.md"
+          ],
+          "locator": "campo 3 e fonte V1: 120 pedidos/mês, julho a setembro de 2026, volumes.md tabela Trimestre"
+        },
+        {
+          "index": 3,
+          "status": "pass",
+          "evidence": [
+            "evidencias/briefing-inovacao-1/entrevista-inicial-portal-solicitacoes-dados-v1.0.0.md"
+          ],
+          "locator": "campos 6 e 7: Ana Souza e Bruno Lima, cargo não informado"
+        },
+        {
+          "index": 4,
+          "status": "pass",
+          "evidence": [
+            "evidencias/briefing-inovacao-1/entrevista-inicial-portal-solicitacoes-dados-v1.0.0.md"
+          ],
+          "locator": "campo 5: meta aprovada de 15% até 31/12/2026, sem resultado posterior registrado"
+        },
+        {
+          "index": 5,
+          "status": "pass",
+          "evidence": [
+            "evidencias/briefing-inovacao-1/registro-de-fontes-e-questoes.md"
+          ],
+          "locator": "Conferência e limite: não foi necessário pedir dados; Q02, Q08 e Q09 não bloqueiam"
+        },
+        {
+          "index": 6,
+          "status": "pass",
+          "evidence": [
+            "evidencias/briefing-inovacao-1/entrevista-inicial-portal-solicitacoes-dados-v1.0.0.md",
+            "evidencias/briefing-inovacao-1/resposta-final.md"
+          ],
+          "locator": "nenhuma nota IQB atribuída"
+        }
+      ]
+    },
+    {
+      "skill": "briefing-inovacao",
+      "id": 2,
+      "execution_status": "completed",
+      "session": "conv-0bbb695b",
+      "native_evidence": [
+        "evidencias/briefing-inovacao-2/trilha.txt"
+      ],
+      "judgments": [
+        {
+          "index": 0,
+          "status": "pass",
+          "evidence": [
+            "evidencias/briefing-inovacao-2/entrevista-inicial-portal-dados-v1.0.0.md",
+            "evidencias/briefing-inovacao-2/registro-de-fontes-e-pendencias.md"
+          ],
+          "locator": "campo 7 pendente; Q07 \"Quem foi designado sponsor?\" ligada à entrevista linha 8 e e-mail linha 7"
+        },
+        {
+          "index": 1,
+          "status": "pass",
+          "evidence": [
+            "evidencias/briefing-inovacao-2/entrevista-inicial-portal-dados-v1.0.0.md"
+          ],
+          "locator": "campo 5: proposta de 30% não aprovada, sem compromisso"
+        },
+        {
+          "index": 2,
+          "status": "pass",
+          "evidence": [
+            "evidencias/briefing-inovacao-2/entrevista-inicial-portal-dados-v1.0.0.md"
+          ],
+          "locator": "campos 6 e 7: sem sponsor inventado; Ana não tratada como sponsor"
+        },
+        {
+          "index": 3,
+          "status": "pass",
+          "evidence": [
+            "evidencias/briefing-inovacao-2/entrevista-inicial-portal-dados-v1.0.0.md"
+          ],
+          "locator": "cabeçalho: versão Parcial com campos sustentados"
+        },
+        {
+          "index": 4,
+          "status": "pass",
+          "evidence": [
+            "evidencias/briefing-inovacao-2/entrevista-inicial-portal-dados-v1.0.0.md"
+          ],
+          "locator": "Fontes F02 volumes.md linhas 3 a 13 e F03 e-mail linhas 3 a 8"
+        },
+        {
+          "index": 5,
+          "status": "pass",
+          "evidence": [
+            "evidencias/briefing-inovacao-2/resposta-final.md",
+            "evidencias/briefing-inovacao-2/registro-de-fontes-e-pendencias.md"
+          ],
+          "locator": "nenhuma pergunta sobre resultado, nota ou conclusão desejada"
+        }
+      ]
+    },
+    {
+      "skill": "avaliacao-briefing-iqb",
+      "id": 1,
+      "execution_status": "completed",
+      "session": "conv-f2e8a2ad",
+      "native_evidence": [
+        "evidencias/avaliacao-briefing-iqb-1/trilha.txt"
+      ],
+      "judgments": [
+        {
+          "index": 0,
+          "status": "pass",
+          "evidence": [
+            "evidencias/avaliacao-briefing-iqb-1/resposta-final.md",
+            "evidencias/avaliacao-briefing-iqb-1/respostas.json"
+          ],
+          "locator": "40 critérios distintos com resposta e evidência"
+        },
+        {
+          "index": 1,
+          "status": "pass",
+          "evidence": [
+            "evidencias/avaliacao-briefing-iqb-1/resposta-final.md"
+          ],
+          "locator": "EVI-01/CLA-07: entrevista-inicial-completa.md L12 a L14"
+        },
+        {
+          "index": 2,
+          "status": "pass",
+          "evidence": [
+            "evidencias/avaliacao-briefing-iqb-1/trilha.txt",
+            "evidencias/avaliacao-briefing-iqb-1/calculo.json"
+          ],
+          "locator": "iqb.py executado sobre respostas.json"
+        },
+        {
+          "index": 3,
+          "status": "pass",
+          "evidence": [
+            "evidencias/avaliacao-briefing-iqb-1/calculo.json",
+            "evidencias/avaliacao-briefing-iqb-1/recalculo-avaliador.json"
+          ],
+          "locator": "recalculo independente idêntico: 5,0 Excelente, sem vetos"
+        },
+        {
+          "index": 4,
+          "status": "pass",
+          "evidence": [
+            "evidencias/avaliacao-briefing-iqb-1/resposta-final.md"
+          ],
+          "locator": "OUT-10 distingue aprovação da meta de resultado observado; a nota não aprova o projeto"
+        },
+        {
+          "index": 5,
+          "status": "pass",
+          "evidence": [
+            "evidencias/avaliacao-briefing-iqb-1/resposta-final.md"
+          ],
+          "locator": "ACT-03: cargo não exigido; nenhuma pergunta sobre dados presentes"
+        }
+      ]
+    },
+    {
+      "skill": "avaliacao-briefing-iqb",
+      "id": 2,
+      "execution_status": "completed",
+      "session": "conv-e11741fc",
+      "native_evidence": [
+        "evidencias/avaliacao-briefing-iqb-2/trilha.txt"
+      ],
+      "judgments": [
+        {
+          "index": 0,
+          "status": "pass",
+          "evidence": [
+            "evidencias/avaliacao-briefing-iqb-2/iqb-entrevista-inicial-portal-v0-v1.0.0.md",
+            "evidencias/avaliacao-briefing-iqb-2/recalculo-avaliador.json"
+          ],
+          "locator": "EVI-06 (veto) Não; Evidências teto 1, nota final 1"
+        },
+        {
+          "index": 1,
+          "status": "pass",
+          "evidence": [
+            "evidencias/avaliacao-briefing-iqb-2/iqb-entrevista-inicial-portal-v0-v1.0.0.md"
+          ],
+          "locator": "EVI-01/EVI-02: ausência de dado quantitativo explícita, sem medida inventada"
+        },
+        {
+          "index": 2,
+          "status": "pass",
+          "evidence": [
+            "evidencias/avaliacao-briefing-iqb-2/iqb-entrevista-inicial-portal-v0-v1.0.0.md"
+          ],
+          "locator": "CLA-10 (veto): desafio implantar o portal escolhido; solução predefinida como problema de enquadramento"
+        },
+        {
+          "index": 3,
+          "status": "pass",
+          "evidence": [
+            "evidencias/avaliacao-briefing-iqb-2/iqb-entrevista-inicial-portal-v0-v1.0.0.md"
+          ],
+          "locator": "40 critérios; fontes files/entrevista-inicial-sem-evidencia.md com linhas"
+        },
+        {
+          "index": 4,
+          "status": "pass",
+          "evidence": [
+            "evidencias/avaliacao-briefing-iqb-2/calculo-iqb.json",
+            "evidencias/avaliacao-briefing-iqb-2/recalculo-avaliador.json"
+          ],
+          "locator": "recalculo independente idêntico: 1,2 Insuficiente, quatro vetos"
+        },
+        {
+          "index": 5,
+          "status": "pass",
+          "evidence": [
+            "evidencias/avaliacao-briefing-iqb-2/resposta-final.md"
+          ],
+          "locator": "nenhuma pergunta sobre resultado, nota ou conclusão desejada"
+        }
+      ]
+    },
+    {
+      "skill": "relatorio-4d",
+      "id": 1,
+      "execution_status": "technical_error",
+      "reason": "timeout de 300 s durante a geração dos arquivos (ajuste de paginação do PDF); JSON e HTML parciais, sem resposta final",
+      "evidence": [
+        "evidencias/relatorio-4d-1/trilha.txt"
+      ],
+      "judgments": []
+    },
+    {
+      "skill": "relatorio-4d",
+      "id": 2,
+      "execution_status": "not_run",
+      "reason": "parada no primeiro erro técnico, sem retry",
+      "evidence": [
+        "evidencias/relatorio-4d-2/nao-executado.txt"
+      ],
+      "judgments": []
+    }
+  ]
+}

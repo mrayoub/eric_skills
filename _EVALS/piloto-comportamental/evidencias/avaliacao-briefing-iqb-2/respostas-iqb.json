@@ -1,0 +1,290 @@
+{
+  "clarity": [
+    {
+      "criterion_id": "CLA-01",
+      "answer": true,
+      "evidence": "Identifica agentes como grupo afetado (linha 8). O critério não exige nome individual nem segmentação adicional; a necessidade desse grupo continua sem comprovação.",
+      "evidence_source": "initial_interview",
+      "citation_id": "problem"
+    },
+    {
+      "criterion_id": "CLA-02",
+      "answer": false,
+      "evidence": "Não delimita uma dificuldade atual coerente; apresenta a suposição de precisar de um portal (linhas 8 e 9).",
+      "evidence_source": "initial_interview",
+      "citation_id": "problem"
+    },
+    {
+      "criterion_id": "CLA-03",
+      "answer": false,
+      "evidence": "Admite escolha antes de investigar necessidades, mas não distingue sintomas de causas nem declara explicitamente causas a investigar (linha 15).",
+      "evidence_source": "initial_interview",
+      "citation_id": "limits"
+    },
+    {
+      "criterion_id": "CLA-04",
+      "answer": false,
+      "evidence": "O título e a área não descrevem processo, momento ou situação de ocorrência da dificuldade (linhas 3 a 9).",
+      "evidence_source": "initial_interview",
+      "citation_id": "doc"
+    },
+    {
+      "criterion_id": "CLA-05",
+      "answer": false,
+      "evidence": "Uma pessoa externa entende a ferramenta desejada, mas não encontra descrição da situação problemática (linhas 8 e 9).",
+      "evidence_source": "initial_interview",
+      "citation_id": "problem"
+    },
+    {
+      "criterion_id": "CLA-06",
+      "answer": false,
+      "evidence": "A formulação se centra na necessidade suposta de uma ferramenta, sem necessidade ou impacto descritos (linha 8).",
+      "evidence_source": "initial_interview",
+      "citation_id": "problem"
+    },
+    {
+      "criterion_id": "CLA-07",
+      "answer": false,
+      "evidence": "O documento declara ausência de quantidade, tempo e frequência; não dimensiona o problema (linha 9).",
+      "evidence_source": "initial_interview",
+      "citation_id": "problem"
+    },
+    {
+      "criterion_id": "CLA-08",
+      "answer": false,
+      "evidence": "Não registra tentativas anteriores de resolver a dificuldade nem declara que nenhuma tentativa ocorreu. Não entrevistar pessoas não equivale a informar histórico de tentativas (linhas 1 a 16).",
+      "evidence_source": "initial_interview",
+      "citation_id": "doc"
+    },
+    {
+      "criterion_id": "CLA-09",
+      "answer": false,
+      "evidence": "Faltam contexto de ocorrência e impactos; o texto afirma não haver exemplo verificável (linhas 8 e 9).",
+      "evidence_source": "initial_interview",
+      "citation_id": "problem"
+    },
+    {
+      "criterion_id": "CLA-10",
+      "answer": false,
+      "evidence": "Veto: o desafio é implantar o portal escolhido. A seção Problema repete a solução suposta sem uma dificuldade real compreensível (linha 6, corroborada pelas linhas 8 e 15).",
+      "evidence_source": "initial_interview",
+      "citation_id": "hmw"
+    }
+  ],
+  "evidence": [
+    {
+      "criterion_id": "EVI-01",
+      "answer": false,
+      "evidence": "Não há dado quantitativo do problema; a ausência de quantidade, tempo, frequência e custo é explícita (linha 9). Data e versão do documento não contam como dados do problema.",
+      "evidence_source": "initial_interview",
+      "citation_id": "problem"
+    },
+    {
+      "criterion_id": "EVI-02",
+      "answer": false,
+      "evidence": "Não há dado quantitativo nem fonte desse dado (linha 9). A autoria da entrevista não substitui fonte de medição.",
+      "evidence_source": "initial_interview",
+      "citation_id": "problem"
+    },
+    {
+      "criterion_id": "EVI-03",
+      "answer": false,
+      "evidence": "Não há relato de pessoa afetada, depoimento ou observação de ocorrência; o documento declara que ninguém foi entrevistado ou observado (linha 8).",
+      "evidence_source": "initial_interview",
+      "citation_id": "problem"
+    },
+    {
+      "criterion_id": "EVI-04",
+      "answer": false,
+      "evidence": "Não apresenta evidência específica de ocorrência da dificuldade (linhas 8 e 9).",
+      "evidence_source": "initial_interview",
+      "citation_id": "problem"
+    },
+    {
+      "criterion_id": "EVI-05",
+      "answer": false,
+      "evidence": "Não há evidência de urgência, perda ou risco; desejar modernização não demonstra prioridade (linhas 1 a 16).",
+      "evidence_source": "initial_interview",
+      "citation_id": "doc"
+    },
+    {
+      "criterion_id": "EVI-06",
+      "answer": false,
+      "evidence": "Veto: a ausência de evidência de ocorrência é declarada explicitamente (linha 15).",
+      "evidence_source": "initial_interview",
+      "citation_id": "limits"
+    },
+    {
+      "criterion_id": "EVI-07",
+      "answer": false,
+      "evidence": "Não há combinação de fontes ou perspectivas sobre o problema (linhas 8 e 9).",
+      "evidence_source": "initial_interview",
+      "citation_id": "problem"
+    },
+    {
+      "criterion_id": "EVI-08",
+      "answer": false,
+      "evidence": "Não há período de dados ou observações do problema. A data de redação na linha 4 não é período de evidência (linhas 1 a 16).",
+      "evidence_source": "initial_interview",
+      "citation_id": "doc"
+    },
+    {
+      "criterion_id": "EVI-09",
+      "answer": false,
+      "evidence": "Não há impacto financeiro ou operacional mensurável; custo e tempo estão explicitamente ausentes (linha 9).",
+      "evidence_source": "initial_interview",
+      "citation_id": "problem"
+    },
+    {
+      "criterion_id": "EVI-10",
+      "answer": false,
+      "evidence": "O desejo de modernizar não vem acompanhado de evidência capaz de justificar a prioridade (linha 11; ausência confirmada na linha 15).",
+      "evidence_source": "initial_interview",
+      "citation_id": "outcome"
+    }
+  ],
+  "outcomes": [
+    {
+      "criterion_id": "OUT-01",
+      "answer": false,
+      "evidence": "Descreve a entrega do portal; modernizar não define mudança observável para pessoas ou operação (linha 11).",
+      "evidence_source": "initial_interview",
+      "citation_id": "outcome"
+    },
+    {
+      "criterion_id": "OUT-02",
+      "answer": false,
+      "evidence": "Não há meta quantificada de resultado (linhas 10 e 11).",
+      "evidence_source": "initial_interview",
+      "citation_id": "outcome"
+    },
+    {
+      "criterion_id": "OUT-03",
+      "answer": false,
+      "evidence": "Prazo explicitamente não definido; não há horizonte de verificação (linha 16).",
+      "evidence_source": "initial_interview",
+      "citation_id": "limits"
+    },
+    {
+      "criterion_id": "OUT-04",
+      "answer": false,
+      "evidence": "Não define sucesso objetivo da mudança esperada. Conferir a existência do portal apenas verificaria uma entrega (linha 11).",
+      "evidence_source": "initial_interview",
+      "citation_id": "outcome"
+    },
+    {
+      "criterion_id": "OUT-05",
+      "answer": false,
+      "evidence": "Modernizar a área não identifica uma prioridade ou estratégia declarada à qual um resultado esteja vinculado (linha 11).",
+      "evidence_source": "initial_interview",
+      "citation_id": "outcome"
+    },
+    {
+      "criterion_id": "OUT-06",
+      "answer": false,
+      "evidence": "Não explica como a situação das pessoas ou da operação mudará após a resolução (linha 11).",
+      "evidence_source": "initial_interview",
+      "citation_id": "outcome"
+    },
+    {
+      "criterion_id": "OUT-07",
+      "answer": false,
+      "evidence": "Não diferencia um resultado esperado de requisitos ou funcionalidades; há somente portal, formulário e painel (linha 11).",
+      "evidence_source": "initial_interview",
+      "citation_id": "outcome"
+    },
+    {
+      "criterion_id": "OUT-08",
+      "answer": false,
+      "evidence": "Não há premissas ou restrições suficientes para avaliar viabilidade; prazo e recursos indefinidos não satisfazem este critério de suficiência (linhas 15 e 16).",
+      "evidence_source": "initial_interview",
+      "citation_id": "limits"
+    },
+    {
+      "criterion_id": "OUT-09",
+      "answer": false,
+      "evidence": "Não há indicador, situação inicial medida ou método de verificação do resultado principal (linhas 10 e 11).",
+      "evidence_source": "initial_interview",
+      "citation_id": "outcome"
+    },
+    {
+      "criterion_id": "OUT-10",
+      "answer": false,
+      "evidence": "Veto: nenhum resultado definido além da entrega do portal e de suas funcionalidades; modernizar permanece vago (linha 11).",
+      "evidence_source": "initial_interview",
+      "citation_id": "outcome"
+    }
+  ],
+  "actionability": [
+    {
+      "criterion_id": "ACT-01",
+      "answer": false,
+      "evidence": "Uma equipe externa não encontra situação problemática, contexto e resultado que permitam compreender o desafio sem esclarecimentos (linhas 6 a 11).",
+      "evidence_source": "initial_interview",
+      "citation_id": "doc"
+    },
+    {
+      "criterion_id": "ACT-02",
+      "answer": true,
+      "evidence": "Responsável identificada pelo nome: Ana Souza (linha 13). Cargo não é exigido.",
+      "evidence_source": "initial_interview",
+      "citation_id": "people"
+    },
+    {
+      "criterion_id": "ACT-03",
+      "answer": true,
+      "evidence": "Sponsor identificado pelo nome: Bruno Lima (linha 13). Cargo não é exigido.",
+      "evidence_source": "initial_interview",
+      "citation_id": "people"
+    },
+    {
+      "criterion_id": "ACT-04",
+      "answer": true,
+      "evidence": "Declara prazo ainda não definido (linha 16). O critério aceita registro explícito de restrições pendentes.",
+      "evidence_source": "initial_interview",
+      "citation_id": "limits"
+    },
+    {
+      "criterion_id": "ACT-05",
+      "answer": false,
+      "evidence": "A lista portal, formulário e painel não explicita o que está dentro e fora do escopo (linhas 1 a 16).",
+      "evidence_source": "initial_interview",
+      "citation_id": "doc"
+    },
+    {
+      "criterion_id": "ACT-06",
+      "answer": true,
+      "evidence": "Registra recursos como não definidos (linha 16), tornando explícita a necessidade de defini-los.",
+      "evidence_source": "initial_interview",
+      "citation_id": "limits"
+    },
+    {
+      "criterion_id": "ACT-07",
+      "answer": false,
+      "evidence": "Não identifica dependências ou condições para começar; admitir ausência de investigação não estabelece uma condição de início (linhas 1 a 16).",
+      "evidence_source": "initial_interview",
+      "citation_id": "doc"
+    },
+    {
+      "criterion_id": "ACT-08",
+      "answer": true,
+      "evidence": "Reconhece como pendente o nível de autonomia da equipe: autonomia não definida (linha 16).",
+      "evidence_source": "initial_interview",
+      "citation_id": "limits"
+    },
+    {
+      "criterion_id": "ACT-09",
+      "answer": true,
+      "evidence": "Os sete campos são identificáveis: título e HMW (linha 6), problema (linhas 8 e 9), relevância e resultado (linha 11), responsável e sponsor (linha 13). A identificação estrutural não comprova qualidade do conteúdo.",
+      "evidence_source": "initial_interview",
+      "citation_id": "doc"
+    },
+    {
+      "criterion_id": "ACT-10",
+      "answer": false,
+      "evidence": "Veto: há um grupo mencionado, mas falta um problema compreensível desse grupo; uma suposta necessidade de portal não atende ao mínimo para descoberta (linhas 8 e 9).",
+      "evidence_source": "initial_interview",
+      "citation_id": "problem"
+    }
+  ]
+}

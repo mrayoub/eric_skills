@@ -1,11 +1,6 @@
-Preparo em 01/12/2026, sem chamadas de modelo adicionais para este piloto.
-Codex: disponível e autenticado via ChatGPT. Skill nativa e helper observados em execução
-suplementar do piloto comportamental, com retorno: Não foi possível usar o registro de
-sessão (PermissionError). A versão não foi confirmada; a tarefa pode continuar.
-O script publicado grava marcadores no cache do usuário. O sandbox do projeto temporário
-não permite essa escrita; isolar esse cache exigiria mudar o ambiente global ou o pacote.
-Não se ampliaram permissões nem se alterou HOME, conta, hook ou skill para fazer passar.
-Logo não há consulta ao catálogo observável nem base para medir sua frequência neste recorte.
-Claude Code: 2.1.333, auth status indicou loggedIn=false, authMethod=none,
-apiProvider=firstParty, subscriptionType=null. Nenhum login, chave ou chamada foi iniciado.
-Os cenários seguintes permanecem bloqueados pela mesma pré-condição, não são aprovados.
+Preparo em 01/12/2026, coleta executada no mesmo dia com autorização do usuário.
+Codex: codex-cli 0.172.0, conta ChatGPT existente, skills do snapshot em .agents/skills
+de projeto isolado, exec com sandbox workspace-write.
+Claude Code: 2.1.333 autenticado (claude.ai) fora de sandbox; o registro anterior de
+"não autenticado" veio do ambiente isolado de quem coletava, não da máquina do usuário.
+Cache ~/.cache/eric-skills guardado antes e restaurado depois com o mesmo hash.

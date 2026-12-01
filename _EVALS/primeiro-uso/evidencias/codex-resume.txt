@@ -1,0 +1,6 @@
+Piloto primeiro uso - host codex - cenário resume
+
+## passo resume (exit 0, 8.9 s, catálogo bloqueado=False)
+[thread] started/resumed
+[mensagem] O workshop 4D fica na etapa 3, Aprofundar o problema ou oportunidade, antes do BP1, que avalia se o desafio está estruturado.
+[cache] arquivos antes=4 depois=4
