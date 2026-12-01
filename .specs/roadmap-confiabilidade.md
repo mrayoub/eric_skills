@@ -10,11 +10,11 @@ original: deduplicação do design system, por exemplo, não integra esta rodada
 
 | Item | Plano | Estado | Resultado esperado |
 | --- | --- | --- | --- |
-| 1 | [Primeiro uso nos aplicativos reais](features/piloto_primeiro_uso/plan.md) | Proposto | Evidência de consulta por skill/conversa no Codex e Claude Code. |
-| 2 | [Apuração dos votos D4/C5](features/apuracao_votos/plan.md) | Proposto | Créditos reconciliados e tabela vinculada ao registro, com lacunas explícitas. |
-| 3 | [Piloto comportamental](features/piloto_evals_comportamentais/plan.md) | Proposto | Seis casos existentes no Codex, com erros técnicos separados dos comportamentais. |
-| 4 | [Consistência entre plano e cards](features/consistencia_cards/plan.md) | Proposto | Conferência explícita de IDs/versões, preservando conjuntos parciais e cards isolados. |
-| 5 | [Orientações operacionais](features/orientacoes_operacionais/plan.md) | Proposto | Destinos atuais nos blueprints Mural e mapa título→section_key do scorecard. |
+| 1 | [Primeiro uso nos aplicativos reais](features/piloto_primeiro_uso/plan.md) | Coletado: 14 cenários `blocked` (sandbox do Codex) | Evidência de consulta por skill/conversa no Codex e Claude Code. |
+| 2 | [Apuração dos votos D4/C5](features/apuracao_votos/plan.md) | Concluído e verificado (gate 0 erros) | Créditos reconciliados e tabela vinculada ao registro, com lacunas explícitas. |
+| 3 | [Piloto comportamental](features/piloto_evals_comportamentais/plan.md) | Ferramental pronto; coleta pendente | Seis casos existentes no Codex, com erros técnicos separados dos comportamentais. |
+| 4 | [Consistência entre plano e cards](features/consistencia_cards/plan.md) | Concluído e verificado (gate 0 erros) | Conferência explícita de IDs/versões, preservando conjuntos parciais e cards isolados. |
+| 5 | [Orientações operacionais](features/orientacoes_operacionais/plan.md) | Concluído e verificado (gate 0 erros) | Destinos atuais nos blueprints Mural e mapa título→section_key do scorecard. |
 | 6 | Exemplos metodológicos completos 4D/3E | **Pausado pelo usuário** | Retomar somente mediante instrução explícita; sem plano ou execução nesta rodada. |
 
 Os pilotos 1 e 3 devem usar o snapshot congelado para medir a distribuição anterior
@@ -37,3 +37,11 @@ Fixtures técnicas mínimas dos itens 2/4 não substituem nem retomam os exemplo
 
 Próxima etapa: revisão humana dos planos; após aprovação, congelar checks, implementar
 e submeter cada feature à verificação independente, commits, push e merge com os CIs padrão.
+
+## Situação em 01/12/2026
+
+Itens 2, 4 e 5 implementados, com verificação independente e achados fechados em
+`5b91c49`. Item 1 registrado como bloqueado no sandbox do Codex; fora dele, o Claude Code
+deste computador está autenticado, então uma nova coleta é viável e depende de decisão do
+usuário (consome franquia). Item 3 tem manifesto fixado no snapshot `937f324` e aguarda
+a coleta das seis execuções no Codex. Item 6 permanece pausado.
