@@ -38,9 +38,10 @@ repetições da mesma combinação de conversa e instalação saem silenciosamen
 ler o catálogo nem repetir o aviso. Isso também vale se a primeira tentativa falhar.
 
 O registro local distingue tentativa iniciada, consulta concluída e consulta
-indisponível. Uma tentativa interrompida não confirma versão. Código 0 sozinho não
-prova sucesso: falhas de catálogo também retornam 0; com `--strict`, versão nova
-retorna 1. Uma falha não bloqueia a tarefa principal.
+indisponível. Uma tentativa interrompida deixa a versão sem confirmação. Uma falha
+de catálogo pode retornar código 0. Com `--strict`, uma versão nova retorna 1.
+Em caso de falha, informe ao usuário que a versão não foi confirmada, continue a tarefa
+e reutilize esse resultado na conversa.
 
 Sem acesso ao repositório privado, configure `GITHUB_TOKEN` no ambiente local ou
 consulte quem mantém as skills. Não envie o valor do token no chat ou nos arquivos.
@@ -54,11 +55,15 @@ cache do catálogo; esse comando lista as skills encontradas na pasta de instala
 python3 "<pasta-da-skill>/scripts/check_updates.py" --refresh
 ```
 
-A consulta pode guardar o catálogo por 24 horas e registros de tentativa no cache do
-usuário (`~/.cache/eric-skills/`), fora das instalações. Cache de catálogo e primeira
-utilização por conversa são controles diferentes. Uma versão publicada durante uma
-conversa longa não gera nova consulta automática. Apagar os registros permite novas
-tentativas; eles não expiram automaticamente enquanto a conversa pode ser retomada.
+O catálogo pode ficar no cache do usuário (`~/.cache/eric-skills/`) por 24 horas.
+No Codex, novas tentativas ficam em um diretório temporário privativo e a consulta
+pode ler o cache mesmo quando o sandbox bloqueia a escrita nele. Se o catálogo em
+cache vencer e a rede estiver bloqueada, a versão fica sem confirmação. Nos demais
+hosts, os marcadores continuam no cache do usuário.
+
+O marcador registra a primeira tentativa por conversa e instalação. A retomada usa
+esse registro enquanto ele existir. A limpeza do diretório temporário pelo sistema
+pode permitir outra tentativa.
 
 Consultar não instala nem substitui as skills. Atualizar exige pedido do usuário e
 segue o canal de instalação existente. A instrução exige a consulta inicial; impor

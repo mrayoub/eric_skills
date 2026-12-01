@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 import re
+import stat
 import sys
 import tempfile
 import time
@@ -124,25 +125,57 @@ def attempt_data(state: str) -> dict:
     return {"schema_version": 1, "state": state, "updated_at": time.time()}
 
 
+def validate_attempt(path: Path) -> None:
+    if not stat.S_ISREG(path.lstat().st_mode):
+        raise ValueError("registro de sessão não é um arquivo regular")
+    raw = path.read_text(encoding="utf-8")
+    # O vencedor pode ainda estar escrevendo a reserva inicial.
+    if not raw.strip():
+        return
+    record = json.loads(raw)
+    if (not isinstance(record, dict) or type(record.get("schema_version")) is not int
+            or record["schema_version"] != 1 or not isinstance(record.get("state"), str)
+            or record["state"] not in ATTEMPT_STATES):
+        raise ValueError("estado de tentativa desconhecido")
+
+
+def codex_attempt_directory(skill: Path) -> Path:
+    root = Path(tempfile.gettempdir()).resolve()
+    if root == Path.cwd().resolve() or root.is_relative_to(skill.resolve()):
+        raise PermissionError("área temporária fora do diretório de trabalho indisponível")
+    uid = os.getuid() if hasattr(os, "getuid") else None
+    name = f"eric-skills-first-use-v1-{uid}" if uid is not None else "eric-skills-first-use-v1"
+    directory = root / name
+    directory.mkdir(mode=0o700, exist_ok=True)
+    info = directory.lstat()
+    if (not stat.S_ISDIR(info.st_mode)
+            or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+            or (uid is not None and (info.st_uid != uid or info.st_mode & 0o077))):
+        raise PermissionError("diretório do registro de sessão não é privativo")
+    return directory
+
+
 def reserve_attempt(identity: str, skill: Path) -> Path | None:
     """Criação exclusiva decide qual processo consulta; None indica repetição/limitação."""
     key = hashlib.sha256(json.dumps([identity, str(skill.resolve())],
                                    ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
-    path = CACHE.parent / "first-use" / "v1" / f"{key}.json"
+    filename = f"{key}.json"
+    path = CACHE.parent / "first-use" / "v1" / filename
     try:
-        path.parent.mkdir(parents=True, exist_ok=True)
+        if identity.startswith("codex:"):
+            try:
+                validate_attempt(path)
+            except (OSError, ValueError, UnicodeError):
+                pass  # Um registro antigo ilegível não impede a reserva no diretório atual.
+            else:
+                return None
+            path = codex_attempt_directory(skill) / filename
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
         try:
             descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         except FileExistsError:
-            raw = path.read_text(encoding="utf-8")
-            # O vencedor pode ainda estar escrevendo a reserva inicial.
-            if not raw.strip():
-                return None
-            record = json.loads(raw)
-            if (not isinstance(record, dict) or type(record.get("schema_version")) is not int
-                    or record["schema_version"] != 1 or not isinstance(record.get("state"), str)
-                    or record["state"] not in ATTEMPT_STATES):
-                raise ValueError("estado de tentativa desconhecido")
+            validate_attempt(path)
             return None
         with os.fdopen(descriptor, "w", encoding="utf-8") as stream:
             json.dump(attempt_data("started"), stream)
@@ -189,7 +222,8 @@ def compare_skills(skills: dict[str, Path], source: str, refresh: bool) -> tuple
                     or not re.fullmatch(r"[0-9a-f]{64}", entry["sha256"])):
                 raise ValueError(f"entrada de versão inválida para {name}")
     except Exception as exc:  # rede, acesso privado, JSON ou versão inválidos
-        print(f"Não foi possível ler o catálogo ({type(exc).__name__}: {exc}). "
+        print(f"Não foi possível ler o catálogo ({type(exc).__name__}: {exc}), "
+              "e a versão não foi confirmada. "
               "Sem acesso ao repositório, defina GITHUB_TOKEN ou consulte quem mantém as skills.")
         return 0, False
     outdated = 0
