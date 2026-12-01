@@ -1,0 +1,23 @@
+[
+ {
+  "file": "scorecard-inovacao/references/estrutura-e-adaptacao.md",
+  "old": "| Alinhamento e oportunidade | `alignment_opportunity` |",
+  "new": "| Alinhamento e oportunidade | `alignment_opportunities` |",
+  "proof": "python3 -m pytest _TESTS/test_operational_guidance.py::test_scorecard_map_matches_contract",
+  "label": "mapa: alignment_opportunity -> alignment_opportunities"
+ },
+ {
+  "file": "workshop-3e/references/mural-board-3e-template.md",
+  "old": "\"Acionar relatorio-3e para gerar o relatorio de estruturacao\"",
+  "new": "\"Acionar compile_3e_report para gerar o relatorio de estruturacao\"",
+  "proof": "python3 -m pytest _TESTS/test_operational_guidance.py::test_mural_blueprints_name_current_skills_and_condition_automation",
+  "label": "blueprint 3E: relatorio-3e -> compile_3e_report"
+ },
+ {
+  "file": "scorecard-inovacao/SKILL.md",
+  "old": "references/estrutura-e-adaptacao.md#títulos-e-chaves-do-conteúdo-canônico",
+  "new": "references/estrutura-e-adaptacao.md#secao-inexistente",
+  "proof": "python3 -m pytest _TESTS/test_operational_guidance.py::test_scorecard_skill_link_anchor_resolves",
+  "label": "SKILL.md: âncora do mapa -> #secao-inexistente (link checker)"
+ }
+]

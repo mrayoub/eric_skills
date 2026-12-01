@@ -21,6 +21,9 @@ Proof: walk - conferir diff contra f50ed02 restrito às instruções operacionai
 Proof: `python3 -m pytest _TESTS/test_distribution.py::PackageTests::test_checked_in_packages_are_current`
 Proof: `python3 -m pytest _TESTS/test_distribution.py::PackageTests::test_package_matches_distributable_files_and_is_reproducible`
 
+**C5** - Mapa título→section_key, âncora do SKILL.md e destinos/condição dos blueprints ficam presos por teste, não só pela atualidade do pacote (finding do Verifier sobre AC 1, 3, 4).
+Proof: `python3 -m pytest _TESTS/test_operational_guidance.py`
+
 ## Coverage
 
 | Set (size) | Member -> proof | Unproven |
@@ -45,7 +48,7 @@ Proof: `python3 -m pytest _TESTS/test_distribution.py::PackageTests::test_packag
 ## Handoff
 
 - **Settled mid-build:** user: "pode usando o /tlc-spec-lean os 5 planos".
-- **Dispatched:** none.
-- **Boundary:** checks definidos, implementação pendente.
+- **Dispatched:** Verifier sub-agent independente (Claude Code) em f2e1236, 01/12/2026; relatório em verification.md.
+- **Boundary:** implementado; achados do Verifier fechados em 5b91c49.
 - **Abandoned:** none.
 - **Walked:** C1: quatro nomes ativos corrigidos nos dois blueprints, automação depende de ferramenta disponível/autorizada. C2: link seguido do SKILL.md ao mapa; três pares confrontados com schema e response-sections existentes. C3: diff dos arquivos editoriais conferido; originais RC6, rubrica e IDs não mudaram. As demais versões mudam pelos validadores compartilhados dos itens 2/4, não pela edição editorial.

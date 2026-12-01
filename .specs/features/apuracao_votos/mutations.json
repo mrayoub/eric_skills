@@ -1,0 +1,17 @@
+[
+  {"file": "_DESIGN_SYSTEM/scripts/apurar_votos.py",
+   "old": "        if balance < 0:",
+   "new": "        if balance < -1:",
+   "proof": "python3 -m pytest _TESTS/test_voting.py::test_individual_limit",
+   "label": "limite individual deslocado em 1 (C2)"},
+  {"file": "_DESIGN_SYSTEM/scripts/apurar_votos.py",
+   "old": "            unexplained += balance",
+   "new": "            unexplained += balance; unused[unit] += balance",
+   "proof": "python3 -m pytest _TESTS/test_voting.py::test_unexplained",
+   "label": "saldo inexplicado vira abstencao em unused_credits (C3)"},
+  {"file": "_DESIGN_SYSTEM/scripts/apurar_votos.py",
+   "old": "                or 'headers' in data or not isinstance(ids, list)",
+   "new": "                or not isinstance(ids, list)",
+   "proof": "python3 -m pytest _TESTS/test_voting.py::test_bound_table",
+   "label": "tabela vinculada aceita headers ocultos (C11)"}
+]

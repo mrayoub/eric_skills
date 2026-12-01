@@ -87,7 +87,7 @@ Proof: `python3 -m pytest _TESTS/test_voting.py::test_visible_gaps`
 ## Handoff
 
 - **Settled mid-build:** user: "pode usando o /tlc-spec-lean os 5 planos".
-- **Dispatched:** none.
-- **Boundary:** checks definidos; implementação pendente.
+- **Dispatched:** Verifier sub-agent independente (Claude Code) em f2e1236, 01/12/2026; relatório em verification.md.
+- **Boundary:** implementado; achados do Verifier fechados em 5b91c49.
 - **Abandoned:** none.
 - **Walked:** C15: guia de apuração acessível nas quatro skills 4D/5C, cobertura limitada ao recibo e tabela vinculada, instrução para não reconstruir votos; C17: lacuna também deve aparecer em parágrafo. Pacotes DS testados isoladamente, sem instalação irmã.

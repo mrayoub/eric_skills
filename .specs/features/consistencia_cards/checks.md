@@ -80,7 +80,7 @@ Proof: `python3 -m pytest _TESTS/test_experiment_bundle.py::test_packages`
 ## Handoff
 
 - **Settled mid-build:** user: "pode usando o /tlc-spec-lean os 5 planos".
-- **Dispatched:** none.
-- **Boundary:** checks definidos; implementação pendente.
+- **Dispatched:** Verifier sub-agent independente (Claude Code) em f2e1236, 01/12/2026; relatório em verification.md.
+- **Boundary:** implementado; achados do Verifier fechados em 5b91c49.
 - **Abandoned:** none.
 - **Walked:** C14: guia acessível nas três skills de experimentação/3E; preserva entrega isolada e não converte conjunto aberto incompleto em inexistência do documento. CLI somente leitura e pacotes independentes conferidos.
