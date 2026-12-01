@@ -5,7 +5,7 @@ license: "Licença de Uso Restrito CCEE. Termos completos em LICENSE."
 metadata:
   requirements: "Requer Python 3 e os pacotes de assets/design-system/requirements.txt para gerar DOCX, PPTX e PDF."
   author: "GEIN-CCEE"
-  version: "1.4.1"
+  version: "1.5.0"
 ---
 
 # Facilitar o workshop 5C
@@ -66,6 +66,10 @@ Saída (trecho):
 > Agenda adaptada ao encontro real, regras antes dos votos.
 > Convidados não são denominador de presentes elegíveis.
 > Sem presença registrada, entrega parcial.
+
+## Apuração dos créditos
+
+Quando consolidar D4/C5, use o [guia de apuração](references/apuracao-votos.md) para conferir recibos e tabelas vinculadas. Declare o que não puder ser reconciliado, sem reconstruir votos ausentes.
 
 ## Checagem final
 

@@ -10,11 +10,11 @@ original: deduplicação do design system, por exemplo, não integra esta rodada
 
 | Item | Plano | Estado | Resultado esperado |
 | --- | --- | --- | --- |
-| 1 | [Primeiro uso nos aplicativos reais](features/piloto_primeiro_uso/plan.md) | Proposto | Evidência de consulta por skill/conversa no Codex e Claude Code. |
-| 2 | [Apuração dos votos D4/C5](features/apuracao_votos/plan.md) | Proposto | Créditos reconciliados e tabela vinculada ao registro, com lacunas explícitas. |
-| 3 | [Piloto comportamental](features/piloto_evals_comportamentais/plan.md) | Proposto | Seis casos existentes no Codex, com erros técnicos separados dos comportamentais. |
-| 4 | [Consistência entre plano e cards](features/consistencia_cards/plan.md) | Proposto | Conferência explícita de IDs/versões, preservando conjuntos parciais e cards isolados. |
-| 5 | [Orientações operacionais](features/orientacoes_operacionais/plan.md) | Proposto | Destinos atuais nos blueprints Mural e mapa título→section_key do scorecard. |
+| 1 | [Primeiro uso nos aplicativos reais](features/piloto_primeiro_uso/plan.md) | Coletado: Claude 7/7 pass; Codex 2 pass, 4 fail, 1 blocked | Evidência de consulta por skill/conversa no Codex e Claude Code. |
+| 2 | [Apuração dos votos D4/C5](features/apuracao_votos/plan.md) | Concluído e verificado (gate 0 erros) | Créditos reconciliados e tabela vinculada ao registro, com lacunas explícitas. |
+| 3 | [Piloto comportamental](features/piloto_evals_comportamentais/plan.md) | Coletado: 4 casos concluídos (25/25 pass), 4D com erro técnico | Seis casos existentes no Codex, com erros técnicos separados dos comportamentais. |
+| 4 | [Consistência entre plano e cards](features/consistencia_cards/plan.md) | Concluído e verificado (gate 0 erros) | Conferência explícita de IDs/versões, preservando conjuntos parciais e cards isolados. |
+| 5 | [Orientações operacionais](features/orientacoes_operacionais/plan.md) | Concluído e verificado (gate 0 erros) | Destinos atuais nos blueprints Mural e mapa título→section_key do scorecard. |
 | 6 | Exemplos metodológicos completos 4D/3E | **Pausado pelo usuário** | Retomar somente mediante instrução explícita; sem plano ou execução nesta rodada. |
 
 Os pilotos 1 e 3 devem usar o snapshot congelado para medir a distribuição anterior
@@ -37,3 +37,12 @@ Fixtures técnicas mínimas dos itens 2/4 não substituem nem retomam os exemplo
 
 Próxima etapa: revisão humana dos planos; após aprovação, congelar checks, implementar
 e submeter cada feature à verificação independente, commits, push e merge com os CIs padrão.
+
+## Situação em 01/12/2026
+
+Itens 2, 4 e 5 implementados, com verificação independente e achados fechados em
+`5b91c49`. Item 1 coletado nos dois hosts: Claude Code conforme AD-006 nos sete cenários;
+no Codex com sandbox padrão a consulta falha com `PermissionError` antes do catálogo, achado
+que pede plano de correção próprio. Item 3 coletado: quatro casos concluídos com 25/25
+expectativas atendidas; os casos 4D precisam de nova rodada com timeout maior, aprovado antes.
+Item 6 permanece pausado.

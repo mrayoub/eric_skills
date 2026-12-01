@@ -1,0 +1,6 @@
+Piloto primeiro uso - host codex - cenário compact
+
+Bloqueado sem consumir solicitação de tarefa.
+codex-cli 0.172.0: 'codex exec --help' lista os subcomandos resume, fork, review e help; não há compactação manual.
+O comando /compact existe apenas na interface interativa; a compactação automática depende do limite de contexto
+e não pode ser provocada sem alterar a configuração do usuário.

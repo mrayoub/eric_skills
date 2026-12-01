@@ -1,6 +1,7 @@
 # Linha de base comportamental com seis casos existentes
 
-**Status**: Proposto; nenhuma chamada de modelo autorizada nesta rodada de planejamento.
+**Approved**: 2026-12-01 - user: "pode usando o /tlc-spec-lean os 5 planos"
+**Status**: Aprovado para execução; item 6 permanece pausado.
 **Planned at**: `937f324`, 2026-12-01.
 **Item**: 3 da rodada de confiabilidade.
 
@@ -27,7 +28,7 @@ O host produz a resposta; um avaliador separado confronta a saída com cada expe
    e registram configuração, orçamento, política de parada e montagem das sessões.
 3. Codex com skills nativas (exists) recebe apenas prompt e arquivos do caso em seis
    conversas novas, uma por caso; expectativas ficam fora do contexto do produtor.
-4. `_EVALS/piloto-comportamental/verificar_registros.py` e `resultados.md` (new) conferem
+4. `_EVALS/piloto-comportamental/verificar_registros.py`, `_EVALS/pilot_records.py` e `resultados.md` (new) conferem
    integridade e apresentam julgamentos com trechos/localizadores, sem confundir integridade
    do registro com aprovação da resposta.
 
@@ -35,7 +36,7 @@ O host produz a resposta; um avaliador separado confronta a saída com cada expe
 flowchart TD
     A["1. evals.json das três skills (exists)"] --> B["2. pilot.json e roteiro.md (new)"]
     B --> C["3. Codex com skills nativas (exists)"]
-    C --> D["4. verificar_registros.py e resultados.md (new)"]
+    C --> D["4. verificar_registros.py, pilot_records.py e resultados.md (new)"]
     A --> D
 ```
 

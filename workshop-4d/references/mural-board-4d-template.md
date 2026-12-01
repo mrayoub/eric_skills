@@ -15,7 +15,7 @@
 
 > **Nota:** este template nao utiliza emojis, em conformidade com a politica zero emojis do ERIC (ADR-012). As dimensoes sao identificadas por codigos de cor e nomes.
 
-Este documento descreve a estrutura do board Mural a ser criado automaticamente pela skill `facilitate_4d_workshop`. O board segue a metodologia 4D e serve como suporte visual e colaborativo para o workshop.
+Este documento descreve o blueprint de board Mural que apoia a skill `workshop-4d`. Monte o board manualmente ou por ferramenta disponível e autorizada; a skill isolada não garante sua criação automática. O board segue a metodologia 4D e serve como suporte visual e colaborativo para o workshop.
 
 Use o board para D1 a D4 em qualquer fase. Se a rodada for retomada, registre versão e data de cada contribuição; no RC6, o relatório completo pode alimentar o BP1.
 
@@ -181,7 +181,7 @@ Avalie a natureza da mudança e a complexidade separadamente. Para cada proposta
 |---|---|---|
 | Titulo | Texto | "[FIM] Resumo do Workshop" |
 | Outputs consolidados | Texto automatico | Lista de todos os outputs gerados |
-| Proximos passos | Texto | "Acionar compile_4d_report para consolidar o Relatorio 4D" |
+| Proximos passos | Texto | "Acionar relatorio-4d para consolidar o Relatorio 4D" |
 
 ---
 
@@ -198,10 +198,9 @@ Avalie a natureza da mudança e a complexidade separadamente. Para cada proposta
 
 ## Notas de implementacao
 
-- O board deve ser criado via `mcp.mural.write.create_board` com confirmacao do usuario.
-- As secoes e subsecoes devem ser criadas via `mcp.mural.write.create_section`.
-- Post-its modelo e fixos sao criados via `mcp.mural.write.create_sticky_note`.
-- Ao final do workshop, os outputs sao extraidos via `mcp.mural.read.get_sticky_notes` e `mcp.mural.read.get_board`.
+- Quando houver integração Mural disponível e autorizada pelo usuário, crie o board e suas seções/post-its com as ferramentas que essa integração oferecer (os nomes variam por host; confirme antes de usar), sempre com confirmação do usuário.
+- Sem integração disponível, entregue a estrutura acima para montagem manual do board.
+- Ao final, se a mesma integração permitir leitura, extraia os outputs do board; caso contrário, peça ao usuário a exportação ou as fotos dos post-its.
 - Em caso de indisponibilidade do Mural, a skill opera apenas em modo conversacional.
 
 ## Fonte e adaptações

@@ -1,0 +1,23 @@
+[
+  {
+    "file": "_EVALS/pilot_records.py",
+    "old": "        if stopped and status != 'not_run':",
+    "new": "        if False and stopped and status != 'not_run':",
+    "proof": "python3 -m pytest _TESTS/test_eval_pilots.py::test_behavior_stop",
+    "label": "regra de parada desligada: caso executado depois de technical_error passa"
+  },
+  {
+    "file": "_EVALS/pilot_records.py",
+    "old": "                key = judgment['status'] + '_count' if judgment['status'] in ('pass', 'fail') else 'unassessable'",
+    "new": "                key = judgment['status'] + '_count' if judgment['status'] in ('pass', 'fail') else 'pass_count'",
+    "proof": "python3 -m pytest _TESTS/test_eval_pilots.py::test_behavior_judgments",
+    "label": "unassessable somado ao numerador de pass"
+  },
+  {
+    "file": "_EVALS/pilot_records.py",
+    "old": "            if judgment.get('status') == 'unassessable' and not judgment.get('reason'):",
+    "new": "            if False and judgment.get('status') == 'unassessable' and not judgment.get('reason'):",
+    "proof": "python3 -m pytest _TESTS/test_eval_pilots.py::test_behavior_judgments",
+    "label": "unassessable aceito sem motivo"
+  }
+]

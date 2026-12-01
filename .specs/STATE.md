@@ -17,3 +17,11 @@
 | ID | Decisão | Razão | Status |
 | --- | --- | --- | --- |
 | AD-005 | Nos quatro entregáveis 5C, a identificação da etapa ou do contexto editorial deve permanecer visível separadamente do título analítico; os oficiais preservam a receita nova e seguem o estilo visual dos bons exemplos depreciados. | Correção expressa do usuário em 17/11/2026: "em nenhuma das apresentacoes [...] estao definindo sobre qual fase do workshop aquele slide se refere" e "apesar de usar o conteudo de outra forma o estilo visual [...] deveriam seguir os bom exemplos desses few shots". A identificação de fase já preservada no relatório depreciado é referência a manter. A implementação depende da revisão do plano referencias_fases_estilo_5c. | active |
+
+### Rodada de confiabilidade aprovada
+
+| ID | Status | Decisão | Razão |
+| --- | --- | --- | --- |
+| AD-009 | active | Executar os cinco planos da rodada de confiabilidade, com pilotos nos limites aprovados e verificação independente por feature; item 6 permanece pausado. Substitui somente o limite de planejamento da AD-008. | Usuário em 01/12/2026: "pode usando o /tlc-spec-lean os 5 planos". |
+| AD-010 | active | Recibos opcionais de votação usam schema_version 1, voting_id e tabela vinculada; apuração compartilhada retorna consistent/incomplete/invalid sem reconstruir votos ausentes. | Landing aprovado de apuracao_votos; adoção aditiva sem backfill. |
+| AD-011 | active | Conferência de experimentação resolve pares exatos artifact_id/content_version; test_card_refs opcional no plano e conjunto aberto por padrão, --closed explícito. | Landing aprovado de consistencia_cards; preserva render individual e versões históricas. |

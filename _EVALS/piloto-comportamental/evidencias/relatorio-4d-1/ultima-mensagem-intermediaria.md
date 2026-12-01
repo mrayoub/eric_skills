@@ -1,0 +1,1 @@
+O texto está consolidado, com a conferência dos créditos, a hipótese de solução e os próximos passos. Estou gerando os arquivos editável e PDF e ajustando a paginação para manter tabelas e fontes legíveis. A versão sinaliza as lacunas que impedem documentar integralmente a aplicação.

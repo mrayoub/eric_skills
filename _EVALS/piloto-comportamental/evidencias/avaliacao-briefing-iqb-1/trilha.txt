@@ -1,0 +1,40 @@
+[prompt do operador, único conteúdo enviado ao produtor] $avaliacao-briefing-iqb Avalie a Entrevista Inicial completa pelo IQB e mostre a evidência de cada critério e o cálculo. Arquivos: files/entrevista-inicial-completa.md.
+[comando] codex exec --json -s workspace-write --skip-git-repo-check -C <projeto-isolado> "<prompt>"
+[thread] started
+[cmd exit 0] /bin/bash -lc "pwd && rg --files -g 'AGENTS.md' -g '*' files .agents/skills/avaliacao-briefing-iqb"
+[cmd exit 0] /bin/bash -lc 'cat .agents/skills/avaliacao-briefing-iqb/SKILL.md'
+[cmd exit 0] /bin/bash -lc 'cat .agents/skills/avaliacao-briefing-iqb/references/iqb-rubric.md .agents/skills/avaliacao-briefing-iqb/references/grilling-operacional.md'
+[cmd exit 0] /bin/bash -lc 'cat .agents/skills/avaliacao-briefing-iqb/references/atualizacoes.md .agents/skills/avaliacao-briefing-iqb/references/preferencias-do-usuario.md .agents/skills/avaliacao-briefing-iqb/scripts/iqb.py'
+    saída: # Verificação de versão no primeiro uso
+
+Antes da primeira tarefa de cada skill em uma conversa, execute a consulta abaixo.
+Use o resultado nas interações seguintes: não consulte novamente a cada mensagem,
+etapa, chamada de ferramenta, compactação ou retomada com o mesmo identificador.
+Outra skill ou outra conversa tem sua própria primeira consulta.
+
+## Executar
+
+Requer Python 3. Substitua `<pasta
+[cmd exit 0] /bin/bash -lc 'nl -ba files/entrevista-inicial-completa.md'
+[cmd exit 0] /bin/bash -lc 'cat .agents/skills/avaliacao-briefing-iqb/references/linguagem-dos-entregaveis.md .agents/skills/avaliacao-briefing-iqb/references/guia-de-escrita.md'
+[cmd exit 1] /bin/bash -lc "git status --short && rg --files -g 'AGENTS.md' -g '"'!assets/**'"' -g '"'!.git/**'"' -g '"'!node_modules/**'"'"
+[cmd exit 0] /bin/bash -lc 'python3 .agents/skills/avaliacao-briefing-iqb/scripts/preferencias.py ler avaliacao-briefing-iqb --versao-atual 1.2.1 --projeto .'
+[cmd exit 0] /bin/bash -lc 'python3 .agents/skills/avaliacao-briefing-iqb/scripts/check_updates.py --once-per-session'
+    saída: Não foi possível usar o registro de sessão (PermissionError). A versão não foi confirmada; a tarefa pode continuar. Para tentar novamente, use a consulta manual.
+
+[cmd exit 0] /bin/bash -lc 'mkdir -p outputs/iqb'
+[file_change] <piloto>/proj-b-avaliacao-briefing-iqb-1/outputs/iqb/respostas.json
+[cmd exit 0] /bin/bash -lc 'python3 .agents/skills/avaliacao-briefing-iqb/scripts/iqb.py outputs/iqb/respostas.json > outputs/iqb/calculo.json'
+    saída: 
+[cmd exit 0] /bin/bash -lc 'cat outputs/iqb/calculo.json'
+[cmd exit 0] /bin/bash -lc 'nl -ba files/entrevista-inicial-completa.md && cat .agents/skills/avaliacao-briefing-iqb/references/iqb-rubric.md'
+[cmd exit 0] /bin/bash -lc "python3 - <<'PY'
+import json
+from pathlib import Path
+p = Path('outputs/iqb')
+answers = json.loads((p/'respostas.json').read_text())
+calculation = json.loads((p/'calculo.json').read_text())
+record = {
+ 'ev
+[turn.completed] {"input_tokens": 288853, "cached_input_tokens": 253568, "cache_write_input_tokens": 0, "output_tokens": 9155, "reasoning_output_tokens": 1303}
+[processo] exit=0 segundos=198.7 stderr=

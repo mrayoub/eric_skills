@@ -1,0 +1,37 @@
+{
+  "skills": [
+    "esteira-eric",
+    "briefing-inovacao"
+  ],
+  "scenarios": [
+    {
+      "id": "first",
+      "task_requests": 1
+    },
+    {
+      "id": "repeat",
+      "task_requests": 1
+    },
+    {
+      "id": "other_skill",
+      "task_requests": 1
+    },
+    {
+      "id": "new_conversation",
+      "task_requests": 1
+    },
+    {
+      "id": "compact",
+      "task_requests": 1
+    },
+    {
+      "id": "resume",
+      "task_requests": 1
+    },
+    {
+      "id": "offline",
+      "task_requests": 2
+    }
+  ],
+  "max_task_requests_per_host": 8
+}

@@ -1,0 +1,6 @@
+Preparo em 01/12/2026, coleta executada no mesmo dia com autorização do usuário.
+Codex: codex-cli 0.172.0, conta ChatGPT existente, skills do snapshot em .agents/skills
+de projeto isolado, exec com sandbox workspace-write.
+Claude Code: 2.1.333 autenticado (claude.ai) fora de sandbox; o registro anterior de
+"não autenticado" veio do ambiente isolado de quem coletava, não da máquina do usuário.
+Cache ~/.cache/eric-skills guardado antes e restaurado depois com o mesmo hash.

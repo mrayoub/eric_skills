@@ -1,0 +1,23 @@
+[
+  {
+    "file": "_DESIGN_SYSTEM/scripts/check_experiment_bundle.py",
+    "old": "            target = documents.get(key)\n",
+    "new": "            target = documents.get(key) or next((d for (a, v), d in documents.items() if a == key[0]), None)\n",
+    "proof": "python3 -m pytest _TESTS/test_experiment_bundle.py::test_wrong_version",
+    "label": "C4 resolução cai para qualquer versão do mesmo ID"
+  },
+  {
+    "file": "_DESIGN_SYSTEM/scripts/check_experiment_bundle.py",
+    "old": "    invalid = any(f['code'] not in {'unresolved_reference', 'refs_not_declared'} for f in findings)\n",
+    "new": "    invalid = any(f['code'] not in {'unresolved_reference', 'refs_not_declared', 'target_type'} for f in findings)\n",
+    "proof": "python3 -m pytest _TESTS/test_experiment_bundle.py",
+    "label": "C2/C3 referência resolvida em tipo errado vira lacuna (incomplete) em vez de contradição"
+  },
+  {
+    "file": "_DESIGN_SYSTEM/scripts/check_experiment_bundle.py",
+    "old": "        canonical = json.dumps(content, sort_keys=True, ensure_ascii=False, separators=(',', ':'))\n",
+    "new": "        canonical = json.dumps(content, ensure_ascii=False, separators=(',', ':'))\n",
+    "proof": "python3 -m pytest _TESTS/test_experiment_bundle.py::test_conflicts",
+    "label": "C6 cópia com chaves em outra ordem passa a ser conflito"
+  }
+]

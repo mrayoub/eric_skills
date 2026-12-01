@@ -1,6 +1,7 @@
 # Piloto do primeiro uso das skills nos aplicativos reais
 
-**Status**: Proposto; autorização atual cobre somente a criação do plano.
+**Approved**: 2026-12-01 - user: "pode usando o /tlc-spec-lean os 5 planos"
+**Status**: Aprovado para execução; item 6 permanece pausado.
 **Planned at**: `937f324`, 2026-11-30.
 **Item**: 1 da rodada de confiabilidade.
 
@@ -25,7 +26,7 @@ integridade dos registros, sem executar a tarefa em lugar do aplicativo.
 flowchart TD
     A["1. _SKILLS_PRONTAS, catalog.json e _SHARED/atualizacoes.md (exists)"] --> B["2. _EVALS/primeiro-uso/roteiro.md e cenarios.json (new)"]
     B --> C["3. Codex e Claude Code (exists)"]
-    C --> D["4. _EVALS/primeiro-uso/verificar_registros.py e resultados (new)"]
+    C --> D["4. _EVALS/primeiro-uso/verificar_registros.py, pilot_records.py e resultados (new)"]
 ```
 
 1. `_SKILLS_PRONTAS`, `catalog.json` e `_SHARED/atualizacoes.md` (exists) fornecem a
@@ -36,7 +37,7 @@ flowchart TD
 3. Codex e Claude Code (exists) recebem as skills por seus mecanismos nativos em projeto
    temporário. O operador usa duas skills, `esteira-eric` e `briefing-inovacao`,
    sem dar ao agente a expectativa de chamar o verificador ou o comando que deve executar.
-4. `_EVALS/primeiro-uso/verificar_registros.py` (new) confere cobertura e localizadores;
+4. `_EVALS/primeiro-uso/verificar_registros.py` (new), apoiado em `_EVALS/pilot_records.py` (new), confere cobertura e localizadores;
    um relatório identifica o resultado observado por host e cenário. Dados brutos ficam
    fora do Git; somente registros revisados e sem informações pessoais são versionados.
 

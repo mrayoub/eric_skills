@@ -1,0 +1,13 @@
+Piloto primeiro uso - host claude - cenário other_skill
+
+## passo other_skill (exit 0, 11.5 s, catálogo bloqueado=False)
+[prompt do operador, ativação nativa] /briefing-inovacao Formule só o 'como poderíamos' (HMW) para a dor de retrabalho na conferência manual de contratos. Uma frase, sem gerar arquivos.
+[system] init model=claude-opus-5-5 sessão=conv-590365f5
+[helper] executado: python3 ~/.claude/skills/briefing-inovacao/scripts/check_updates.py --once-per-session --session-id "claude:conv-590365f5"; python3 ~/.claude/skills/brie
+         saída: briefing-inovacao: atualizada (1.3.0)
+Nenhuma preferência registrada: use o comportamento padrão da skill.
+[resposta final] Como poderíamos reduzir o retrabalho na conferência de contratos, para que a equipe acerte já na primeira verificação e gaste menos tempo corrigindo divergências?
+
+Esta é uma versão provisória, montada só a partir da dor que você descreveu. Ela não cita metas nem números, porque ainda não há dados com fonte.
+[cache] arquivos antes=2 depois=3
+[cache] novo: first-use/… estado=checked

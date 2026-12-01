@@ -307,15 +307,16 @@ def validate(content: dict[str, Any], profiles: dict[str, Any]) -> dict[str, Any
         unknown = nested_citations(block["data"]) - citation_ids
         if unknown:
             raise ValueError(f"{block['id']}: citações aninhadas inexistentes: {sorted(unknown)}")
-    if effective_completeness == "complete" or "_official_" in kind:
-        import importlib.util
+    # Recibos/vínculos explícitos não perdem suas garantias ao marcar entrega parcial.
+    import importlib.util
 
-        spec = importlib.util.spec_from_file_location("deliverable_validators", ROOT / "scripts/validators/__init__.py")
-        validators = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(validators)
-        semantic_errors = validators.run(content)
-        if semantic_errors:
-            raise ValueError("Inconsistência semântica: " + "; ".join(semantic_errors[:12]))
+    spec = importlib.util.spec_from_file_location("deliverable_validators", ROOT / "scripts/validators/__init__.py")
+    validators = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(validators)
+    semantic_errors = (validators.run(content) if effective_completeness == "complete" or "_official_" in kind
+                       else validators.validate_structured(content))
+    if semantic_errors:
+        raise ValueError("Inconsistência semântica: " + "; ".join(semantic_errors[:12]))
     return profile
 
 

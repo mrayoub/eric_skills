@@ -1,0 +1,64 @@
+{
+  "scores": {
+    "clarity": {
+      "yes_count": 1,
+      "raw_score": 1,
+      "final_score": 1,
+      "label": "Insuficiente",
+      "veto_triggered": true,
+      "veto_item_id": "CLA-10",
+      "veto_max_score": 2
+    },
+    "evidence": {
+      "yes_count": 0,
+      "raw_score": 1,
+      "final_score": 1,
+      "label": "Insuficiente",
+      "veto_triggered": true,
+      "veto_item_id": "EVI-06",
+      "veto_max_score": 1
+    },
+    "outcomes": {
+      "yes_count": 0,
+      "raw_score": 1,
+      "final_score": 1,
+      "label": "Insuficiente",
+      "veto_triggered": true,
+      "veto_item_id": "OUT-10",
+      "veto_max_score": 2
+    },
+    "actionability": {
+      "yes_count": 6,
+      "raw_score": 4,
+      "final_score": 2,
+      "label": "Fragil",
+      "veto_triggered": true,
+      "veto_item_id": "ACT-10",
+      "veto_max_score": 2
+    }
+  },
+  "iqb_score": 1.2,
+  "classification": "Insuficiente",
+  "orientation": "Reiniciar o enquadramento",
+  "diagnosis": "IQB 1.2 (Insuficiente). O documento avaliado nao possui fundamentacao minima. Lacunas prioritarias: Clareza, Evidencias, Resultados, Acionabilidade. Recomenda-se retornar ao sponsor para revisao substancial antes de iniciar a descoberta.",
+  "anti_clustering": {
+    "triggered": true,
+    "original_scores": [
+      1,
+      1,
+      1,
+      2
+    ],
+    "span": 1,
+    "re_evaluation_notes": "Auditoria de agrupamento necessária (span=1 <= 1). As quatro dimensões ficaram a até 1 ponto(s) umas das outras. Lower dimensions: clarity, evidence, outcomes, actionability. Reexaminar manualmente cada evidência; não forçar dispersão artificial."
+  },
+  "span": 1,
+  "tags": {
+    "clarity": "critical",
+    "evidence": "critical",
+    "outcomes": "critical",
+    "actionability": "critical"
+  },
+  "status": "complete",
+  "rubric_version": "1.1.0-portable"
+}

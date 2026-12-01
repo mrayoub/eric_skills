@@ -1,6 +1,7 @@
 # Orientações atuais para Mural e seções do scorecard
 
-**Status**: Proposto; somente planejamento autorizado nesta rodada.
+**Approved**: 2026-12-01 - user: "pode usando o /tlc-spec-lean os 5 planos"
+**Status**: Aprovado para execução; item 6 permanece pausado.
 **Planned at**: `937f324`, 2026-12-01.
 **Item**: 5 da rodada de confiabilidade.
 

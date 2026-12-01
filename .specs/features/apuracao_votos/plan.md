@@ -1,6 +1,7 @@
 # Apuração verificável dos créditos D4 e C5
 
-**Status**: Proposto; somente planejamento autorizado nesta rodada.
+**Approved**: 2026-12-01 - user: "pode usando o /tlc-spec-lean os 5 planos"
+**Status**: Aprovado para execução; item 6 permanece pausado.
 **Planned at**: `937f324`, 2026-12-01.
 **Item**: 2 da rodada de confiabilidade.
 
@@ -76,6 +77,8 @@ campo identificáveis; lacuna explicitada admite somente entrega parcial.
 | 1. Recibo versionado | `{"schema_version":1,"voting_id":"V1","official_stage_id":"d4","unit":"person","allow_fractional":false,"eligible":[{"id":"P1","quota":10}],"options":[{"id":"A","label":"A"}],"allocations":[{"unit_id":"P1","option_id":"A","credits":8}],"unused":[{"unit_id":"P1","credits":2,"reason":"não utilizados, conforme ata"}],"citation_ids":["ATA1"]}`; `unit` aceita `person` ou `organization`, estágio aceita `d4` ou `c5`. `metadata.voting_records` é uma lista desses recibos. | Texto livre como fonte aritmética única: não identifica elegíveis, cotas nem o que falta. |
 | 2. Tabela conferível | `data: {"voting_id":"V1","voting_option_ids":["A"],"columns":["Alternativa","Créditos"],"rows":[["A",8]]}`; uma linha por alternativa, duas colunas nesse bloco de apuração. Outros comentários usam blocos separados. | Inferir colunas pelo título ou conferir só um total oculto: aceita tabela visível incompatível. |
 | 3. Resultado | `status: consistent, incomplete, invalid`, `available_credits`, `allocated_credits`, `unused_credits`, `options:[{id,credits,rank}]`, `findings:[{code,path,message}]`; empate recebe a mesma posição, próxima posição usa ranking de competição. | Resolver empate por ordem de entrada: cria decisão que o grupo não tomou. |
+| 4. Lacuna explícita e sessão | `metadata.voting_gaps: ["V1: falta explicar 1 crédito"]` para recibo incompleto em entrega partial; recibo pode declarar `session_id` e `stage_id`, que devem corresponder ao inventário aplicado e a seu official_stage_id. | Marcar partial sem identificar a votação e a lacuna: oculta o que impede a reconciliação. |
+| 5. Lacuna nos derivados | Cada lacuna usada para admitir recibo incompleto deve aparecer literalmente em `data.text` de um bloco `paragraph`. | Manter lacuna somente no metadado: omite a limitação dos formatos de leitura. |
 
 As portas são propostas, não contratos já adotados pelo repositório. Ao aprovar, registrar
 o padrão compartilhado em STATE antes de distribuir. Sem dependência externa nova.

@@ -13,7 +13,7 @@
 
 > **Nota:** este template nao utiliza emojis, em conformidade com a politica zero emojis do ERIC (ADR-012). As etapas sao identificadas por codigos de cor e nomes.
 
-Este documento descreve a estrutura do board Mural a ser criado automaticamente pela skill `facilitate_3e_workshop`. O board segue a metodologia 3E e serve como suporte visual e colaborativo para o workshop.
+Este documento descreve o blueprint de board Mural que apoia a skill `workshop-3e`. Monte o board manualmente ou por ferramenta disponível e autorizada; a skill isolada não garante sua criação automática. O board segue a metodologia 3E e serve como suporte visual e colaborativo para o workshop.
 
 Use o board em qualquer fase, registrando datas e versões. O E3 prepara critérios quando o teste ainda não ocorreu; resultados e aprendizados reais podem ser anexados após a execução, mesmo fora de `experimentation`.
 
@@ -159,7 +159,7 @@ O board e dividido em **5 areas** principais, dispostas em fluxo horizontal (da 
 |---|---|---|
 | Titulo | Texto | "[FIM] Resumo do Workshop" |
 | Outputs consolidados | Texto automatico | Lista de todos os outputs gerados |
-| Proximos passos | Texto | "Acionar compile_3e_report para gerar o relatorio de estruturacao" |
+| Proximos passos | Texto | "Acionar relatorio-3e para gerar o relatorio de estruturacao" |
 
 ---
 
@@ -175,9 +175,8 @@ O board e dividido em **5 areas** principais, dispostas em fluxo horizontal (da 
 
 ## Notas de implementacao
 
-- O board deve ser criado via `mcp.mural.write.create_board` com confirmacao do usuario.
-- As secoes e subsecoes devem ser criadas via `mcp.mural.write.create_section`.
-- Post-its modelo e fixos sao criados via `mcp.mural.write.create_sticky_note`.
+- Quando houver integração Mural disponível e autorizada pelo usuário, crie o board e suas seções/post-its com as ferramentas que essa integração oferecer (os nomes variam por host; confirme antes de usar), sempre com confirmação do usuário.
+- Sem integração disponível, entregue a estrutura acima para montagem manual do board.
 - O Test Card é preparado antes da coleta; o board reserva espaço para o plano de evidências, sem Learning Card preenchido antecipadamente.
-- Ao final, outputs sao extraidos via `mcp.mural.read.get_sticky_notes` e `mcp.mural.read.get_board`.
+- Ao final, se a mesma integração permitir leitura, extraia os outputs do board; caso contrário, peça ao usuário a exportação ou as fotos dos post-its.
 - Em caso de indisponibilidade do Mural, a skill opera apenas em modo conversacional.
