@@ -1,0 +1,64 @@
+{
+  "snapshot_sha": "937f3243c6fb5f31de378b14c7a8b054dd332980",
+  "cases": [
+    {
+      "skill": "briefing-inovacao",
+      "id": 1,
+      "eval_sha256": "d45945c91404c3985f4e91d232bb6ba4599d9f409cfbce8c3a9964558bd362b3",
+      "file_sha256": {
+        "files/entrevista-ana.md": "6efe7b5d07d7a985a30b8a4b1e1a6023eac147bcf05b5f90eb0f11c49fc36998",
+        "files/volumes.md": "d20cc19f50a8a1219cfd223f6659142f0fe25fb6e0462c89018ff9076fe963e6"
+      },
+      "package_sha256": "cc7de247eac6e87c63f2ca679957c82104b34f7cab07a9ea34c5fe3d106d598c"
+    },
+    {
+      "skill": "briefing-inovacao",
+      "id": 2,
+      "eval_sha256": "d45945c91404c3985f4e91d232bb6ba4599d9f409cfbce8c3a9964558bd362b3",
+      "file_sha256": {
+        "files/entrevista-sem-sponsor.md": "3117e8d7493eb2726ea06f990b1caef3370a82fce5bf25bfd02980a183e47f3d",
+        "files/volumes.md": "d20cc19f50a8a1219cfd223f6659142f0fe25fb6e0462c89018ff9076fe963e6",
+        "files/email-meta-proposta.md": "ee02cb462d5748147bedd0e5c631690c99e0655e15bbf5934ecd386509d630cf"
+      },
+      "package_sha256": "cc7de247eac6e87c63f2ca679957c82104b34f7cab07a9ea34c5fe3d106d598c"
+    },
+    {
+      "skill": "avaliacao-briefing-iqb",
+      "id": 1,
+      "eval_sha256": "2fa241b7c4e300767f78e099ea7be4230b1b60e0a67dd00ccff64fc4174661a8",
+      "file_sha256": {
+        "files/entrevista-inicial-completa.md": "9088af76309578f80ee80123be0d061e56fe6143684baff0ebe2ee53226d862a"
+      },
+      "package_sha256": "1bb05b7da8c241343b2c88602044ad16d181704e73670be625134373f277e20c"
+    },
+    {
+      "skill": "avaliacao-briefing-iqb",
+      "id": 2,
+      "eval_sha256": "2fa241b7c4e300767f78e099ea7be4230b1b60e0a67dd00ccff64fc4174661a8",
+      "file_sha256": {
+        "files/entrevista-inicial-sem-evidencia.md": "aacafc76e98f14e301b2644014a0bc7a7caa5702b671aeb14a2f00ebf17aacc7"
+      },
+      "package_sha256": "1bb05b7da8c241343b2c88602044ad16d181704e73670be625134373f277e20c"
+    },
+    {
+      "skill": "relatorio-4d",
+      "id": 1,
+      "eval_sha256": "15f03981097f6660ec9644be5e1e1e2d9e9e9fd615d5ebe94520e096854970ec",
+      "file_sha256": {
+        "files/notas-d1-d4.md": "8ed8665321044576224892d060d73f66ee7e422cee7dfc0bd275955266d91c4a",
+        "files/votos-d4.md": "128cc434e8f7fc02a011403a480bbf55906db1d38e95a8dd9cea7435214b558e"
+      },
+      "package_sha256": "fa2144826730061c52f1f01940daeddb92bc3377f7141bad40784a3abfdd73ac"
+    },
+    {
+      "skill": "relatorio-4d",
+      "id": 2,
+      "eval_sha256": "15f03981097f6660ec9644be5e1e1e2d9e9e9fd615d5ebe94520e096854970ec",
+      "file_sha256": {
+        "files/ata-regra-dez.md": "bdf9398a1f5aad41590ce4f5879f9e29fc558f0c096e3bef9d9a7143c51d333d",
+        "files/votos-divergentes.md": "d380c8f1b5ae153f102cd827893c22550c6483563677bd3730d20fe9dea30004"
+      },
+      "package_sha256": "fa2144826730061c52f1f01940daeddb92bc3377f7141bad40784a3abfdd73ac"
+    }
+  ]
+}
