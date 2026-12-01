@@ -1,7 +1,8 @@
 Piloto primeiro uso - host codex - cenário new_conversation
 
 ## passo new_conversation (exit 0, 20.5 s, catálogo bloqueado=False)
-[thread] started/resumed
+[prompt do operador, ativação nativa] $esteira-eric Já tenho a Entrevista Inicial pronta. Qual skill uso agora? Uma frase.
+[thread] conv-11df9dd4
 [mensagem] Vou consultar a skill esteira-eric.
 
 [helper] executado (exit 0): /bin/bash -lc 'python3 .agents/skills/esteira-eric/scripts/check_updates.py --once-per-session'

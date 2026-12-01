@@ -1,3 +1,5 @@
+[prompt do operador, único conteúdo enviado ao produtor] $avaliacao-briefing-iqb Avalie a Entrevista Inicial completa pelo IQB e mostre a evidência de cada critério e o cálculo. Arquivos: files/entrevista-inicial-completa.md.
+[comando] codex exec --json -s workspace-write --skip-git-repo-check -C <projeto-isolado> "<prompt>"
 [thread] started
 [cmd exit 0] /bin/bash -lc "pwd && rg --files -g 'AGENTS.md' -g '*' files .agents/skills/avaliacao-briefing-iqb"
 [cmd exit 0] /bin/bash -lc 'cat .agents/skills/avaliacao-briefing-iqb/SKILL.md'

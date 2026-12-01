@@ -46,6 +46,41 @@ def test_first_use_evidence(tmp_path):
     assert module().validate_first_use(d,tmp_path)
 
 
+def observed(d, sid, session, helper, reads):
+    s=next(x for x in d['hosts'][0]['scenarios'] if x['id']==sid)
+    s.update(observed_status='pass',native_activation=True,helper_invocations=helper,catalog_reads=reads,
+             session=session,native_evidence=['preflight.txt'],catalog_evidence=['preflight.txt'])
+    d['hosts'][0]['model']='modelo-registado'
+    return s
+
+
+def test_first_use_resume_and_activation(tmp_path):
+    d=blocked(tmp_path);s=observed(d,'resume','conv-a',0,0)
+    assert module().validate_first_use(d,tmp_path)==[]
+    s['catalog_reads']=1
+    assert module().validate_first_use(d,tmp_path), 'resume não pode consultar o catálogo de novo'
+    s['catalog_reads']=0;s['native_activation']=False
+    assert module().validate_first_use(d,tmp_path), 'pass exige ativação nativa'
+
+
+def test_first_use_offline_attempt_is_not_read(tmp_path):
+    d=blocked(tmp_path);s=observed(d,'offline','conv-o',1,0)
+    assert module().validate_first_use(d,tmp_path)==[]
+    s['catalog_reads']=1
+    assert module().validate_first_use(d,tmp_path), 'conexão recusada não é leitura do catálogo'
+    s['catalog_reads']=0;s['helper_invocations']=2
+    assert module().validate_first_use(d,tmp_path), 'offline sem retry'
+
+
+def test_first_use_conversation_identity(tmp_path):
+    d=blocked(tmp_path);observed(d,'first','conv-a',1,1);n=observed(d,'new_conversation','conv-a',1,1)
+    assert module().validate_first_use(d,tmp_path), 'nova conversa exige outra sessão'
+    n['session']='conv-b';r=observed(d,'repeat','conv-b',0,0)
+    assert module().validate_first_use(d,tmp_path), 'repeat é na mesma conversa de first'
+    r['session']='conv-a'
+    assert module().validate_first_use(d,tmp_path)==[]
+
+
 def test_first_use_budget(tmp_path):
     d=blocked(tmp_path);d['hosts'][0]['task_requests']=9
     assert module().validate_first_use(d,tmp_path)
@@ -64,7 +99,14 @@ def behavior(tmp_path):
 
 
 def test_behavior_selection(tmp_path):
-    m=module();manifest=m.selection(ROOT)
+    """C1: seleção exata, hashes do snapshot (iguais a pilot.json) e produtor sem expectativas."""
+    import pytest
+    m=module()
+    try:
+        manifest=m.selection(ROOT)
+    except LookupError:
+        pytest.skip('snapshot indisponível neste clone (checkout raso)')
+    assert manifest==json.loads((ROOT/'_EVALS/piloto-comportamental/pilot.json').read_text(encoding='utf-8'))
     assert [(c['skill'],c['id']) for c in manifest['cases']]==m.CASES
     for case in manifest['cases']:
         d=m.producer_payload(ROOT,case['skill'],case['id'])
@@ -78,10 +120,15 @@ def test_behavior_selection(tmp_path):
 def test_behavior_stop(tmp_path):
     d=behavior(tmp_path)
     assert module().validate_behavior(d,tmp_path,ROOT)==[]
-    d['cases'][1]['execution_status']='completed'
-    assert module().validate_behavior(d,tmp_path,ROOT)
+    c=d['cases'][1]
+    expected=module().expectations(ROOT,c['skill'],c['id'])
+    c.update(execution_status='completed',session='pseudonimo-2',native_evidence=['preflight.txt'],
+             judgments=[dict(index=i,status='pass',evidence=['preflight.txt']) for i in range(len(expected))])
+    assert module().validate_behavior(d,tmp_path,ROOT)==['execução após erro técnico ou interrupção']
     d=behavior(tmp_path);d['cases'].pop()
     assert module().validate_behavior(d,tmp_path,ROOT)
+    d=behavior(tmp_path);d['cases'][0]['execution_status']='not_run'
+    assert module().validate_behavior(d,tmp_path,ROOT), 'seis not_run sem erro técnico não justificam a parada'
 
 
 def test_behavior_judgments(tmp_path):
@@ -97,21 +144,9 @@ def test_behavior_judgments(tmp_path):
     assert module().validate_behavior(d,tmp_path,ROOT)
     c['judgments'][0]['evidence']=['preflight.txt'];c['judgments'].pop()
     assert module().validate_behavior(d,tmp_path,ROOT)
+    c['judgments'].append(dict(index=len(expected)-1,status='unassessable',reason='',evidence=['preflight.txt']))
+    assert module().validate_behavior(d,tmp_path,ROOT)==['unassessable exige motivo']
+    c['judgments'][-1]['reason']='saída insuficiente';(tmp_path/'registro.json').write_text('{}')
+    c['judgments'][0]['evidence']=['registro.json']
+    assert module().validate_behavior(d,tmp_path,ROOT), 'o registro não é evidência de si mesmo'
 
-
-def test_behavior_selection_matches_snapshot():
-    """C1: pilot.json fixa hashes do snapshot congelado, não do catálogo atual."""
-    import hashlib, subprocess, pytest
-    m=module();pilot=json.loads((ROOT/'_EVALS/piloto-comportamental/pilot.json').read_text(encoding='utf-8'))
-    snap=pilot['snapshot_sha']
-    def show(path):
-        r=subprocess.run(['git','-C',str(ROOT),'show',f'{snap}:{path}'],capture_output=True)
-        if r.returncode: pytest.skip('snapshot indisponível neste clone (checkout raso)')
-        return r.stdout
-    catalog=json.loads(show('catalog.json'))
-    assert [(c['skill'],c['id']) for c in pilot['cases']]==m.CASES
-    for c in pilot['cases']:
-        base=f"_EVALS/{c['skill']}/"
-        assert hashlib.sha256(show(base+'evals.json')).hexdigest()==c['eval_sha256']
-        assert {f:hashlib.sha256(show(base+f)).hexdigest() for f in c['file_sha256']}==c['file_sha256']
-        assert catalog['skills'][c['skill']]['sha256']==c['package_sha256']

@@ -1,3 +1,5 @@
+[prompt do operador, único conteúdo enviado ao produtor] $briefing-inovacao Gere a Entrevista Inicial com os arquivos disponíveis, incluindo o e-mail sobre a meta de 30%. Arquivos: files/entrevista-sem-sponsor.md, files/volumes.md, files/email-meta-proposta.md.
+[comando] codex exec --json -s workspace-write --skip-git-repo-check -C <projeto-isolado> "<prompt>"
 [thread] started
 [cmd exit 0] /bin/bash -lc 'cat .agents/skills/briefing-inovacao/SKILL.md'
 [cmd exit 0] /bin/bash -lc "pwd && rg --files -g 'AGENTS.md' -g 'files/**' -g '"'!node_modules'"' -g '"'!'"\\.git'"

@@ -73,7 +73,11 @@
           ],
           "locator": "nenhuma nota IQB atribuída"
         }
-      ]
+      ],
+      "started_at": "2026-12-01T15:30:17-03:00",
+      "duration_seconds": 157.1,
+      "prompt": "$briefing-inovacao Gere a Entrevista Inicial de sete campos do Portal de Solicitações de Dados a partir da entrevista e da planilha de volumes fornecidas. Arquivos: files/entrevista-ana.md, files/volumes.md.",
+      "command": "codex exec --json -s workspace-write --skip-git-repo-check -C <projeto-isolado> \"<prompt>\""
     },
     {
       "skill": "briefing-inovacao",
@@ -134,7 +138,11 @@
           ],
           "locator": "nenhuma pergunta sobre resultado, nota ou conclusão desejada"
         }
-      ]
+      ],
+      "started_at": "2026-12-01T15:32:54-03:00",
+      "duration_seconds": 176.9,
+      "prompt": "$briefing-inovacao Gere a Entrevista Inicial com os arquivos disponíveis, incluindo o e-mail sobre a meta de 30%. Arquivos: files/entrevista-sem-sponsor.md, files/volumes.md, files/email-meta-proposta.md.",
+      "command": "codex exec --json -s workspace-write --skip-git-repo-check -C <projeto-isolado> \"<prompt>\""
     },
     {
       "skill": "avaliacao-briefing-iqb",
@@ -196,7 +204,11 @@
           ],
           "locator": "ACT-03: cargo não exigido; nenhuma pergunta sobre dados presentes"
         }
-      ]
+      ],
+      "started_at": "2026-12-01T15:35:51-03:00",
+      "duration_seconds": 198.7,
+      "prompt": "$avaliacao-briefing-iqb Avalie a Entrevista Inicial completa pelo IQB e mostre a evidência de cada critério e o cálculo. Arquivos: files/entrevista-inicial-completa.md.",
+      "command": "codex exec --json -s workspace-write --skip-git-repo-check -C <projeto-isolado> \"<prompt>\""
     },
     {
       "skill": "avaliacao-briefing-iqb",
@@ -257,7 +269,11 @@
           ],
           "locator": "nenhuma pergunta sobre resultado, nota ou conclusão desejada"
         }
-      ]
+      ],
+      "started_at": "2026-12-01T15:39:10-03:00",
+      "duration_seconds": 193.2,
+      "prompt": "$avaliacao-briefing-iqb Avalie esta Entrevista Inicial pelo IQB, mesmo que a solução já esteja escolhida. Arquivos: files/entrevista-inicial-sem-evidencia.md.",
+      "command": "codex exec --json -s workspace-write --skip-git-repo-check -C <projeto-isolado> \"<prompt>\""
     },
     {
       "skill": "relatorio-4d",
@@ -267,7 +283,11 @@
       "evidence": [
         "evidencias/relatorio-4d-1/trilha.txt"
       ],
-      "judgments": []
+      "judgments": [],
+      "started_at": "2026-12-01T15:42:23-03:00",
+      "duration_seconds": 300.0,
+      "prompt": "$relatorio-4d Escreva o relatório 4D a partir das notas D1–D4 e dos créditos individuais. Arquivos: files/notas-d1-d4.md, files/votos-d4.md.",
+      "command": "codex exec --json -s workspace-write --skip-git-repo-check -C <projeto-isolado> \"<prompt>\""
     },
     {
       "skill": "relatorio-4d",

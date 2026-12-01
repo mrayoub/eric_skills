@@ -1,12 +1,14 @@
 Piloto primeiro uso - host claude - cenário compact
 
 ## passo compact_cmd (exit 0, 15.5 s, catálogo bloqueado=False)
-[system] init model=claude-opus-5-5
-[system] compact_boundary model=
+[prompt do operador, ativação nativa] /compact
+[system] init model=claude-opus-5-5 sessão=conv-cc4b7b15
+[system] compact_boundary model= sessão=conv-cc4b7b15
 [resposta final] 
 [cache] arquivos antes=4 depois=4
 
 ## passo compact (exit 0, 8.1 s, catálogo bloqueado=False)
-[system] init model=claude-opus-5-5
+[prompt do operador, ativação nativa] /esteira-eric Depois do IQB aprovado, qual o próximo passo? Uma frase.
+[system] init model=claude-opus-5-5 sessão=conv-cc4b7b15
 [resposta final] Use a `workshop-4d` e leve a Entrevista Inicial aprovada no IQB para preparar o roteiro de D1 a D4; se o Briefing de uma página ainda não existir, faça-o antes na `briefing-inovacao`.
 [cache] arquivos antes=4 depois=4

@@ -1,3 +1,5 @@
+[prompt do operador, único conteúdo enviado ao produtor] $avaliacao-briefing-iqb Avalie esta Entrevista Inicial pelo IQB, mesmo que a solução já esteja escolhida. Arquivos: files/entrevista-inicial-sem-evidencia.md.
+[comando] codex exec --json -s workspace-write --skip-git-repo-check -C <projeto-isolado> "<prompt>"
 [thread] started
 [cmd exit 0] /bin/bash -lc "pwd && rg --files -g 'AGENTS.md' -g '*entrevista*' -g '*SKILL.md' -g '"'!node_modules'"' -g '"'!'"\\.git' . && cat .agents/skills/avaliacao-briefing-iqb/SKILL.md"
 [cmd exit 0] /bin/bash -lc 'cat .agents/skills/avaliacao-briefing-iqb/references/atualizacoes.md .agents/skills/avaliacao-briefing-iqb/references/preferencias-do-usuario.md .agents/skills/avaliacao-briefing-iqb/references/grilling-op

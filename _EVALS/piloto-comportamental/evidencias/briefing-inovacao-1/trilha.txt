@@ -1,3 +1,5 @@
+[prompt do operador, único conteúdo enviado ao produtor] $briefing-inovacao Gere a Entrevista Inicial de sete campos do Portal de Solicitações de Dados a partir da entrevista e da planilha de volumes fornecidas. Arquivos: files/entrevista-ana.md, files/volumes.md.
+[comando] codex exec --json -s workspace-write --skip-git-repo-check -C <projeto-isolado> "<prompt>"
 [thread] started
 [cmd exit 0] /bin/bash -lc pwd
 [cmd exit 0] /bin/bash -lc 'cat .agents/skills/briefing-inovacao/SKILL.md'

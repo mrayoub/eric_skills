@@ -8,11 +8,11 @@ cenários estavam bloqueados por limitações do ambiente de quem coletava.
 | Codex (codex-cli 0.172.0, sandbox workspace-write) | 2 | 4 | 1 | 7 |
 | Claude Code (2.1.333, claude-opus-5-5) | 7 | 0 | 0 | 8 |
 
-**Claude Code: comportamento conforme AD-006 nos sete cenários.** A primeira tarefa de
+**Claude Code: comportamento conforme AD-006 nos sete cenários, com ressalva de AC 1.** O host carregou a instalação de usuário, não a cópia do projeto isolado; `briefing-inovacao` era 1.3.0, não a 1.2.1 do snapshot (ver Limites). A primeira tarefa de
 cada skill por conversa executou o helper uma vez e leu o catálogo (rede ou cache de 24 h).
 Repetição, compactação confirmada por `compact_boundary` e retomada não consultaram de novo.
-Com o catálogo indisponível, o usuário recebeu aviso verdadeiro, o marcador ficou
-`unavailable`, a tarefa continuou e a interação seguinte não repetiu a tentativa.
+Com o catálogo indisponível, houve uma tentativa e zero leituras reais; o usuário recebeu
+aviso verdadeiro, o marcador ficou `unavailable`, a tarefa continuou e a interação seguinte não repetiu a tentativa.
 
 **Codex: a consulta nunca chega ao catálogo no sandbox padrão.** A skill nativa foi ativada
 e o helper foi executado em toda primeira tarefa, mas `--once-per-session` grava o marcador

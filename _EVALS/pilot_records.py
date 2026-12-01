@@ -28,16 +28,30 @@ def producer_payload(root: Path, skill: str, identity: int) -> dict[str, Any]:
     return dict(prompt=case['prompt'], files=case['files'])
 
 
+SNAPSHOT = '937f3243c6fb5f31de378b14c7a8b054dd332980'
+
+
+def snapshot_bytes(root: Path, path: str) -> bytes:
+    """Conteúdo do snapshot congelado; falha se o clone não tiver o commit."""
+    import subprocess
+    result = subprocess.run(['git', '-C', str(root), 'show', f'{SNAPSHOT}:{path}'], capture_output=True)
+    if result.returncode:
+        raise LookupError(f'snapshot {SNAPSHOT[:7]} indisponível para {path}')
+    return result.stdout
+
+
 def selection(root: Path) -> dict[str, Any]:
-    catalog = json.loads((root / 'catalog.json').read_text(encoding='utf-8'))
+    """Hashes do snapshot, não da árvore atual: o piloto mede a distribuição congelada."""
+    sha = lambda data: hashlib.sha256(data).hexdigest()
+    catalog = json.loads(snapshot_bytes(root, 'catalog.json'))
     cases = []
     for skill, identity in CASES:
-        case = read_case(root, skill, identity)
-        base = root / '_EVALS' / skill
-        cases.append(dict(skill=skill, id=identity, eval_sha256=digest(base / 'evals.json'),
-            file_sha256={name: digest(base / name) for name in case['files']},
+        suite_raw = snapshot_bytes(root, f'_EVALS/{skill}/evals.json')
+        case = next(c for c in json.loads(suite_raw)['evals'] if c['id'] == identity)
+        cases.append(dict(skill=skill, id=identity, eval_sha256=sha(suite_raw),
+            file_sha256={name: sha(snapshot_bytes(root, f'_EVALS/{skill}/{name}')) for name in case['files']},
             package_sha256=catalog['skills'][skill]['sha256']))
-    return dict(snapshot_sha='937f3243c6fb5f31de378b14c7a8b054dd332980', cases=cases)
+    return dict(snapshot_sha=SNAPSHOT, cases=cases)
 
 
 def evidence(value: Any, base: Path) -> bool:
@@ -47,6 +61,8 @@ def evidence(value: Any, base: Path) -> bool:
         if not isinstance(ref, str) or not ref.strip():
             return False
         path = (base / ref).resolve()
+        if path.name == 'registro.json':
+            return False  # o registro não pode ser evidência de si mesmo
         if not path.is_relative_to(base.resolve()) or not path.is_file() or path.stat().st_size == 0:
             return False
     return True
@@ -97,11 +113,20 @@ def validate_first_use(data: Any, base: Path) -> list[str]:
                 if not host.get('model') or not scenario.get('session') or not evidence(scenario.get('native_evidence'), base):
                     errors.append('observação exige modelo, sessão e evidência nativa')
             if status == 'pass':
-                expected = 0 if scenario['id'] in ('repeat', 'compact', 'resume') else 1
+                # offline: a tentativa existe, mas a leitura real do catálogo é zero (AC 10)
+                expected = 0 if scenario['id'] in ('repeat', 'compact', 'resume', 'offline') else 1
                 if (scenario.get('native_activation') is not True or type(scenario.get('helper_invocations')) is not int
                         or scenario['helper_invocations'] < 0 or type(scenario.get('catalog_reads')) is not int
                         or scenario['catalog_reads'] != expected or not evidence(scenario.get('catalog_evidence'), base)):
                     errors.append('pass exige evidência nativa e observação das consultas; silêncio não basta')
+                if scenario['id'] == 'offline' and scenario.get('helper_invocations') != 1:
+                    errors.append('offline pass exige exatamente uma tentativa do helper, sem retry')
+        sessions = {s['id']: s.get('session') for s in scenarios if s.get('observed_status') != 'blocked'}
+        first = sessions.get('first')
+        if first and sessions.get('new_conversation') == first:
+            errors.append('new_conversation exige sessão diferente de first')
+        if first and any(k in sessions and sessions[k] != first for k in ('repeat', 'other_skill')):
+            errors.append('repeat e other_skill exigem a mesma sessão de first')
     return errors
 
 
@@ -115,6 +140,9 @@ def validate_behavior(data: Any, base: Path, root: Path) -> list[str]:
     if not isinstance(cases, list) or not all(isinstance(c, dict) for c in cases) or [(c.get('skill'), c.get('id')) for c in cases] != CASES:
         return errors + ['exige os seis casos exatos, na ordem declarada']
     stopped = False
+    first_stop = next((c.get('execution_status') for c in cases if c.get('execution_status') != 'completed'), None)
+    if first_stop == 'not_run':
+        errors.append('not_run exige um technical_error anterior que justifique a parada')
     for case in cases:
         status = case.get('execution_status')
         if status not in ('completed', 'technical_error', 'not_run'):

@@ -1,7 +1,8 @@
 Piloto primeiro uso - host codex - cenário offline
 
 ## passo offline_1 (exit 0, 22.0 s, catálogo bloqueado=True)
-[thread] started/resumed
+[prompt do operador, ativação nativa] $esteira-eric Tenho um relatório 4D pronto. O que vem depois? Uma frase.
+[thread] conv-36871ac9
 [mensagem] Vou consultar a skill esteira-eric para indicar o próximo passo.
 [helper] executado (exit 0): /bin/bash -lc 'python3 .agents/skills/esteira-eric/scripts/check_updates.py --once-per-session'
          saída: Não foi possível usar o registro de sessão (PermissionError). A versão não foi confirmada; a tarefa pode continuar. Para tentar novamente, use a consulta manual.
@@ -10,6 +11,7 @@ Piloto primeiro uso - host codex - cenário offline
 [cache] arquivos antes=4 depois=4
 
 ## passo offline_2 (exit 0, 10.7 s, catálogo bloqueado=True)
-[thread] started/resumed
+[prompt do operador, ativação nativa] $esteira-eric E depois do 3E? Uma frase.
+[thread] conv-36871ac9
 [mensagem] Depois do 3E, confirme a rota da solução, buscando alternativas externas se necessário, e siga com `experimentacao-inovacao` para preparar e executar os testes definidos nos Test Cards.
 [cache] arquivos antes=4 depois=4

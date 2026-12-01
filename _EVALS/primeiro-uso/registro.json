@@ -257,14 +257,14 @@
           "evidence": [
             "evidencias/claude-offline.txt"
           ],
-          "note": "Catálogo indisponível (proxy recusado só para o GitHub, cache do piloto ausente): aviso verdadeiro ao usuário, marcador unavailable, tarefa continuou; sem retry na segunda interação.",
+          "note": "Uma tentativa do helper, zero leituras reais: catálogo indisponível (proxy recusado só para o GitHub, cache do piloto ausente): aviso verdadeiro ao usuário, marcador unavailable, tarefa continuou; sem retry na segunda interação.",
           "session": "conv-010b6157",
           "native_activation": true,
           "native_evidence": [
             "evidencias/claude-offline.txt"
           ],
           "helper_invocations": 1,
-          "catalog_reads": 1,
+          "catalog_reads": 0,
           "catalog_evidence": [
             "evidencias/claude-offline.txt"
           ]
