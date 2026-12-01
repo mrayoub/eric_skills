@@ -76,6 +76,15 @@ def actions(skill: Path) -> list[tuple[str, Path, Path | None]]:
             continue
         if not dst.is_file() or digest(src) != digest(dst):
             result.append(("copy", dst, src))
+    operational = []
+    if skill.name in {"workshop-4d", "workshop-5c", "relatorio-4d", "relatorio-5c"}:
+        operational.append("apuracao-votos.md")
+    if skill.name in {"experimentacao-inovacao", "workshop-3e", "relatorio-3e"}:
+        operational.append("consistencia-experimentacao.md")
+    for name in operational:
+        src, dst = ROOT / "_SHARED" / name, skill / "references" / name
+        if not dst.is_file() or digest(src) != digest(dst):
+            result.append(("copy", dst, src))
     if skill.name in {"relatorio-4d", "relatorio-3e", "relatorio-5c"}:
         src, dst = ROOT / "_SHARED/tom-oficial.md", skill / "references/tom-oficial.md"
         if not dst.is_file() or digest(src) != digest(dst):

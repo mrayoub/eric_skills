@@ -5,7 +5,7 @@ license: "Licença de Uso Restrito CCEE. Termos completos em LICENSE."
 metadata:
   requirements: "Requer Python 3 e os pacotes de assets/design-system/requirements.txt para gerar DOCX, PPTX e PDF."
   author: "GEIN-CCEE"
-  version: "1.3.1"
+  version: "1.4.0"
 ---
 
 # Compilar o Relatório 4D
@@ -75,6 +75,10 @@ Saída (trecho):
 > Votos: 95 registrados; 100 esperados por dez presentes.
 > Lacuna: cinco créditos sem explicação; apuração pendente.
 > Ranking não comprova impacto.
+
+## Apuração dos créditos
+
+Quando consolidar D4/C5, use o [guia de apuração](references/apuracao-votos.md) para conferir recibos e tabelas vinculadas. Declare o que não puder ser reconciliado, sem reconstruir votos ausentes.
 
 ## Checagem final
 

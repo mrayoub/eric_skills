@@ -163,6 +163,31 @@
               "minContains": 1
             }
           ]
+        },
+        "metadata": {
+          "type": "object",
+          "properties": {
+            "test_card_refs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "artifact_id",
+                  "content_version"
+                ],
+                "properties": {
+                  "artifact_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+                  },
+                  "content_version": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+                  }
+                }
+              }
+            }
+          }
         }
       }
     }

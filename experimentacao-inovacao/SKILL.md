@@ -5,7 +5,7 @@ license: "Licença de Uso Restrito CCEE. Termos completos em LICENSE."
 metadata:
   requirements: "Requer Python 3 e os pacotes de assets/design-system/requirements.txt para gerar DOCX, PPTX e PDF."
   author: "GEIN-CCEE"
-  version: "1.5.1"
+  version: "1.6.0"
 ---
 
 # Experimentação de inovação
@@ -95,6 +95,10 @@ Saída (trecho):
 > LC-01: hipótese, observações, aprendizado e próximo teste citados.
 > Avaliação do MVP: dimensões sem evidência marcadas como `não avaliado`; economia de tempo não medida.
 > Direcionamento: iterar a orientação do campo de classificação e repetir o teste.
+
+## Consistência dos cards
+
+Quando os JSONs do plano e dos cards estiverem disponíveis, confira seus IDs e versões pelo [guia de consistência](references/consistencia-experimentacao.md). Entrega isolada continua válida; conjunto aberto incompleto não significa inexistência do documento no projeto.
 
 ## Checagem final
 

@@ -5,7 +5,7 @@ license: "Licença de Uso Restrito CCEE. Termos completos em LICENSE."
 metadata:
   requirements: "Requer Python 3 e os pacotes de assets/design-system/requirements.txt para gerar DOCX, PPTX e PDF."
   author: "GEIN-CCEE"
-  version: "1.3.1"
+  version: "1.4.0"
 ---
 
 # Facilitar o 4D
@@ -66,6 +66,10 @@ Saída (trecho):
 > D2: investigar devoluções; snapshot ainda provisório.
 > D4: combinar dez créditos por presente antes de votar.
 > Nenhuma preferência é impacto já validado.
+
+## Apuração dos créditos
+
+Quando consolidar D4/C5, use o [guia de apuração](references/apuracao-votos.md) para conferir recibos e tabelas vinculadas. Declare o que não puder ser reconciliado, sem reconstruir votos ausentes.
 
 ## Checagem final
 

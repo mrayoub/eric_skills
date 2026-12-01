@@ -5,7 +5,7 @@ license: "Licença de Uso Restrito CCEE. Termos completos em LICENSE."
 metadata:
   requirements: "Requer Python 3 e os pacotes de assets/design-system/requirements.txt para gerar DOCX, PPTX e PDF."
   author: "GEIN-CCEE"
-  version: "1.3.1"
+  version: "1.4.0"
 ---
 
 # Compilar o Relatório 3E
@@ -75,6 +75,10 @@ Saída (trecho):
 > Rota híbrida: decisão documentada, capacidades internas/externas distintas.
 > TC-01: hipótese, teste, medida e critério prévios.
 > Construção planejada não é evidência de eficácia.
+
+## Consistência dos cards
+
+Quando os JSONs do plano e dos cards estiverem disponíveis, confira seus IDs e versões pelo [guia de consistência](references/consistencia-experimentacao.md). Entrega isolada continua válida; conjunto aberto incompleto não significa inexistência do documento no projeto.
 
 ## Checagem final
 
