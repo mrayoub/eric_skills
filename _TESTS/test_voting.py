@@ -57,6 +57,7 @@ def test_unexplained():
     r = receipt(10); r['allocations'][-1]['credits'] = 5
     out = module().apurar(r)
     assert (out['status'],out['unexplained_credits'],out['allocated_credits']) == ('incomplete',5,95)
+    assert (out['available_credits'],out['unused_credits']) == (100,0), 'saldo sem registro não vira abstenção'
     assert r['unused'] == []
 
 
@@ -78,7 +79,9 @@ def test_organizations():
 def test_ids():
     for key in ['eligible','options']:
         r = receipt(); r[key].append(copy.deepcopy(r[key][0]))
-        assert module().apurar(r)['status'] == 'invalid'
+        out = module().apurar(r)
+        assert out['status'] == 'invalid'
+        assert any(f['path'] == f'{key}[{len(r[key])-1}].id' for f in out['findings']), out['findings']
     for key in ['unit_id','option_id']:
         r = receipt(); r['allocations'][0][key] = 'unknown'
         out = module().apurar(r)
@@ -142,7 +145,7 @@ def test_bound_table():
         if change=='rows': t['rows'].pop()
         elif change=='ids': t['voting_option_ids']=['A','A']
         elif change=='label': t['rows'][0][0]='B'
-        else: t['headers']=['Oculto'];t['rows'][0][0]='B'
+        else: t['headers']=['Oculto']
         assert module().validate_content(altered),change
 
 

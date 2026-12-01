@@ -30,7 +30,9 @@ Um plano pode declarar prospectivamente:
 ```
 
 Esse campo fica dentro de `metadata`. Sem a lista, o plano antigo continua renderizável,
-mas seu vínculo é não verificável na conferência do conjunto. Learning Cards mantêm
+mas seu vínculo é não verificável na conferência do conjunto. Com `--closed`, esse plano
+retorna exit 1 (`refs_not_declared`) mesmo com todos os arquivos presentes: declare
+`test_card_refs` para fechar o conjunto, sem tratar o exit como erro do card. Learning Cards mantêm
 `metadata.test_card_id` e `metadata.test_card_version` já existentes. Não exija Learning
 Card para um Test Card prospectivo nem reprove variação de redação da hipótese.
 

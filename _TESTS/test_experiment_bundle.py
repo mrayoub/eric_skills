@@ -47,8 +47,10 @@ def test_consistent(tmp_path):
 def test_open_missing(tmp_path):
     code,out=check(tmp_path,[bundle()[-1]])
     assert (code,out['status'])==(0,'incomplete')
-    assert out['findings'][0]['target_id']=='TC-01'
-    assert out['findings'][0]['target_version']=='1'
+    f=out['findings'][0]
+    assert (f['code'],f['target_id'],f['target_version'])==('unresolved_reference','TC-01','1')
+    assert (f['source_file'].endswith('0.json'),f['path'])==(True,'metadata.test_card_id/test_card_version')
+    assert 'inexist' not in f['message'].lower() and 'não existe' not in f['message'].lower()
 
 
 def test_closed_missing(tmp_path):
@@ -79,9 +81,22 @@ def test_conflicts(tmp_path):
     path=tmp_path/'1.json'
     p=subprocess.run([sys.executable,str(SCRIPT),str(path),str(path)],capture_output=True,text=True)
     assert (p.returncode,json.loads(p.stdout)['status'])==(0,'consistent')
+    reordered=tmp_path/'reordered.json'
+    reordered.write_text(json.dumps(dict(reversed(list(docs[1].items()))),indent=4))
+    p=subprocess.run([sys.executable,str(SCRIPT),str(tmp_path/'1.json'),str(reordered)],capture_output=True,text=True)
+    out=json.loads(p.stdout)
+    assert (p.returncode,out['status'],len(out['documents']))==(0,'consistent',1)
     copy_tc['summary']='Mesmo ID e versão, conteúdo diferente'
     code,out=check(tmp_path,docs)
     assert (code,out['status'])==(1,'invalid')
+    assert any((f['code'],f['target_id'],f['target_version'])==('identity_conflict','TC-01','1') for f in out['findings'])
+
+
+def test_target_type(tmp_path):
+    docs=bundle();docs[-1]['metadata'].update(test_card_id='EP-01',test_card_version='1')
+    code,out=check(tmp_path,docs)
+    assert (code,out['status'])==(1,'invalid')
+    assert any((f['code'],f['target_id'])==('target_type','EP-01') for f in out['findings'])
 
 
 def test_self(tmp_path):

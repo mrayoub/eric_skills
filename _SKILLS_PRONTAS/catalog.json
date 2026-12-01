@@ -19,7 +19,7 @@
     },
     "experimentacao-inovacao": {
       "files": 125,
-      "sha256": "063969806c1c1b29f7f1f34095cc55b189068e4854edef72478acf17484178af",
+      "sha256": "8ec88193a6ae1d4990b7d5131aec3cc762db42877196c1141d6e0d25b72fef15",
       "version": "1.6.0"
     },
     "gerador-cdt": {
@@ -34,7 +34,7 @@
     },
     "relatorio-3e": {
       "files": 121,
-      "sha256": "9e1a0a9a899c74c1a2f096fa32041813d4573662ab5b88ab9d06b01ee8c3eaf6",
+      "sha256": "eeb487ceab0f3a3c2f45a196677ef4c547079eeccf8a1a836d4968ea0043fb01",
       "version": "1.4.0"
     },
     "relatorio-4d": {
@@ -59,12 +59,12 @@
     },
     "workshop-3e": {
       "files": 120,
-      "sha256": "b07ff69c345c56d77b8792427c17177196fb12ed4c50165227d5d7da10dc6b93",
+      "sha256": "3eb6088b9f6323c4516ffbb7d1cc6a554eaf855d7abf6c92c99d7d5f8dc226d7",
       "version": "1.4.0"
     },
     "workshop-4d": {
       "files": 119,
-      "sha256": "38a338ba79f3f9ff09b149a87839935fd3c635010b7d08df46e42e4197160516",
+      "sha256": "ea12c65db3bb9df756776f5cf4d959b3e022aece3e81d32f70969bd6f159a5e9",
       "version": "1.4.0"
     },
     "workshop-5c": {

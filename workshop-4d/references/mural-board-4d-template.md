@@ -198,10 +198,9 @@ Avalie a natureza da mudança e a complexidade separadamente. Para cada proposta
 
 ## Notas de implementacao
 
-- O board deve ser criado via `mcp.mural.write.create_board` com confirmacao do usuario.
-- As secoes e subsecoes devem ser criadas via `mcp.mural.write.create_section`.
-- Post-its modelo e fixos sao criados via `mcp.mural.write.create_sticky_note`.
-- Ao final do workshop, os outputs sao extraidos via `mcp.mural.read.get_sticky_notes` e `mcp.mural.read.get_board`.
+- Quando houver integração Mural disponível e autorizada pelo usuário, crie o board e suas seções/post-its com as ferramentas que essa integração oferecer (os nomes variam por host; confirme antes de usar), sempre com confirmação do usuário.
+- Sem integração disponível, entregue a estrutura acima para montagem manual do board.
+- Ao final, se a mesma integração permitir leitura, extraia os outputs do board; caso contrário, peça ao usuário a exportação ou as fotos dos post-its.
 - Em caso de indisponibilidade do Mural, a skill opera apenas em modo conversacional.
 
 ## Fonte e adaptações
